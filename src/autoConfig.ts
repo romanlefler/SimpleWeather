@@ -24,6 +24,12 @@ import { gettext as _g } from "./gettext.js"
 import { getLocales, getCountryCode } from "./lang.js"
 import { AutoConfigFailError } from "./errors.js"
 
+// United States, Puerto Rico, Guam, U.S. Virgin Islands, American Samoa,
+// Northern Mariana Islands, U.S. Minor Outlying Islands, Palau, Micronesia,
+// Marshall Islands, Liberia, Bahamas, Belize, Cayman Islands
+const US_UNITS : string[] = [
+    "US", "PR", "GU", "VI", "AS", "MP", "UM", "PW", "FM", "MH", "LR", "BS", "BZ", "KY"
+];
 // Denmark, Finland, Sweden, Norway, Iceland, Faroe Islands, Greenland
 const NORDIC : string[] = [ "DK", "FI", "SE", "NO", "IS", "FO", "GL" ];
 
@@ -95,7 +101,7 @@ export async function setFirstTimeConfig(settings : Gio.Settings) {
         if(!cc) throw new AutoConfigFailError();
     }
 
-    if(cc === "US") {
+    if(cc && US_UNITS.includes(cc)) {
         settings.set_enum("unit-preset", UnitPreset.US);
         if(!myLoc) myLoc = US_COORDS;
     }
