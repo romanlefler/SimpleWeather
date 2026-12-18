@@ -6,12 +6,12 @@
 - ICON THEMES: Choose any installed icon theme for the weather icons, or use the packaged icons
 - Option to use a different icon theme for the panel than the pop-up
 - Separate symbolic icon toggle into two toggles: one for the panel and one for the pop-up
+- Option to show the condition icon before or after the text in the panel (thanks Maduka Jayalath)
 
 ## Improvements
 
 - Icon settings are now in their own Icons section, and Always Use Packaged Icons is now the Packaged option in the Icon Theme dropdown. This makes the menu significantly less confusing
 - Pop-up shows a centered error message when there is no weather to show
-- Condition icon in the panel now shows before the text and takes up less space (thanks Maduka Jayalath)
 - Packaged icons in the panel are now the same size as other panel icons (thanks HofiOne)
 - Fix subtitle for "Simplify Degree Label" option that suggested it did the opposite of what it does when Enabled
 

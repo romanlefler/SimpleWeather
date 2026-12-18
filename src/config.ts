@@ -43,6 +43,11 @@ export enum SearchProvider {
     OpenMeteo
 }
 
+export enum PanelIconPosition {
+    After = 0,
+    Before = 1
+}
+
 export type PanelBox = "right" | "center" | "left";
 export interface PanelPosition {
     box: PanelBox;
@@ -355,6 +360,19 @@ export class Config {
     onShowPanelIconChanged(callback : () => void) : void {
         const id = this.#settings.connect("changed", (_, key) => {
             if(key === "show-panel-icon") callback();
+        });
+        this.#addId(id);
+    }
+
+    getPanelIconPosition() : PanelIconPosition {
+        const val = this.#settings.get_enum("panel-icon-position");
+        if(val !== PanelIconPosition.Before) return PanelIconPosition.After;
+        return val;
+    }
+
+    onPanelIconPositionChanged(callback : () => void) : void {
+        const id = this.#settings.connect("changed", (_, key) => {
+            if(key === "panel-icon-position") callback();
         });
         this.#addId(id);
     }

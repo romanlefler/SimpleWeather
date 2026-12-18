@@ -380,8 +380,22 @@ export class DetailsPage extends Adw.PreferencesPage {
         showIconRow.connect("notify::active", () => {
             settings.set_boolean("show-panel-icon", showIconRow.active);
             settings.apply();
+            iconPositionRow.sensitive = showIconRow.active;
         });
         panelGroup.add(showIconRow);
+
+        // Order matches PanelIconPosition
+        const iconPositionRow = new Adw.ComboRow({
+            title: _g("Condition Icon Position"),
+            model: Gtk.StringList.new([ _g("After Text"), _g("Before Text") ]),
+            selected: settings.get_enum("panel-icon-position"),
+            sensitive: settings.get_boolean("show-panel-icon")
+        });
+        iconPositionRow.connect("notify::selected", (w : Adw.ComboRow) => {
+            settings.set_enum("panel-icon-position", w.selected);
+            settings.apply();
+        });
+        panelGroup.add(iconPositionRow);
 
         const showSunTimeRow = new Adw.SwitchRow({
             title: _g("Show Sunrise/Sunset"),

@@ -24,7 +24,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import { createProvider, Provider } from "./providers/provider.js";
 import { LibSoup } from "./libsoup.js";
-import { Config } from "./config.js";
+import { Config, PanelIconPosition } from "./config.js";
 import { Weather } from "./weather.js";
 import { delayTask, isNoInternet } from "./utils.js";
 import { displayTime, initLocales } from "./lang.js";
@@ -200,9 +200,11 @@ export default class SimpleWeatherExtension extends Extension {
             style_class: "system-status-icon simpleweather-panel-sun-icon"
         });
 
-        if(this.#panelIcon) layout.add_child(this.#panelIcon);
+        const iconBefore = this.#config!.getPanelIconPosition() === PanelIconPosition.Before;
+        if(this.#panelIcon && iconBefore) layout.add_child(this.#panelIcon);
         if(this.#panelLabel) layout.add_child(this.#panelLabel);
         if(this.#secondPanelLabel) layout.add_child(this.#secondPanelLabel);
+        if(this.#panelIcon && !iconBefore) layout.add_child(this.#panelIcon);
         if(this.#config!.getShowSunTime()) {
             layout.add_child(this.#sunTimeLabel);
             layout.add_child(this.#sunTimeIcon);
@@ -271,6 +273,7 @@ export default class SimpleWeatherExtension extends Extension {
         this.#config!.onPanelDetailChanged(this.#rebuildIndicator.bind(this));
         this.#config!.onSecondaryPanelDetailChanged(this.#rebuildIndicator.bind(this));
         this.#config!.onShowPanelIconChanged(this.#rebuildIndicator.bind(this));
+        this.#config!.onPanelIconPositionChanged(this.#rebuildIndicator.bind(this));
         this.#config!.onPanelPositionChanged(this.#rebuildIndicator.bind(this));
         this.#config!.onPanelOffsetChanged(this.#rebuildIndicator.bind(this));
         this.#config!.onThemeChanged(this.#rebuildIndicator.bind(this));

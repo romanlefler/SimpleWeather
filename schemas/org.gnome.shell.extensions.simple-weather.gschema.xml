@@ -72,6 +72,10 @@
         <value value="2" nick="system" />
         <value value="3" nick="theme" />
     </enum>
+    <enum id="org.gnome.shell.extensions.simple-weather.panel-icon-position">
+        <value value="0" nick="after" />
+        <value value="1" nick="before" />
+    </enum>
     <schema id="org.gnome.shell.extensions.simple-weather" path="/org/gnome/shell/extensions/simple-weather/">
 
         <key name="is-activated" type="b">
@@ -217,6 +221,11 @@
         <key name="show-panel-icon" type="b">
             <default>true</default>
             <summary>Show condition icon in the panel</summary>
+        </key>
+
+        <key name="panel-icon-position" enum="org.gnome.shell.extensions.simple-weather.panel-icon-position">
+            <default>'after'</default>
+            <summary>Show the condition icon before or after the text in the panel</summary>
         </key>
 
         <key name="theme" type="s">
