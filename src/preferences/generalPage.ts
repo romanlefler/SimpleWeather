@@ -446,6 +446,8 @@ export class GeneralPage extends Adw.PreferencesPage {
         });
         panelGroup.add(panelOffsetRow);
 
+        // Packaged is first and is stored in always-packaged-icons,
+        // the rest are icon themes stored in icon-theme-name
         const iconThemeOptions = listIconThemes();
         const iconThemeNames = [ "", ...iconThemeOptions.map(option => option.name) ];
         const iconThemeLabels = [ _g("Default"), ...iconThemeOptions.map(option => option.label) ];
@@ -457,15 +459,21 @@ export class GeneralPage extends Adw.PreferencesPage {
         }
         const iconThemeRow = new Adw.ComboRow({
             title: _g("Icon Theme"),
-            subtitle: _g("Icon theme used for weather icons."),
-            model: Gtk.StringList.new(iconThemeLabels),
-            selected: iconThemeNames.indexOf(savedIconTheme),
-            // Packaged icons take priority over any icon theme
-            sensitive: !settings.get_boolean("always-packaged-icons")
+            subtitle: _g("Icon theme used for weather icons. *Packaged uses the icons included with the extension."),
+            model: Gtk.StringList.new([ _g("Packaged*"), ...iconThemeLabels ]),
+            selected: settings.get_boolean("always-packaged-icons")
+                ? 0
+                : iconThemeNames.indexOf(savedIconTheme) + 1
         });
         iconThemeRow.connect("notify::selected", (w : Adw.ComboRow) => {
-            const name = iconThemeNames[w.selected];
+            if(w.selected === 0) {
+                settings.set_boolean("always-packaged-icons", true);
+                settings.apply();
+                return;
+            }
+            const name = iconThemeNames[w.selected - 1];
             if(name === undefined) return;
+            settings.set_boolean("always-packaged-icons", false);
             settings.set_string("icon-theme-name", name);
             settings.apply();
         });
@@ -481,17 +489,6 @@ export class GeneralPage extends Adw.PreferencesPage {
             settings.apply();
         });
         panelGroup.add(useSymbolicRow);
-        const alwaysPackagedRow = new Adw.SwitchRow({
-            title: _g("Always Use Packaged Icons"),
-            active: settings.get_boolean("always-packaged-icons")
-        });
-        alwaysPackagedRow.connect("notify::active", () => {
-            const val = alwaysPackagedRow.active;
-            settings.set_boolean("always-packaged-icons", val);
-            settings.apply();
-            iconThemeRow.sensitive = !val;
-        });
-        panelGroup.add(alwaysPackagedRow);
 
         const showRefreshButton = new Adw.SwitchRow({
             title: _g("Show Refresh Button"),
