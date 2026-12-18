@@ -19,12 +19,15 @@
   "author": "Roman Lefler",
   "type": "module",
   "main": "dist/build/extension.ts",
+  "engines": {
+    "node": "^22.18.0 || >=24"
+  },
   "scripts": {
-    "test": "tsc --incremental false && make ts && node --test tests/*.test.ts"
+    "test": "tsc --incremental false && make ts && node --experimental-vm-modules --test tests/*.test.ts"
   },
   "devDependencies": {
-    "eslint": "^9.28.0",
-    "typescript": "^5.8.3"
+    "eslint": "10.17.0",
+    "typescript": "7.1.2"
   },
   "dependencies": {
     "@girs/gjs": "5.6.0",
