@@ -8,6 +8,10 @@ import { fileURLToPath } from "node:url";
 
 type Result = { file? : string, themed? : string[] };
 type Opts = { symbolic? : boolean, packaged? : boolean, iconTheme? : string, size? : number, scale? : number };
+type Source = { packaged : boolean, iconTheme : string };
+// Matches PanelIconSource
+const Panel = { Match: 0, Packaged: 1, System: 2, Theme: 3 } as const;
+type PanelCase = [ typeof Panel[keyof typeof Panel], string, Source ];
 
 // Unique names so themes installed on the machine running the tests can't interfere
 const THEME = "simpleweather-test-theme";
@@ -45,7 +49,7 @@ Type=Scalable
 `;
 }
 
-function resolve(...cases : [ string, Opts ][]) : Result[] {
+function resolve(...cases : ([ string, Opts ] | [ string, Opts, PanelCase ])[]) : Result[] {
     const runner = fileURLToPath(new URL("./gjs/icon-theme.js", import.meta.url));
     const result = spawnSync("gjs", [ "-m", runner, JSON.stringify(cases) ], {
         encoding: "utf8",
@@ -184,4 +188,49 @@ test("packaged icons take priority over the chosen theme", () => {
     assert.deepStrictEqual(resolve([ "weather-clear", { iconTheme: THEME, packaged: true } ]), [
         { file: "/extension/icons/weather-clear-symbolic.svg" }
     ]);
+});
+
+test("panel icon matches the pop-up icons by default", () => {
+    assert.deepStrictEqual(resolve(
+        [ "weather-clear", { }, [ Panel.Match, CHILD, { packaged: false, iconTheme: THEME } ] ],
+        [ "weather-clear", { }, [ Panel.Match, THEME, { packaged: true, iconTheme: THEME } ] ]
+    ), [
+        themeFile(THEME, "scalable/status/weather-clear.svg"),
+        { file: "/extension/icons/weather-clear-symbolic.svg" }
+    ]);
+    const [ system ] = resolve([ "weather-clear", { }, [ Panel.Match, THEME, { packaged: false, iconTheme: "" } ] ]);
+    assert.equal(system.themed?.[0], "weather-clear");
+});
+
+test("panel icon can use packaged icons separately from the pop-up", () => {
+    assert.deepStrictEqual(resolve(
+        [ "weather-clear", { }, [ Panel.Packaged, THEME, { packaged: false, iconTheme: THEME } ] ]
+    ), [
+        { file: "/extension/icons/weather-clear-symbolic.svg" }
+    ]);
+});
+
+test("panel icon can use the default theme separately from the pop-up", () => {
+    const results = resolve(
+        [ "weather-clear", { }, [ Panel.System, THEME, { packaged: false, iconTheme: THEME } ] ],
+        [ "weather-clear", { }, [ Panel.System, THEME, { packaged: true, iconTheme: "" } ] ]
+    );
+    for(const result of results) assert.equal(result.themed?.[0], "weather-clear");
+});
+
+test("panel icon can use its own icon theme", () => {
+    assert.deepStrictEqual(resolve(
+        [ "weather-overcast", { symbolic: true }, [ Panel.Theme, SYMBOLIC_ONLY, { packaged: true, iconTheme: THEME } ] ],
+        [ "weather-clear", { symbolic: true }, [ Panel.Theme, THEME, { packaged: false, iconTheme: SYMBOLIC_ONLY } ] ]
+    ), [
+        themeFile(SYMBOLIC_ONLY, "scalable/status/weather-overcast-symbolic.svg"),
+        themeFile(THEME, "scalable/status/weather-clear-symbolic.svg")
+    ]);
+});
+
+test("panel icon with a blank theme name uses the default theme", () => {
+    const [ result ] = resolve(
+        [ "weather-clear", { }, [ Panel.Theme, "", { packaged: false, iconTheme: THEME } ] ]
+    );
+    assert.equal(result.themed?.[0], "weather-clear");
 });
