@@ -495,6 +495,17 @@ export class Config {
         this.#addId(id);
     }
 
+    getSymbolicIconsPopup() : boolean {
+        return this.#settings.get_boolean("symbolic-icons-popup");
+    }
+
+    onSymbolicIconsPopupChanged(callback : () => void) : void {
+        const id = this.#settings.connect("changed", (_, key) => {
+            if(key === "symbolic-icons-popup") callback();
+        });
+        this.#addId(id);
+    }
+
     getAlwaysPackagedIcons() : boolean {
         return this.#settings.get_boolean("always-packaged-icons");
     }

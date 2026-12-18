@@ -246,6 +246,7 @@ export default class SimpleWeatherExtension extends Extension {
         this.#config!.onDetailsListChanged(this.#updateGui.bind(this));
         this.#config!.onClassicDetailsListChanged(this.#updateGui.bind(this));
         this.#config!.onSymbolicIconsChanged(this.#updateGui.bind(this));
+        this.#config!.onSymbolicIconsPopupChanged(this.#updateGui.bind(this));
         this.#config!.onAlwaysPackagedIconsChanged(this.#updateGui.bind(this));
         this.#config!.onIconThemeNameChanged(this.#updateGui.bind(this));
         this.#config!.onPanelIconThemeChanged(this.#updateGui.bind(this));

@@ -569,6 +569,26 @@ export class GeneralPage extends Adw.PreferencesPage {
             }
         });
 
+        const usePopupSymbolicRow = new Adw.SwitchRow({
+            title: _g("Use Symbolic Icons in Pop-Up"),
+            active: settings.get_boolean("symbolic-icons-popup")
+        });
+        usePopupSymbolicRow.connect("notify::active", () => {
+            const val = usePopupSymbolicRow.active;
+            settings.set_boolean("symbolic-icons-popup", val);
+            settings.apply();
+        });
+        iconsGroup.add(usePopupSymbolicRow);
+
+        // Packaged icons are all symbolic so the switch would do nothing
+        const updatePopupSymbolicSensitive = () => {
+            usePopupSymbolicRow.sensitive = !settings.get_boolean("always-packaged-icons");
+        };
+        updatePopupSymbolicSensitive();
+        settings.connect("changed", (_, key) => {
+            if(key === "always-packaged-icons") updatePopupSymbolicSensitive();
+        });
+
         this.add(iconsGroup);
     }
 

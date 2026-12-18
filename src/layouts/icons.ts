@@ -36,6 +36,7 @@ export function createWeatherIcon(
     size = DEFAULT_POPUP_ICON_SIZE
 ) : Gio.Icon {
     const icon = getWeatherGIcon(name, metadata.path, {
+        symbolic: config.getSymbolicIconsPopup(),
         packaged: config.getAlwaysPackagedIcons(),
         iconTheme: config.getIconThemeName(),
         size,
