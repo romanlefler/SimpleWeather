@@ -30,8 +30,16 @@ import { AutoConfigFailError } from "./errors.js"
 const US_UNITS : string[] = [
     "US", "PR", "GU", "VI", "AS", "MP", "UM", "PW", "FM", "MH", "LR", "BS", "BZ", "KY"
 ];
-// Denmark, Finland, Sweden, Norway, Iceland, Faroe Islands, Greenland
-const NORDIC : string[] = [ "DK", "FI", "SE", "NO", "IS", "FO", "GL" ];
+// Countries whose weather services give wind in m/s:
+// Denmark, Finland, Sweden, Norway, Iceland, Faroe Islands, Greenland, Åland,
+// Svalbard and Jan Mayen, Estonia, Latvia, Lithuania, Russia, Belarus, Ukraine,
+// Moldova, Kazakhstan, Uzbekistan, Azerbaijan, Czechia, Slovakia, Serbia,
+// Japan, South Korea
+const NORDIC : string[] = [
+    "DK", "FI", "SE", "NO", "IS", "FO", "GL", "AX", "SJ",
+    "EE", "LV", "LT", "RU", "BY", "UA", "MD", "KZ", "UZ", "AZ",
+    "CZ", "SK", "RS", "JP", "KR"
+];
 
 // If we have to just guess a city based off of locale here's gonna be our defaults
 const US_COORDS : MyLocResult = { lat: 40.7834, lon: -73.9662, city: "New York", country: "US" };
