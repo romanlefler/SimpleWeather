@@ -492,12 +492,12 @@ export class GeneralPage extends Adw.PreferencesPage {
         }
 
         // Packaged is first and is stored in always-packaged-icons,
-        // then Default and the icon themes are stored in icon-theme-name
+        // then System Default and the icon themes are stored in icon-theme-name
         const ICON_THEME_FIRST = 2;
         const iconThemeRow = new Adw.ComboRow({
             title: _g("Icon Theme"),
             subtitle: _g("Icon theme used for weather icons. *Packaged uses the icons included with the extension."),
-            model: Gtk.StringList.new([ _g("Packaged*"), _g("Default"), ...iconThemeLabels ]),
+            model: Gtk.StringList.new([ _g("Packaged*"), _g("System Default"), ...iconThemeLabels ]),
             selected: settings.get_boolean("always-packaged-icons") ? 0
                 : savedIconTheme ? iconThemeNames.indexOf(savedIconTheme) + ICON_THEME_FIRST
                 : 1
@@ -524,7 +524,7 @@ export class GeneralPage extends Adw.PreferencesPage {
             title: _g("Panel Icon Theme"),
             subtitle: _g("Icon theme used for the weather icon in the panel."),
             model: Gtk.StringList.new([
-                _g("Same as Icon Theme"), _g("Packaged*"), _g("Default"), ...iconThemeLabels
+                _g("Same as Icon Theme"), _g("Packaged*"), _g("System Default"), ...iconThemeLabels
             ]),
             selected: savedPanelSource !== PanelIconSource.Theme ? savedPanelSource
                 : savedPanelIconTheme ? iconThemeNames.indexOf(savedPanelIconTheme) + PANEL_ICON_THEME_FIRST
