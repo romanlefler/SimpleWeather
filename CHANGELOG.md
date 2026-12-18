@@ -1,4 +1,33 @@
 
+# v52.0.0 (WIP)
+
+## Features
+
+- ICON THEMES: Choose any installed icon theme for the weather icons, or use the packaged icons
+- Option to use a different icon theme for the panel than the pop-up
+- Separate symbolic icon toggle into two toggles: one for the panel and one for the pop-up
+
+## Improvements
+
+- Icon settings are now in their own Icons section, and Always Use Packaged Icons is now the Packaged option in the Icon Theme dropdown. This makes the menu significantly less confusing
+- Pop-up shows a centered error message when there is no weather to show
+- Condition icon in the panel now shows before the text and takes up less space (thanks Maduka Jayalath)
+- Packaged icons in the panel are now the same size as other panel icons (thanks HofiOne)
+- Fix subtitle for "Simplify Degree Label" option that suggested it did the opposite of what it does when Enabled
+
+## Bug Fixes
+
+- Fixed Preferences menu freezing when changing the side of the panel (thanks HofiOne)
+- Fixed Preferences menu crash caused by conflicts with other extensions (thanks HofiOne)
+- Fixed blurry pop-up icons with some icon themes (thanks HofiOne)
+- Fixed errors that could happen when disabling the extension during a weather refresh (thanks Maduka Jayalath)
+- Fixed OpenWeatherMap API key echoing to the system log (thanks Maduka Jayalath)
+
+## Translations
+
+- Croatian (thanks drdrummie)
+- Hungarian (thanks HofiOne)
+
 # v51.0.2
 
 ## Features
