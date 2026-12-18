@@ -13,7 +13,8 @@ import type { Extension } from "resource:///org/gnome/shell/extensions/extension
 import { getWeatherGIcon } from "../icons.js";
 
 const DEFAULT_POPUP_ICON_SIZE = 64;
-const ICON_LOOKUP_FLAGS_NONE = 0;
+// St accepts 0 for default lookup behavior, but its flags enum has no zero member.
+const ICON_LOOKUP_FLAGS_NONE = 0 as St.IconLookupFlags;
 
 let iconTheme : St.IconTheme | undefined;
 
