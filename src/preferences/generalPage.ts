@@ -446,6 +446,36 @@ export class GeneralPage extends Adw.PreferencesPage {
         });
         panelGroup.add(panelOffsetRow);
 
+        const showRefreshButton = new Adw.SwitchRow({
+            title: _g("Show Refresh Button"),
+            active: settings.get_boolean("show-refresh-button")
+        });
+        showRefreshButton.connect("notify::active", w => {
+            const val = w.active;
+            settings.set_boolean("show-refresh-button", val);
+            settings.apply();
+        });
+        panelGroup.add(showRefreshButton);
+
+        const hideErrPopupRow = new Adw.SwitchRow({
+            title: _g("Hide Error Popup"),
+            subtitle: _g("If the popup just says Error, don't even show it."),
+            active: settings.get_boolean("hide-err-popup")
+        });
+        hideErrPopupRow.connect("notify::active", w => {
+            const val = w.active;
+            settings.set_boolean("hide-err-popup", val);
+            settings.apply();
+        });
+        panelGroup.add(hideErrPopupRow);
+
+        this.add(panelGroup);
+
+        const iconsGroup = new Adw.PreferencesGroup({
+            title: _g("Icons"),
+            description: _g("Configure the weather icons")
+        });
+
         // Packaged is first and is stored in always-packaged-icons,
         // the rest are icon themes stored in icon-theme-name
         const iconThemeOptions = listIconThemes();
@@ -477,7 +507,7 @@ export class GeneralPage extends Adw.PreferencesPage {
             settings.set_string("icon-theme-name", name);
             settings.apply();
         });
-        panelGroup.add(iconThemeRow);
+        iconsGroup.add(iconThemeRow);
 
         const useSymbolicRow = new Adw.SwitchRow({
             title: _g("Use Symbolic Icons in Panel"),
@@ -488,32 +518,9 @@ export class GeneralPage extends Adw.PreferencesPage {
             settings.set_boolean("symbolic-icons-panel", val);
             settings.apply();
         });
-        panelGroup.add(useSymbolicRow);
+        iconsGroup.add(useSymbolicRow);
 
-        const showRefreshButton = new Adw.SwitchRow({
-            title: _g("Show Refresh Button"),
-            active: settings.get_boolean("show-refresh-button")
-        });
-        showRefreshButton.connect("notify::active", w => {
-            const val = w.active;
-            settings.set_boolean("show-refresh-button", val);
-            settings.apply();
-        });
-        panelGroup.add(showRefreshButton);
-
-        const hideErrPopupRow = new Adw.SwitchRow({
-            title: _g("Hide Error Popup"),
-            subtitle: _g("If the popup just says Error, don't even show it."),
-            active: settings.get_boolean("hide-err-popup")
-        });
-        hideErrPopupRow.connect("notify::active", w => {
-            const val = w.active;
-            settings.set_boolean("hide-err-popup", val);
-            settings.apply();
-        });
-        panelGroup.add(hideErrPopupRow);
-
-        this.add(panelGroup);
+        this.add(iconsGroup);
     }
 
     #getApiKey(settings : Gio.Settings, providerIndex : number) : string {
