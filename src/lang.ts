@@ -25,6 +25,23 @@ import { gettext as _g } from "./gettext.js"
 let locales : string[] | undefined;
 
 /**
+ * Converts a system locale like "en_US.UTF-8" to a JS locale like "en-US".
+ * @returns The JS locale, or null for C and POSIX which have no JS equivalent
+ */
+function systemLocaleToJs(k : string) : string | null {
+    // C and POSIX are not valid JS locales
+    if(strcaseeq(k, "C") || strcaseeq(k, "POSIX")) return null;
+    // handle something with an @ at the end
+    k = k.split("@")[0];
+    // "en.UTF-8" is valid system locale but in JS
+    // it is not
+    k = k.split(".")[0];
+    // "en_US" is system locale but JS locale should be "en-US"
+    // or Intl will throw
+    return k.replace("_", "-");
+}
+
+/**
  * Initializes locales for use in JavaScript.
  * @returns Undefined upon success, or the error message
  */
@@ -34,17 +51,8 @@ export function initLocales() : string | undefined {
     const out : string[] = [ ];
     for(let i = 0; i < gLibLocales.length; i++) {
 
-        let k = gLibLocales[i];
-        // C and POSIX are not valid JS locales
-        if(strcaseeq(k, "C") || strcaseeq(k, "POSIX")) continue;
-        // handle something with an @ at the end
-        k = k.split("@")[0];
-        // "en.UTF-8" is valid system locale but in JS
-        // it is not
-        k = k.split(".")[0];
-        // "en_US" is system locale but JS locale should be "en-US"
-        // or Intl will throw
-        k = k.replace("_", "-");
+        const k = systemLocaleToJs(gLibLocales[i]);
+        if(k === null) continue;
 
         // Since we modified it a bunch, make sure we aren't duplicating
         if(out.includes(k)) continue;
@@ -98,6 +106,14 @@ export function getCountryCode(locale : string) : string | null {
     } catch {
         return null;
     }
+}
+
+/**
+ * Gets the country code from a system locale like "en_US.UTF-8".
+ */
+export function getSystemLocaleCountryCode(locale : string) : string | null {
+    const jsLocale = systemLocaleToJs(locale);
+    return jsLocale === null ? null : getCountryCode(jsLocale);
 }
 
 export function displayTemp(t : Temp, cfg : Config) : string {
