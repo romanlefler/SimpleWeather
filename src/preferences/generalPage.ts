@@ -555,6 +555,20 @@ export class GeneralPage extends Adw.PreferencesPage {
         });
         iconsGroup.add(useSymbolicRow);
 
+        // Packaged icons are all symbolic so the switch would do nothing
+        const updatePanelSymbolicSensitive = () => {
+            const panelSource = settings.get_enum("panel-icon-source");
+            const panelPackaged = panelSource === PanelIconSource.Packaged
+                || (panelSource === PanelIconSource.Match && settings.get_boolean("always-packaged-icons"));
+            useSymbolicRow.sensitive = !panelPackaged;
+        };
+        updatePanelSymbolicSensitive();
+        settings.connect("changed", (_, key) => {
+            if(key === "panel-icon-source" || key === "always-packaged-icons") {
+                updatePanelSymbolicSensitive();
+            }
+        });
+
         this.add(iconsGroup);
     }
 
