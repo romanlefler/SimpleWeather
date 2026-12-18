@@ -391,7 +391,7 @@ msgid "Metric"
 msgstr "Metričke"
 
 #: src/preferences/generalPage.ts:63
-msgid "Nordic"
+msgid "Metric (m/s)"
 msgstr "Nordijske"
 
 #: src/preferences/generalPage.ts:63

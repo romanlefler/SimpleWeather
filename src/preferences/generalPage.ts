@@ -62,7 +62,7 @@ export class GeneralPage extends Adw.PreferencesPage {
         });
 
         const unitPresetUnits = new Gtk.StringList({ strings: [
-            _g("US"), _g("UK"), _g("Metric"), _g("Nordic"), _g("Custom")
+            _g("US"), _g("UK"), _g("Metric"), _g("Metric (m/s)"), _g("Custom")
         ]});
         const unitPresetFromEnumMap = [ 4, 0, 1, 2, 3 ];
         const curUnitPreset = settings.get_enum("unit-preset");

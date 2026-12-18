@@ -384,7 +384,7 @@ msgid "Metric"
 msgstr "公制"
 
 #: src/preferences/generalPage.ts:54
-msgid "Nordic"
+msgid "Metric (m/s)"
 msgstr "北欧制"
 
 #: src/preferences/generalPage.ts:54

@@ -31,7 +31,7 @@ Consult the [gallery](./docs/gallery.md) for more screenshots.
 
 ### Customization
 
-- Choose from US, UK, Metric, Nordic, or a custom mix of units
+- Choose from US, UK, Metric, Metric (m/s), or a custom mix of units
 - Auto-configuration selects the appropriate units based on your country
 - Customize the details shown in the panel and pop-up
 - Multiple themes and layouts, including a theme that looks like OpenWeather Refined

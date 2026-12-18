@@ -384,7 +384,7 @@ msgid "Metric"
 msgstr "Métrico"
 
 #: src/preferences/generalPage.ts:54
-msgid "Nordic"
+msgid "Metric (m/s)"
 msgstr "Nórdico"
 
 #: src/preferences/generalPage.ts:54
