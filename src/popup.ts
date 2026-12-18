@@ -244,7 +244,7 @@ export class Popup {
         this.#setRefreshStatus(false);
     }
 
-    destroy(_menu : PopupMenu.PopupMenu) {
+    destroy() {
         this.#destroyed = true;
         this.#layout.destroy();
         this.#layoutItem.destroy();
@@ -274,8 +274,7 @@ export class Popup {
     }
 
     #setRefreshStatus(fetching : boolean) {
-        // A refresh may still be pending when the extension is disabled and
-        // the popup (with these buttons) is destroyed.
+        // A refresh may finish after the popup is destroyed.
         if(this.#destroyed) return;
         const opacity = fetching ? 127 : 255;
         this.#placeBtn.reactive = !fetching;
