@@ -18,7 +18,7 @@
 import Clutter from "gi://Clutter";
 import Gio from "gi://Gio";
 import St from "gi://St";
-import { ExtensionMetadata } from "resource:///org/gnome/shell/extensions/extension.js";
+import type { Extension } from "resource:///org/gnome/shell/extensions/extension.js";
 import * as PopupMenu from "resource:///org/gnome/shell/ui/popupMenu.js";
 import { Config, PopupLayout as PopupLayoutPreset } from "./config.js";
 import { gettext as _g } from "./gettext.js";
@@ -42,7 +42,7 @@ function providerUrl(providerName : string) : string | null {
 
 export interface PopupCtorArgs {
     config : Config;
-    metadata : ExtensionMetadata;
+    metadata : Extension["metadata"];
     openPreferences : () => void;
     menu : PopupMenu.PopupMenu;
     settings : Gio.Settings;
@@ -67,6 +67,7 @@ export class Popup {
     #cachedWeather? : Weather;
     #err : string | null = null;
     #providerUrl : string | null = null;
+    #destroyed : boolean = false;
 
     constructor(args : PopupCtorArgs) {
         this.#args = args;
@@ -199,7 +200,7 @@ export class Popup {
      * remain mounted and retain their state.
      */
     setLayout(preset : PopupLayoutPreset) {
-        if(preset === this.#layoutPreset) return;
+        if(this.#destroyed || preset === this.#layoutPreset) return;
 
         this.#layoutItem.actor.remove_child(this.#layout.actor);
         this.#layout.destroy();
@@ -213,11 +214,13 @@ export class Popup {
     }
 
     setError(message : string | null) {
+        if(this.#destroyed) return;
         this.#err = message;
         if(!this.#cachedWeather) this.#layout.setError(message);
     }
 
     updateGui(weather : Weather | undefined) {
+        if(this.#destroyed) return;
         if(!weather) {
             this.#displayError();
             return;
@@ -246,7 +249,8 @@ export class Popup {
         this.#setRefreshStatus(false);
     }
 
-    destroy(_menu : PopupMenu.PopupMenu) {
+    destroy() {
+        this.#destroyed = true;
         this.#disconnectIconTheme();
         this.#layout.destroy();
         this.#layoutItem.destroy();
@@ -276,6 +280,8 @@ export class Popup {
     }
 
     #setRefreshStatus(fetching : boolean) {
+        // A refresh may finish after the popup is destroyed.
+        if(this.#destroyed) return;
         const opacity = fetching ? 127 : 255;
         this.#placeBtn.reactive = !fetching;
         this.#placeBtn.opacity = opacity;

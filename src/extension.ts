@@ -61,11 +61,12 @@ export default class SimpleWeatherExtension extends Extension {
     #provider? : Provider;
 
     #fetchLoopId? : number;
-    #delayFetchId? : number;
+    readonly #delayedFetches = new Map<number, () => void>();
     #waitLayoutId? : number;
 
     #resolverFailCount : number = 0;
     #indicIsErrored : boolean = false;
+    #disabled : boolean = false;
 
     /**
      * Waits for the layout manager's starting up property to be false.
@@ -96,6 +97,7 @@ export default class SimpleWeatherExtension extends Extension {
      */
     enable() {
         // Set up a couple necessaary things already
+        this.#disabled = false;
         setUpGettext(shellGettext);
         this.#gsettings = this.getSettings();
         initLocales();
@@ -176,8 +178,8 @@ export default class SimpleWeatherExtension extends Extension {
         }) : undefined;
         this.#panelIcon = showIcon ? new St.Icon({
             icon_name: "view-refresh-symbolic",
-            style_class: "system-status-icon",
-            y_align: Clutter.ActorAlign.CENTER
+            y_align: Clutter.ActorAlign.CENTER,
+            style_class: "system-status-icon simpleweather-panel-icon"
         }) : undefined;
         this.#sunTimeLabel = new St.Label({
             text: "...",
@@ -187,12 +189,12 @@ export default class SimpleWeatherExtension extends Extension {
         });
         this.#sunTimeIcon = new St.Icon({
             icon_name: "daytime-sunset-symbolic",
-            style_class: "system-status-icon"
+            style_class: "system-status-icon simpleweather-panel-sun-icon"
         });
 
+        if(this.#panelIcon) layout.add_child(this.#panelIcon);
         if(this.#panelLabel) layout.add_child(this.#panelLabel);
         if(this.#secondPanelLabel) layout.add_child(this.#secondPanelLabel);
-        if(this.#panelIcon) layout.add_child(this.#panelIcon);
         if(this.#config!.getShowSunTime()) {
             layout.add_child(this.#sunTimeLabel);
             layout.add_child(this.#sunTimeIcon);
@@ -273,10 +275,17 @@ export default class SimpleWeatherExtension extends Extension {
     }
 
     #rebuildIndicator() {
-        this.#indicator?.destroy();
+        this.#destroyIndicator();
         this.#indicator = this.#createIndicator();
-        this.#hasAddedIndicator = false;
         this.#updateGui();
+    }
+
+    #destroyIndicator() {
+        this.#popup?.destroy();
+        this.#popup = undefined;
+        this.#indicator?.destroy();
+        this.#indicator = undefined;
+        this.#hasAddedIndicator = false;
     }
 
     /**
@@ -285,18 +294,17 @@ export default class SimpleWeatherExtension extends Extension {
      * garbage-collected.
      */
     disable() {
+        this.#disabled = true;
         if(this.#fetchLoopId) GLib.source_remove(this.#fetchLoopId);
         this.#fetchLoopId = undefined;
-        if(this.#delayFetchId) GLib.source_remove(this.#delayFetchId);
-        this.#delayFetchId = undefined;
+        for(const [id, resolve] of this.#delayedFetches) {
+            GLib.source_remove(id);
+            resolve();
+        }
+        this.#delayedFetches.clear();
         if(this.#waitLayoutId) GLib.source_remove(this.#waitLayoutId);
         this.#waitLayoutId = undefined;
 
-        if(this.#popup && this.#indicator) {
-            this.#popup.destroy(this.#indicator.menu as PopupMenu);
-            this.#popup = undefined;
-        }
-        this.#hasAddedIndicator = false;
         this.#panelIcon = undefined;
         this.#panelLabel = undefined;
         this.#secondPanelLabel = undefined;
@@ -306,8 +314,7 @@ export default class SimpleWeatherExtension extends Extension {
         this.#sunTimeLabel?.destroy();
         this.#sunTimeLabel = undefined;
 
-        this.#indicator?.destroy();
-        this.#indicator = undefined;
+        this.#destroyIndicator();
 
         this.#gsettings = undefined;
         this.#libsoup?.free();
@@ -340,10 +347,11 @@ export default class SimpleWeatherExtension extends Extension {
             // We need to stop updateGUI from running because otherwise it calls
             // addInficIfNeeded which we don't want on boot until we've given up
             return new Promise<void>(resolve => {
-                this.#delayFetchId = delayTask(7.5, () => {
-                    this.#delayFetchId = undefined;
+                const id = delayTask(7.5, () => {
+                    this.#delayedFetches.delete(id);
                     this.#updateWeatherAsync().then(resolve);
                 });
+                this.#delayedFetches.set(id, resolve);
             });
         // Maybe this error happened because of failed fetch or going over fail count
         } else {
@@ -363,11 +371,17 @@ export default class SimpleWeatherExtension extends Extension {
     }
 
     async #updateWeatherAsync() {
+        const config = this.#config;
+        if(this.#disabled || !config) return;
         if(!this.#provider) throw new Error("Provider was undefined!");
         let errStr : string | null = null;
         try {
-            this.#cachedWeather = await this.#provider!.fetchWeather();
+            const weather = await this.#provider.fetchWeather();
+            // Each enable creates its own config, even when settings are unchanged.
+            if(config !== this.#config) return;
+            this.#cachedWeather = weather;
         } catch(err) {
+            if(config !== this.#config) return;
             if(isNoInternet(err)) {
                 errStr = _g("No Internet");
             } else {
@@ -382,6 +396,7 @@ export default class SimpleWeatherExtension extends Extension {
 
             if(!this.#cachedWeather) {
                 await this.#handleErr(err);
+                if(config !== this.#config) return;
                 if(this.#cachedWeather) errStr = null;
             }
         }
@@ -399,6 +414,9 @@ export default class SimpleWeatherExtension extends Extension {
     }
 
     #updateGui() {
+        // A fetch may resolve after the extension was disabled, in which case
+        // the actors and config are already gone.
+        if(this.#disabled) return;
         const w = this.#cachedWeather;
         if(w) {
             const panelDetail = this.#config!.getPanelDetail();
@@ -436,7 +454,7 @@ export default class SimpleWeatherExtension extends Extension {
             }
         }
 
-        this.#popup!.updateGui(w);
+        this.#popup?.updateGui(w);
         this.#addIndicIfNeeded();
     }
 

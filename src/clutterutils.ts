@@ -27,18 +27,23 @@ export function boxOrientation(orientation : Clutter.Orientation) : Partial<St.B
 
 // Widget must have reactive and track_hover true.
 export function setPointer(widget : Clutter.Actor) : void {
-    // @ts-ignore GNOME 50
     if(widget.set_cursor_type) {
-        // @ts-ignore GNOME 50
         widget.set_cursor_type(Clutter.CursorType.POINTER);
-    } else if(global?.display?.set_cursor) {
-        // GNOME 46/47 use POINTING_HAND; GNOME 48 renamed and reordered the enum.
-        const cursor = Meta.Cursor as typeof Meta.Cursor & { POINTING_HAND: Meta.Cursor };
-        widget.connect("enter-event", () => {
-            global.display.set_cursor(cursor.POINTER ?? cursor.POINTING_HAND);
-        });
-        widget.connect("leave-event", () => {
-            global.display.set_cursor(cursor.DEFAULT);
-        });
+        return;
     }
+
+    // GNOME 46–49 set the cursor on the display. GNOME 48 renamed POINTING_HAND.
+    const display = global?.display as (Meta.Display & { set_cursor(cursor : Meta.Cursor) : void }) | undefined;
+    if(!display?.set_cursor) return;
+    const cursor = Meta.Cursor as typeof Meta.Cursor & {
+        DEFAULT : Meta.Cursor;
+        POINTER? : Meta.Cursor;
+        POINTING_HAND : Meta.Cursor;
+    };
+    widget.connect("enter-event", () => {
+        display.set_cursor(cursor.POINTER ?? cursor.POINTING_HAND);
+    });
+    widget.connect("leave-event", () => {
+        display.set_cursor(cursor.DEFAULT);
+    });
 }

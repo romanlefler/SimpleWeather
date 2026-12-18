@@ -19,7 +19,7 @@ import GObject from "gi://GObject";
 import Gtk from "gi://Gtk";
 import Gio from "gi://Gio";
 import Adw from "gi://Adw";
-import { ExtensionMetadata } from "resource:///org/gnome/shell/extensions/extension.js";
+import type { Extension } from "resource:///org/gnome/shell/extensions/extension.js";
 import { gettext as _g } from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js";
 // @ts-ignore
 import { PACKAGE_VERSION } from "resource:///org/gnome/Shell/Extensions/js/misc/config.js";
@@ -39,10 +39,10 @@ function md(s : string, classes? : string[]) : Gtk.Label {
 export class AboutPage extends Adw.PreferencesPage {
 
     static {
-        GObject.registerClass(this);
+        GObject.registerClass({ GTypeName: "SimpleWeatherAboutPage" }, this);
     }
 
-    constructor(settings : Gio.Settings, metadata : ExtensionMetadata, window : Adw.PreferencesWindow) {
+    constructor(settings : Gio.Settings, metadata : Extension["metadata"], window : Adw.PreferencesWindow) {
 
         super({
             title: _g("About"),

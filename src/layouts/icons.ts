@@ -9,7 +9,7 @@
 
 import Gio from "gi://Gio";
 import St from "gi://St";
-import type { ExtensionMetadata } from "resource:///org/gnome/shell/extensions/extension.js";
+import type { Extension } from "resource:///org/gnome/shell/extensions/extension.js";
 import { getWeatherGIcon } from "../icons.js";
 
 const DEFAULT_POPUP_ICON_SIZE = 64;
@@ -24,7 +24,7 @@ export function watchWeatherIconTheme(callback : () => void) : () => void {
 }
 
 export function createWeatherIcon(
-    metadata : ExtensionMetadata,
+    metadata : Extension["metadata"],
     name : string,
     packaged = false,
     size = DEFAULT_POPUP_ICON_SIZE
