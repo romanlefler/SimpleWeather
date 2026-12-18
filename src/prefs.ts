@@ -23,7 +23,7 @@ import Gtk from "gi://Gtk";
 import { ExtensionPreferences } from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js";
 import { GeneralPage } from "./preferences/generalPage.js";
 import { LocationsPage } from "./preferences/locationsPage.js";
-import { ExtensionMetadata } from "resource:///org/gnome/shell/extensions/extension.js";
+import type { Extension } from "resource:///org/gnome/shell/extensions/extension.js";
 import { AboutPage } from "./preferences/aboutPage.js";
 import { setUpGettext } from "./gettext.js";
 import { gettext as prefsGettext } from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js";
@@ -33,9 +33,9 @@ import { DetailsPage } from "./preferences/detailsPage.js";
 
 export default class SimpleWeatherPreferences extends ExtensionPreferences {
 
-    readonly #metadata : ExtensionMetadata;
+    readonly #metadata : Extension["metadata"];
 
-    constructor(metadata : ExtensionMetadata) {
+    constructor(metadata : Extension["metadata"]) {
         super(metadata);
         this.#metadata = metadata;
     }

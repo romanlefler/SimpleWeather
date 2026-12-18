@@ -16,7 +16,7 @@
 */
 
 import Clutter from "gi://Clutter";
-import { ExtensionMetadata } from "resource:///org/gnome/shell/extensions/extension.js";
+import type { Extension } from "resource:///org/gnome/shell/extensions/extension.js";
 import { Config, PopupLayout as PopupLayoutPreset } from "../config.js";
 import { Weather } from "../weather.js";
 import { ClassicLayout } from "./classic.js";
@@ -31,7 +31,7 @@ export interface PopupLayout {
 
 export interface PopupLayoutArgs {
     config : Config;
-    metadata : ExtensionMetadata;
+    metadata : Extension["metadata"];
 }
 
 export function createPopupLayout(preset : PopupLayoutPreset, args : PopupLayoutArgs) : PopupLayout {

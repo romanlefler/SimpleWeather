@@ -215,8 +215,8 @@ export class DetailsPage extends Adw.PreferencesPage {
             dropTarget.connect("drop", (_s, value, _x, _y) => {
                 // The types here for value are wrong, it is just a JS string
                 if(typeof value !== "string") throw new Error("Drop received unknown type.");
-                if(!Object.values(Details).includes(value)) return false;
-                const deet = value as Details;
+                const deet = Object.values(Details).find(detail => detail === value);
+                if(deet === undefined) return false;
                 this.#setDetail(selLabel, i, deet);
                 return true;
             });

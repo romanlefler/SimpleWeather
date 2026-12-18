@@ -18,7 +18,7 @@
 import Clutter from "gi://Clutter";
 import Gio from "gi://Gio";
 import St from "gi://St";
-import { ExtensionMetadata } from "resource:///org/gnome/shell/extensions/extension.js";
+import type { Extension } from "resource:///org/gnome/shell/extensions/extension.js";
 import * as PopupMenu from "resource:///org/gnome/shell/ui/popupMenu.js";
 import { Config, PopupLayout as PopupLayoutPreset } from "./config.js";
 import { gettext as _g } from "./gettext.js";
@@ -41,7 +41,7 @@ function providerUrl(providerName : string) : string | null {
 
 export interface PopupCtorArgs {
     config : Config;
-    metadata : ExtensionMetadata;
+    metadata : Extension["metadata"];
     openPreferences : () => void;
     menu : PopupMenu.PopupMenu;
     settings : Gio.Settings;

@@ -8,11 +8,11 @@
 */
 
 import Gio from "gi://Gio";
-import type { ExtensionMetadata } from "resource:///org/gnome/shell/extensions/extension.js";
+import type { Extension } from "resource:///org/gnome/shell/extensions/extension.js";
 import { getWeatherGIcon } from "../icons.js";
 
 export function createWeatherIcon(
-    metadata : ExtensionMetadata,
+    metadata : Extension["metadata"],
     name : string,
     packaged = false
 ) : Gio.Icon {
