@@ -68,6 +68,37 @@ interface WeatherIconOptions {
     scale? : number;
 }
 
+/** Where weather icons are looked up */
+export interface IconSource {
+    packaged : boolean;
+    /** Icon theme name, or empty for the default theme */
+    iconTheme : string;
+}
+
+/**
+ * Gets where the panel icon is looked up.
+ * @param source Panel icon source setting
+ * @param panelIconTheme Panel icon theme, only used for PanelIconSource.Theme
+ * @param popup Where the pop-up icons are looked up
+ */
+export function getPanelIconSource(
+    source : PanelIconSource,
+    panelIconTheme : string,
+    popup : IconSource
+) : IconSource {
+    switch(source) {
+        case PanelIconSource.Packaged:
+            return { packaged: true, iconTheme: "" };
+        case PanelIconSource.System:
+            return { packaged: false, iconTheme: "" };
+        case PanelIconSource.Theme:
+            // A blank theme name looks up the default theme
+            return { packaged: false, iconTheme: panelIconTheme };
+        default:
+            return popup;
+    }
+}
+
 let resolver : IconThemeResolver | null = null;
 
 function getResolver(themeName : string) : IconThemeResolver | null {

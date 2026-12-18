@@ -37,7 +37,12 @@ import { showWelcome, showManualConfig } from "./welcome.js";
 import { setFirstTimeConfig } from "./autoConfig.js";
 import { displayDetail } from "./details.js";
 import { theme, themeInitAll, themeRemoveAll } from "./theme.js";
-import { THEME_DEFAULT_ICON_SIZE, clearIconThemeCache, updatePanelWeatherIcon } from "./icons.js";
+import {
+    THEME_DEFAULT_ICON_SIZE,
+    clearIconThemeCache,
+    getPanelIconSource,
+    updatePanelWeatherIcon
+} from "./icons.js";
 import { AutoConfigFailError, FriendlyError } from "./errors.js";
 import { boxOrientation } from "./clutterutils.js";
 
@@ -243,6 +248,7 @@ export default class SimpleWeatherExtension extends Extension {
         this.#config!.onSymbolicIconsChanged(this.#updateGui.bind(this));
         this.#config!.onAlwaysPackagedIconsChanged(this.#updateGui.bind(this));
         this.#config!.onIconThemeNameChanged(this.#updateGui.bind(this));
+        this.#config!.onPanelIconThemeChanged(this.#updateGui.bind(this));
         this.#config!.onPopupLayoutChanged(layout => this.#popup?.setLayout(layout));
         // Some require extra stuff
         this.#config!.onShowSunTimeChanged(b => {
@@ -435,10 +441,15 @@ export default class SimpleWeatherExtension extends Extension {
             }
 
             if(this.#panelIcon) {
+                const config = this.#config!;
+                const source = getPanelIconSource(
+                    config.getPanelIconSource(),
+                    config.getPanelIconThemeName(),
+                    { packaged: config.getAlwaysPackagedIcons(), iconTheme: config.getIconThemeName() }
+                );
                 updatePanelWeatherIcon(this.#panelIcon, w.gIconName, this.metadata.path, {
-                    symbolic: this.#config!.getSymbolicIcons(),
-                    packaged: this.#config!.getAlwaysPackagedIcons(),
-                    iconTheme: this.#config!.getIconThemeName(),
+                    ...source,
+                    symbolic: config.getSymbolicIcons(),
                     scale: St.ThemeContext.get_for_stage(global.stage).scale_factor
                 });
             }

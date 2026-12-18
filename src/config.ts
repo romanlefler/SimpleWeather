@@ -22,6 +22,7 @@ import { Location } from "./location.js";
 import { MyLocationProvider } from "./myLocation.js";
 import { WeatherProviderKeys } from "./providers/provider.js";
 import { Details } from "./details.js";
+import { PanelIconSource } from "./icons.js";
 
 export enum UnitPreset {
     Custom = 0,
@@ -512,6 +513,23 @@ export class Config {
     onIconThemeNameChanged(callback : () => void) : void {
         const id = this.#settings.connect("changed", (_, key) => {
             if(key === "icon-theme-name") callback();
+        });
+        this.#addId(id);
+    }
+
+    getPanelIconSource() : PanelIconSource {
+        const val = this.#settings.get_enum("panel-icon-source");
+        if(val < PanelIconSource.Match || val > PanelIconSource.Theme) return PanelIconSource.Match;
+        return val;
+    }
+
+    getPanelIconThemeName() : string {
+        return this.#settings.get_string("panel-icon-theme-name");
+    }
+
+    onPanelIconThemeChanged(callback : () => void) : void {
+        const id = this.#settings.connect("changed", (_, key) => {
+            if(key === "panel-icon-source" || key === "panel-icon-theme-name") callback();
         });
         this.#addId(id);
     }
