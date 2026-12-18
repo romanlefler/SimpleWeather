@@ -30,6 +30,7 @@ import { readGTypeABSS, writeGTypeABSS } from "../config.js";
 import { LibSoup } from "../libsoup.js";
 import { isNoInternet } from "../utils.js";
 import { listIconThemes } from "./iconThemes.js";
+import { PanelIconSource } from "../icons.js";
 
 function setVisibilites(value : boolean, ...widgets : Gtk.Widget[]) {
     for(let w of widgets) w.visible = value;
@@ -476,24 +477,30 @@ export class GeneralPage extends Adw.PreferencesPage {
             description: _g("Configure the weather icons")
         });
 
-        // Packaged is first and is stored in always-packaged-icons,
-        // the rest are icon themes stored in icon-theme-name
+        // Both icon theme rows list the same installed themes
         const iconThemeOptions = listIconThemes();
-        const iconThemeNames = [ "", ...iconThemeOptions.map(option => option.name) ];
-        const iconThemeLabels = [ _g("Default"), ...iconThemeOptions.map(option => option.label) ];
+        const iconThemeNames = iconThemeOptions.map(option => option.name);
+        const iconThemeLabels = iconThemeOptions.map(option => option.label);
         const savedIconTheme = settings.get_string("icon-theme-name");
-        // Keep a saved theme selectable even if it is temporarily unavailable.
-        if(savedIconTheme && !iconThemeNames.includes(savedIconTheme)) {
-            iconThemeNames.push(savedIconTheme);
-            iconThemeLabels.push(savedIconTheme);
+        const savedPanelIconTheme = settings.get_string("panel-icon-theme-name");
+        // Keep saved themes selectable even if they are temporarily unavailable.
+        for(const saved of [ savedIconTheme, savedPanelIconTheme ]) {
+            if(saved && !iconThemeNames.includes(saved)) {
+                iconThemeNames.push(saved);
+                iconThemeLabels.push(saved);
+            }
         }
+
+        // Packaged is first and is stored in always-packaged-icons,
+        // then Default and the icon themes are stored in icon-theme-name
+        const ICON_THEME_FIRST = 2;
         const iconThemeRow = new Adw.ComboRow({
             title: _g("Icon Theme"),
             subtitle: _g("Icon theme used for weather icons. *Packaged uses the icons included with the extension."),
-            model: Gtk.StringList.new([ _g("Packaged*"), ...iconThemeLabels ]),
-            selected: settings.get_boolean("always-packaged-icons")
-                ? 0
-                : iconThemeNames.indexOf(savedIconTheme) + 1
+            model: Gtk.StringList.new([ _g("Packaged*"), _g("Default"), ...iconThemeLabels ]),
+            selected: settings.get_boolean("always-packaged-icons") ? 0
+                : savedIconTheme ? iconThemeNames.indexOf(savedIconTheme) + ICON_THEME_FIRST
+                : 1
         });
         iconThemeRow.connect("notify::selected", (w : Adw.ComboRow) => {
             if(w.selected === 0) {
@@ -501,13 +508,41 @@ export class GeneralPage extends Adw.PreferencesPage {
                 settings.apply();
                 return;
             }
-            const name = iconThemeNames[w.selected - 1];
+            const name = w.selected === 1 ? "" : iconThemeNames[w.selected - ICON_THEME_FIRST];
             if(name === undefined) return;
             settings.set_boolean("always-packaged-icons", false);
             settings.set_string("icon-theme-name", name);
             settings.apply();
         });
         iconsGroup.add(iconThemeRow);
+
+        // The first rows match the PanelIconSource values,
+        // then the icon themes are stored in panel-icon-theme-name
+        const PANEL_ICON_THEME_FIRST = PanelIconSource.Theme;
+        const savedPanelSource = settings.get_enum("panel-icon-source");
+        const panelIconThemeRow = new Adw.ComboRow({
+            title: _g("Panel Icon Theme"),
+            subtitle: _g("Icon theme used for the weather icon in the panel."),
+            model: Gtk.StringList.new([
+                _g("Same as Icon Theme"), _g("Packaged*"), _g("Default"), ...iconThemeLabels
+            ]),
+            selected: savedPanelSource !== PanelIconSource.Theme ? savedPanelSource
+                : savedPanelIconTheme ? iconThemeNames.indexOf(savedPanelIconTheme) + PANEL_ICON_THEME_FIRST
+                : PanelIconSource.System
+        });
+        panelIconThemeRow.connect("notify::selected", (w : Adw.ComboRow) => {
+            if(w.selected < PANEL_ICON_THEME_FIRST) {
+                settings.set_enum("panel-icon-source", w.selected);
+                settings.apply();
+                return;
+            }
+            const name = iconThemeNames[w.selected - PANEL_ICON_THEME_FIRST];
+            if(name === undefined) return;
+            settings.set_enum("panel-icon-source", PanelIconSource.Theme);
+            settings.set_string("panel-icon-theme-name", name);
+            settings.apply();
+        });
+        iconsGroup.add(panelIconThemeRow);
 
         const useSymbolicRow = new Adw.SwitchRow({
             title: _g("Use Symbolic Icons in Panel"),

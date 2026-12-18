@@ -66,6 +66,12 @@
         <value value="0" nick="default-layout" />
         <value value="1" nick="classic" />
     </enum>
+    <enum id="org.gnome.shell.extensions.simple-weather.panel-icon-source">
+        <value value="0" nick="match" />
+        <value value="1" nick="packaged" />
+        <value value="2" nick="system" />
+        <value value="3" nick="theme" />
+    </enum>
     <schema id="org.gnome.shell.extensions.simple-weather" path="/org/gnome/shell/extensions/simple-weather/">
 
         <key name="is-activated" type="b">
@@ -231,6 +237,17 @@
         <key name="icon-theme-name" type="s">
             <default>''</default>
             <summary>Icon theme for weather icons, or empty to use the default theme</summary>
+        </key>
+
+        <key name="panel-icon-source" enum="org.gnome.shell.extensions.simple-weather.panel-icon-source">
+            <default>'match'</default>
+            <summary>Where the panel icon comes from</summary>
+            <description>Match the pop-up icons, use packaged icons, use the system icon theme, or use panel-icon-theme-name.</description>
+        </key>
+
+        <key name="panel-icon-theme-name" type="s">
+            <default>''</default>
+            <summary>Icon theme for the panel icon when panel-icon-source is theme</summary>
         </key>
 
         <key name="hide-err-popup" type="b">

@@ -25,6 +25,14 @@ const PACKAGED_PANEL_ICON_SIZE = 24;
 // Size used to pick a file from the chosen icon theme when none is given
 const DEFAULT_ICON_LOOKUP_SIZE = 16;
 
+/** Where the panel icon comes from, matching the panel-icon-source key */
+export enum PanelIconSource {
+    Match = 0,
+    Packaged = 1,
+    System = 2,
+    Theme = 3
+}
+
 export const Icons = {
     Clear: "clear",
     Cloudy: "few-clouds",
