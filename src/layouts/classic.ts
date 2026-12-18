@@ -225,7 +225,7 @@ export class ClassicLayout implements PopupLayout {
         this.#currentIcon.gicon = createWeatherIcon(
             metadata,
             weather.gIconName,
-            config.getAlwaysPackagedIcons(),
+            config,
             this.#currentIcon.get_theme_node().get_length("icon-size")
         );
         this.#location.text = weather.loc.getName();
@@ -289,7 +289,7 @@ export class ClassicLayout implements PopupLayout {
             view.icon.gicon = createWeatherIcon(
                 this.#args.metadata,
                 forecast.gIconName,
-                this.#args.config.getAlwaysPackagedIcons(),
+                this.#args.config,
                 view.icon.get_theme_node().get_length("icon-size")
             );
             if(forecast.temp !== undefined) {

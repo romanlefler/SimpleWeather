@@ -251,7 +251,7 @@ export class DefaultLayout implements PopupLayout {
         this.#condition.gicon = createWeatherIcon(
             this.#args.metadata,
             weather.gIconName,
-            this.#args.config.getAlwaysPackagedIcons(),
+            this.#args.config,
             this.#condition.get_theme_node().get_length("icon-size")
         );
         this.#temp.text = weather.temp.display(this.#args.config);
@@ -326,7 +326,7 @@ export class DefaultLayout implements PopupLayout {
             card.icon.gicon = createWeatherIcon(
                 this.#args.metadata,
                 forecast.gIconName,
-                this.#args.config.getAlwaysPackagedIcons(),
+                this.#args.config,
                 card.icon.get_theme_node().get_length("icon-size")
             );
 

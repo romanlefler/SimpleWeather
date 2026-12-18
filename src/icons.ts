@@ -17,10 +17,13 @@
 
 import Gio from "gi://Gio";
 import type St from "gi://St";
+import { IconThemeResolver } from "./iconTheme.js";
 
 export const THEME_DEFAULT_ICON_SIZE = -1;
 
 const PACKAGED_PANEL_ICON_SIZE = 24;
+// Size used to pick a file from the chosen icon theme when none is given
+const DEFAULT_ICON_LOOKUP_SIZE = 16;
 
 export const Icons = {
     Clear: "clear",
@@ -49,6 +52,51 @@ const THEMED_ICON_FALLBACKS : Record<string, string[]> = {
 interface WeatherIconOptions {
     symbolic? : boolean;
     packaged? : boolean;
+    /** Icon theme to look in first, or empty for the default theme */
+    iconTheme? : string;
+    /** Logical pixel size used to pick a file from the icon theme */
+    size? : number;
+    /** Display scale used to pick a file from the icon theme */
+    scale? : number;
+}
+
+let resolver : IconThemeResolver | null = null;
+
+function getResolver(themeName : string) : IconThemeResolver | null {
+    if(!themeName) return null;
+    if(resolver?.themeName !== themeName) resolver = new IconThemeResolver(themeName);
+    return resolver;
+}
+
+/** Forgets cached icon theme lookups, e.g. when themes are installed or removed. */
+export function clearIconThemeCache() : void {
+    resolver = null;
+}
+
+function iconThemeIcon(
+    themeName : string,
+    names : string[],
+    symbolic : boolean,
+    size : number,
+    scale : number
+) : Gio.Icon | null {
+    const themeResolver = getResolver(themeName);
+    if(!themeResolver) return null;
+
+    // Prefer the day icon from the chosen theme over
+    // mixing in the night icon from another theme
+    const dayNames = names.filter(n => n.endsWith("-night")).map(n => n.slice(0, -"-night".length));
+    const allNames = [ ...names, ...dayNames ];
+    // Many themes only ship symbolic weather icons, which is
+    // better than not using the chosen theme at all
+    const candidates = symbolic
+        ? allNames.map(n => `${n}-symbolic`)
+        : [ ...allNames, ...allNames.map(n => `${n}-symbolic`) ];
+    for(const name of candidates) {
+        const path = themeResolver.lookup(name, size, scale);
+        if(path) return new Gio.FileIcon({ file: Gio.File.new_for_path(path) });
+    }
+    return null;
 }
 
 function iconHasNightVariant(name: string) {
@@ -73,11 +121,15 @@ export function getWeatherGIcon(
     extensionPath: string,
     opts: WeatherIconOptions = {}
 ) : Gio.Icon {
-    const { symbolic = false, packaged = false } = opts;
+    const { symbolic = false, packaged = false, iconTheme = "", size = 0, scale = 1 } = opts;
 
     if (packaged) return packagedIcon(extensionPath, name);
 
     const names = [ name, ...(THEMED_ICON_FALLBACKS[name] ?? []) ];
+    const lookupSize = size > 0 ? size : DEFAULT_ICON_LOOKUP_SIZE;
+    const themeIcon = iconThemeIcon(iconTheme, names, symbolic, lookupSize, scale);
+    if(themeIcon) return themeIcon;
+
     const themedNames = symbolic
         ? names.map(iconName => `${iconName}-symbolic`)
         : names;

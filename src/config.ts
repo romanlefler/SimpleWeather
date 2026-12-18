@@ -505,6 +505,17 @@ export class Config {
         this.#addId(id);
     }
 
+    getIconThemeName() : string {
+        return this.#settings.get_string("icon-theme-name");
+    }
+
+    onIconThemeNameChanged(callback : () => void) : void {
+        const id = this.#settings.connect("changed", (_, key) => {
+            if(key === "icon-theme-name") callback();
+        });
+        this.#addId(id);
+    }
+
     getHideErrPopup() : boolean {
         return this.#settings.get_boolean("hide-err-popup");
     }
