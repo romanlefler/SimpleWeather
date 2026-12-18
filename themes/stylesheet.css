@@ -68,6 +68,19 @@
     margin-left: 8px;
 }
 
+/* The panel button already pads both of its ends, so the theme's status icon
+ * padding and margin only make the end of the button look lopsided when an
+ * icon is first or last. Spacing between items is left to the theme. */
+#panel .panel-button .simpleweather-panel-box > .system-status-icon:first-child {
+    padding-left: 0;
+    margin-left: 0;
+}
+
+#panel .panel-button .simpleweather-panel-box > .system-status-icon:last-child {
+    padding-right: 0;
+    margin-right: 0;
+}
+
 .sw-classic-layout {
     min-width: 720px;
 }

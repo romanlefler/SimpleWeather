@@ -164,7 +164,10 @@ export default class SimpleWeatherExtension extends Extension {
             refreshWeather: this.#updateWeatherAsync.bind(this)
         });
 
-        const layout = new St.BoxLayout(boxOrientation(Clutter.Orientation.HORIZONTAL));
+        const layout = new St.BoxLayout({
+            ...boxOrientation(Clutter.Orientation.HORIZONTAL),
+            style_class: "simpleweather-panel-box"
+        });
 
         const hasDetail1 = this.#config!.getPanelDetail() != null;
         const hasDetail2 = this.#config!.getSecondaryPanelDetail() !== null;
