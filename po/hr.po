@@ -439,7 +439,7 @@ msgid "Simplify Degree Label"
 msgstr "Pojednostavi oznaku stupnjeva"
 
 #: src/preferences/generalPage.ts:178
-msgid "Show °F or °C instead of just \"°.\""
+msgid "Simply show \"°\" instead of \"°F\" or \"°C.\""
 msgstr "Prikaži °F ili °C umjesto samog znaka °."
 
 #: src/preferences/generalPage.ts:189

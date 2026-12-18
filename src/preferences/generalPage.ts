@@ -177,7 +177,7 @@ export class GeneralPage extends Adw.PreferencesPage {
 
         const simplifyDegreeRow = new Adw.SwitchRow({
             title: _g("Simplify Degree Label"),
-            subtitle: _g("Show \u00B0F or \u00B0C instead of just \"\u00B0.\""),
+            subtitle: _g("Simply show \"\u00B0\" instead of \"\u00B0F\" or \"\u00B0C.\""),
             active: settings.get_boolean("simplify-degree-label")
         });
         simplifyDegreeRow.connect("notify::active", w => {

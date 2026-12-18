@@ -438,7 +438,7 @@ msgid "Simplify Degree Label"
 msgstr "Hőmérsékletjelölés egyszerűsítése"
 
 #: src/preferences/generalPage.ts:178
-msgid "Show °F or °C instead of just \"°.\""
+msgid "Simply show \"°\" instead of \"°F\" or \"°C.\""
 msgstr "°F vagy °C megjelenítése az egyszerű \"°\" helyett."
 
 #: src/preferences/generalPage.ts:169
