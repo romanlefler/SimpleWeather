@@ -29,6 +29,7 @@ import {
 import { readGTypeABSS, writeGTypeABSS } from "../config.js";
 import { LibSoup } from "../libsoup.js";
 import { isNoInternet } from "../utils.js";
+import { listIconThemes } from "./iconThemes.js";
 
 function setVisibilites(value : boolean, ...widgets : Gtk.Widget[]) {
     for(let w of widgets) w.visible = value;
@@ -445,6 +446,31 @@ export class GeneralPage extends Adw.PreferencesPage {
         });
         panelGroup.add(panelOffsetRow);
 
+        const iconThemeOptions = listIconThemes();
+        const iconThemeNames = [ "", ...iconThemeOptions.map(option => option.name) ];
+        const iconThemeLabels = [ _g("Default"), ...iconThemeOptions.map(option => option.label) ];
+        const savedIconTheme = settings.get_string("icon-theme-name");
+        // Keep a saved theme selectable even if it is temporarily unavailable.
+        if(savedIconTheme && !iconThemeNames.includes(savedIconTheme)) {
+            iconThemeNames.push(savedIconTheme);
+            iconThemeLabels.push(savedIconTheme);
+        }
+        const iconThemeRow = new Adw.ComboRow({
+            title: _g("Icon Theme"),
+            subtitle: _g("Icon theme used for weather icons."),
+            model: Gtk.StringList.new(iconThemeLabels),
+            selected: iconThemeNames.indexOf(savedIconTheme),
+            // Packaged icons take priority over any icon theme
+            sensitive: !settings.get_boolean("always-packaged-icons")
+        });
+        iconThemeRow.connect("notify::selected", (w : Adw.ComboRow) => {
+            const name = iconThemeNames[w.selected];
+            if(name === undefined) return;
+            settings.set_string("icon-theme-name", name);
+            settings.apply();
+        });
+        panelGroup.add(iconThemeRow);
+
         const useSymbolicRow = new Adw.SwitchRow({
             title: _g("Use Symbolic Icons in Panel"),
             active: settings.get_boolean("symbolic-icons-panel")
@@ -463,6 +489,7 @@ export class GeneralPage extends Adw.PreferencesPage {
             const val = alwaysPackagedRow.active;
             settings.set_boolean("always-packaged-icons", val);
             settings.apply();
+            iconThemeRow.sensitive = !val;
         });
         panelGroup.add(alwaysPackagedRow);
 
