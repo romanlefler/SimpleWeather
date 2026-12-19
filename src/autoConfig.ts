@@ -15,7 +15,6 @@
     along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-import GLib from "gi://GLib";
 import Gio from "gi://Gio";
 import { UnitPreset, writeGTypeAS, SearchProvider } from "./config.js";
 import { getMyLocation, MyLocResult } from "./myLocation.js";
@@ -64,6 +63,14 @@ async function readFileAsync(path : string) : Promise<string | null> {
 }
 
 /**
+ * SMBIOS chassis types for computers that stay in one place.
+ * 3 Desktop, 4 Low Profile Desktop, 5 Pizza Box, 6 Mini Tower, 7 Tower,
+ * 13 All in One, 15 Space-saving, 16 Lunch Box, 24 Sealed-case PC,
+ * 35 Mini PC, 36 Stick PC
+ */
+const DESKTOP_CHASSIS_TYPES = [ 3, 4, 5, 6, 7, 13, 15, 16, 24, 35, 36 ];
+
+/**
  * Tests if this computer is a desktop.
  * @returns True if a desktop, otherwise false if not or unknown.
  */
@@ -72,8 +79,7 @@ async function isDesktop() : Promise<boolean> {
     // Return false if file read failed
     if(!str) return false;
 
-    // Chassis 3 = desktop
-    return str === "3\n";
+    return DESKTOP_CHASSIS_TYPES.includes(parseInt(str, 10));
 }
 
 function normalizeCountryCode(cc : string | null) : string | null {
