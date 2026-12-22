@@ -21,6 +21,7 @@
 - Weather now refreshes as soon as the internet connection comes back instead of waiting for the next refresh
 - Pop-up shows why My Location failed, like "No Internet", instead of a generic error
 - Pop-up shows a more specific error than "Unknown Error" when a server sends an empty response
+- OpenWeatherMap 3.0 is no longer listed as a weather provider, but keeps working for anyone already using it
 
 ## Bug Fixes
 

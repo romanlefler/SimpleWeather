@@ -23,6 +23,7 @@ import { gettext as _g } from "resource:///org/gnome/Shell/Extensions/js/extensi
 import {
     WeatherProviderApiKeys,
     WeatherProviderKeys,
+    listedProviders,
     provRequiresKey,
     provRequiresHost
 } from "../providers/provider.js";
@@ -194,17 +195,23 @@ export class GeneralPage extends Adw.PreferencesPage {
             description: _g("Configure how the weather is attained")
         });
 
+        const currentWProv = settings.get_enum("weather-provider") - 1
+        const listedWProvs = listedProviders(currentWProv);
         const wProvList = new Gtk.StringList({
             // Add an asterisk to paid providers
-            strings: WeatherProviderKeys.map((s, i) => provRequiresKey(i) ? s + "*" : s)
+            strings: listedWProvs.map(i => {
+                const s = WeatherProviderKeys[i];
+                return provRequiresKey(i) ? s + "*" : s;
+            })
         });
-        const currentWProv = settings.get_enum("weather-provider") - 1
         const wProvRow = new Adw.ComboRow({
             title: _g("Weather Provider"),
             model: wProvList,
-            selected: currentWProv
+            selected: listedWProvs.indexOf(currentWProv)
         });
         weatherServiceGroup.add(wProvRow);
+        // Rows aren't in provider order, so this maps the selected row to its provider
+        const selectedWProv = () => listedWProvs[wProvRow.selected];
 
         const weatherProviderNotes = [
             _g("The open-source, most privacy-friendly default."),
@@ -241,7 +248,7 @@ export class GeneralPage extends Adw.PreferencesPage {
         weatherServiceGroup.add(apiHostRow);
 
         const isQWeatherSelected = () =>
-            WeatherProviderApiKeys[wProvRow.selected] === "QWeather";
+            WeatherProviderApiKeys[selectedWProv()] === "QWeather";
         const validateCredentialsRow = new Adw.ActionRow({
             title: _g("Validate Credentials"),
             visible: isQWeatherSelected()
@@ -255,7 +262,7 @@ export class GeneralPage extends Adw.PreferencesPage {
         weatherServiceGroup.add(validateCredentialsRow);
 
         const updateValidateCredentialsRow = () => {
-            const i = wProvRow.selected;
+            const i = selectedWProv();
             validateCredentialsRow.visible = isQWeatherSelected();
             validateCredentialsRow.sensitive =
                 apiKeyRow.text.trim() === this.#getApiKey(settings, i) &&
@@ -266,16 +273,16 @@ export class GeneralPage extends Adw.PreferencesPage {
         apiKeyRow.connect("changed", updateValidateCredentialsRow);
         apiHostRow.connect("changed", updateValidateCredentialsRow);
         apiKeyRow.connect("apply", () => {
-            this.#setApiKey(settings, apiKeyRow, wProvRow);
+            this.#setApiKey(settings, apiKeyRow, selectedWProv());
             updateValidateCredentialsRow();
         });
         apiHostRow.connect("apply", () => {
-            this.#setApiHost(settings, apiHostRow, wProvRow);
+            this.#setApiHost(settings, apiHostRow, selectedWProv());
             updateValidateCredentialsRow();
         });
 
         validateCredentialsButton.connect("clicked", () => {
-            const i = wProvRow.selected;
+            const i = selectedWProv();
             const key = this.#getApiKey(settings, i);
             const host = this.#getApiHost(settings, i);
             this.#validateQWeatherCreds(key, host).then(msg => {
@@ -290,7 +297,7 @@ export class GeneralPage extends Adw.PreferencesPage {
         });
 
         wProvRow.connect("notify::selected", () => {
-            const i = wProvRow.selected;
+            const i = selectedWProv();
 
             settings.set_enum("weather-provider", i + 1);
             settings.apply();
@@ -607,10 +614,9 @@ export class GeneralPage extends Adw.PreferencesPage {
         return map.get(key) ?? "";
     }
 
-    #setApiKey(settings : Gio.Settings, apiKeyRow : Adw.EntryRow, wProvRow : Adw.ComboRow) {
+    #setApiKey(settings : Gio.Settings, apiKeyRow : Adw.EntryRow, providerIndex : number) {
         const v = apiKeyRow.text.trim();
-        const i = wProvRow.selected;
-        const k = WeatherProviderApiKeys[i];
+        const k = WeatherProviderApiKeys[providerIndex];
 
         const map = readGTypeABSS(settings.get_value("api-keys"));
         if(v.length > 0) map.set(k, v);
@@ -622,7 +628,7 @@ export class GeneralPage extends Adw.PreferencesPage {
 
         if(k === OPENWEATHERMAP_API_KEY) {
             // Both versions share the key, so check it with the selected one
-            const isV4 = WeatherProviderKeys[i] === OPENWEATHERMAP4_NAME;
+            const isV4 = WeatherProviderKeys[providerIndex] === OPENWEATHERMAP4_NAME;
             const validation = isV4 ? this.#validateOwm4Key(v) : this.#validateOwm3Key(v);
             validation.then(msg => {
                 if(msg !== null) {
@@ -636,10 +642,9 @@ export class GeneralPage extends Adw.PreferencesPage {
         }
     }
 
-    #setApiHost(settings : Gio.Settings, apiHostRow : Adw.EntryRow, wProvRow : Adw.ComboRow) {
+    #setApiHost(settings : Gio.Settings, apiHostRow : Adw.EntryRow, providerIndex : number) {
         const v = normalizeApiHost(apiHostRow.text);
-        const i = wProvRow.selected;
-        const k = WeatherProviderApiKeys[i];
+        const k = WeatherProviderApiKeys[providerIndex];
 
         const map = readGTypeABSS(settings.get_value("api-hosts"));
         if(v.length > 0) map.set(k, v);

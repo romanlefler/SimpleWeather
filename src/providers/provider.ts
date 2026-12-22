@@ -59,6 +59,17 @@ export const WeatherProviderApiKeys : readonly string[] = Object.freeze([
     "Open-Meteo", OPENWEATHERMAP_API_KEY, "QWeather", OPENWEATHERMAP_API_KEY
 ]);
 
+/**
+ * Indices of the providers listed in Preferences, in the order they're listed.
+ * OpenWeatherMap 3.0 still works, but it's only listed for anyone already using it.
+ */
+export function listedProviders(currentIndex : number) : number[] {
+    const listed = [ 0, 3, 2 ];
+    // Put 3.0 right above 4.0
+    if(currentIndex === 1) listed.splice(1, 0, 1);
+    return listed;
+}
+
 export function provRequiresKey(index : number) : boolean {
     const v : Record<string, boolean> = {
         0: false,
