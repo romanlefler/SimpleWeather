@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: simpleweather\n"
 "Report-Msgid-Bugs-To: simpleweather-gnome@proton.me\n"
-"POT-Creation-Date: 2026-12-21 21:23-0600\n"
+"POT-Creation-Date: 2026-12-21 22:54-0600\n"
 "PO-Revision-Date: 2025-07-23 22:06\n"
 "Last-Translator: \n"
 "Language-Team: Norwegian\n"
@@ -21,7 +21,7 @@ msgstr ""
 msgid "Unnamed Location"
 msgstr ""
 
-#: src/details.ts:60 src/preferences/generalPage.ts:81
+#: src/details.ts:60 src/preferences/generalPage.ts:98
 msgid "Temperature"
 msgstr "Temperatur"
 
@@ -49,7 +49,7 @@ msgstr "Stjerner"
 msgid "UV High"
 msgstr "UV høy"
 
-#: src/details.ts:67 src/preferences/generalPage.ts:109
+#: src/details.ts:67 src/preferences/generalPage.ts:126
 msgid "Pressure"
 msgstr "Trykk"
 
@@ -83,25 +83,25 @@ msgstr "Ugyldig"
 msgid "%s requires an API key and host."
 msgstr ""
 
-#: src/errors.ts:69
+#: src/errors.ts:69 src/preferences/generalPage.ts:408
 msgid "Location unavailable or permission not granted."
 msgstr ""
 
-#: src/errors.ts:91
+#: src/errors.ts:103
 #, javascript-format
 msgid "Service down (%s)"
 msgstr ""
 
-#: src/extension.ts:423
+#: src/extension.ts:431
 msgid "Error!"
 msgstr ""
 
-#: src/extension.ts:447 src/preferences/generalPage.ts:701
+#: src/extension.ts:455 src/preferences/generalPage.ts:825
 #: src/preferences/search.ts:205
 msgid "No Internet"
 msgstr "Ingen Internett"
 
-#: src/extension.ts:453 src/preferences/generalPage.ts:670
+#: src/extension.ts:461 src/preferences/generalPage.ts:794
 msgid "Unknown Error"
 msgstr ""
 
@@ -147,7 +147,7 @@ msgstr "H: %s"
 msgid "L: %s"
 msgstr "L: %s"
 
-#: src/location.ts:64 src/location.ts:74 src/preferences/generalPage.ts:313
+#: src/location.ts:64 src/location.ts:74 src/preferences/generalPage.ts:337
 msgid "My Location"
 msgstr "Min posisjon"
 
@@ -250,7 +250,7 @@ msgstr "Detaljer"
 msgid "Pop-Up"
 msgstr "Sprettopp"
 
-#: src/preferences/detailsPage.ts:129 src/preferences/generalPage.ts:321
+#: src/preferences/detailsPage.ts:129 src/preferences/generalPage.ts:345
 msgid "System"
 msgstr "Systemadministrasjon"
 
@@ -298,7 +298,7 @@ msgstr "Dra og slipp fra bunn for å konfigurere pop-up"
 msgid "Number of Details"
 msgstr ""
 
-#: src/preferences/detailsPage.ts:332 src/preferences/generalPage.ts:370
+#: src/preferences/detailsPage.ts:332 src/preferences/generalPage.ts:477
 msgid "Panel"
 msgstr "Panelet"
 
@@ -385,287 +385,327 @@ msgstr "Navn er påkrevd."
 msgid "Invalid coordinates entry."
 msgstr "Ugyldig koordinatoppføring."
 
-#: src/preferences/generalPage.ts:54 src/preferences/locationsPage.ts:177
+#: src/preferences/generalPage.ts:71 src/preferences/locationsPage.ts:177
 msgid "General"
 msgstr "Generelt"
 
-#: src/preferences/generalPage.ts:60 src/preferences/generalPage.ts:70
+#: src/preferences/generalPage.ts:77 src/preferences/generalPage.ts:87
 msgid "Units"
 msgstr "Enheter"
 
-#: src/preferences/generalPage.ts:61
+#: src/preferences/generalPage.ts:78
 msgid "Configure units of measurement"
 msgstr "Konfigurere måleenheter"
 
-#: src/preferences/generalPage.ts:65
+#: src/preferences/generalPage.ts:82
 msgid "Custom"
 msgstr "Egendefinert"
 
-#: src/preferences/generalPage.ts:65
+#: src/preferences/generalPage.ts:82
 msgid "Metric"
 msgstr "Metrisk"
 
-#: src/preferences/generalPage.ts:65
+#: src/preferences/generalPage.ts:82
 msgid "Metric (m/s)"
 msgstr ""
 
-#: src/preferences/generalPage.ts:65
+#: src/preferences/generalPage.ts:82
 msgid "UK"
 msgstr "Storbritannia"
 
-#: src/preferences/generalPage.ts:65
+#: src/preferences/generalPage.ts:82
 msgid "US"
 msgstr "Amerikansk"
 
-#: src/preferences/generalPage.ts:78
+#: src/preferences/generalPage.ts:95
 msgid "Fahrenheit"
 msgstr "Fahrenheit"
 
-#: src/preferences/generalPage.ts:79
+#: src/preferences/generalPage.ts:96
 msgid "Celsius"
 msgstr "Celsius"
 
-#: src/preferences/generalPage.ts:95
+#: src/preferences/generalPage.ts:112
 msgid "Speed"
 msgstr "Hastighet"
 
-#: src/preferences/generalPage.ts:123
+#: src/preferences/generalPage.ts:140
 msgid "Rain Measurement"
 msgstr "Regnmåling"
 
-#: src/preferences/generalPage.ts:137
+#: src/preferences/generalPage.ts:154
 msgid "Distance"
 msgstr "Avstand"
 
-#: src/preferences/generalPage.ts:165
+#: src/preferences/generalPage.ts:182
 msgid "Arrows"
 msgstr ""
 
-#: src/preferences/generalPage.ts:165
+#: src/preferences/generalPage.ts:182
 msgid "Degrees"
 msgstr "Grader"
 
-#: src/preferences/generalPage.ts:165
+#: src/preferences/generalPage.ts:182
 msgid "Eight-Point Compass"
 msgstr "Eight-Point kompass"
 
-#: src/preferences/generalPage.ts:168
+#: src/preferences/generalPage.ts:185
 msgid "Direction"
 msgstr "Retning"
 
-#: src/preferences/generalPage.ts:179
+#: src/preferences/generalPage.ts:196
 msgid "Simplify Degree Label"
 msgstr ""
 
-#: src/preferences/generalPage.ts:180
+#: src/preferences/generalPage.ts:197
 msgid "Simply show \"°\" instead of \"°F\" or \"°C.\""
 msgstr ""
 
-#: src/preferences/generalPage.ts:191
+#: src/preferences/generalPage.ts:208
 msgid "Weather Service"
 msgstr "Vær tjeneste"
 
-#: src/preferences/generalPage.ts:192
+#: src/preferences/generalPage.ts:209
 msgid "Configure how the weather is attained"
 msgstr "Konfigurer hvordan man oppnår været"
 
-#: src/preferences/generalPage.ts:201 src/preferences/locationsPage.ts:177
+#: src/preferences/generalPage.ts:222 src/preferences/locationsPage.ts:177
 msgid "Weather Provider"
 msgstr "Vær leverandør"
 
-#: src/preferences/generalPage.ts:208
+#: src/preferences/generalPage.ts:231
 msgid "The open-source, most privacy-friendly default."
 msgstr ""
 
-#: src/preferences/generalPage.ts:209
+#: src/preferences/generalPage.ts:232
 msgid "Requires an account with a One Call 3.0 subscription."
 msgstr ""
 
-#: src/preferences/generalPage.ts:210
+#: src/preferences/generalPage.ts:233
 msgid "Recommended primarily for users in mainland China. Requires an account."
 msgstr ""
 
-#: src/preferences/generalPage.ts:223 src/preferences/generalPage.ts:297
+#: src/preferences/generalPage.ts:234
+msgid "Requires an account with a One Call by Call subscription."
+msgstr ""
+
+#: src/preferences/generalPage.ts:247 src/preferences/generalPage.ts:321
 msgid "API Key"
 msgstr ""
 
-#: src/preferences/generalPage.ts:223 src/preferences/generalPage.ts:297
+#: src/preferences/generalPage.ts:247 src/preferences/generalPage.ts:321
 msgid "API Key (Required)"
 msgstr ""
 
-#: src/preferences/generalPage.ts:233 src/preferences/generalPage.ts:302
+#: src/preferences/generalPage.ts:257 src/preferences/generalPage.ts:326
 msgid "API Host"
 msgstr ""
 
-#: src/preferences/generalPage.ts:233 src/preferences/generalPage.ts:302
+#: src/preferences/generalPage.ts:257 src/preferences/generalPage.ts:326
 msgid "API Host (Required)"
 msgstr ""
 
-#: src/preferences/generalPage.ts:243
+#: src/preferences/generalPage.ts:267
 msgid "Validate Credentials"
 msgstr ""
 
-#: src/preferences/generalPage.ts:247
+#: src/preferences/generalPage.ts:271
 msgid "Validate"
 msgstr ""
 
-#: src/preferences/generalPage.ts:281 src/preferences/search.ts:146
+#: src/preferences/generalPage.ts:305 src/preferences/search.ts:146
 msgid "API Credentials Warning"
 msgstr ""
 
-#: src/preferences/generalPage.ts:314
+#: src/preferences/generalPage.ts:338
 msgid "Configure how your location is found"
 msgstr "Konfigurer hvordan din posisjon ble funnet"
 
-#: src/preferences/generalPage.ts:318 src/preferences/generalPage.ts:319
-#: src/preferences/generalPage.ts:320
+#: src/preferences/generalPage.ts:342 src/preferences/generalPage.ts:343
+#: src/preferences/generalPage.ts:344
 msgid "Online"
 msgstr "Pålogget"
 
-#: src/preferences/generalPage.ts:322
+#: src/preferences/generalPage.ts:346
 msgid "Disable"
 msgstr "Deaktiver"
 
-#: src/preferences/generalPage.ts:325
+#: src/preferences/generalPage.ts:349
 msgid "Provider"
 msgstr "Leverandør"
 
-#: src/preferences/generalPage.ts:337
+#: src/preferences/generalPage.ts:387
+msgid "Location is turned off in Settings"
+msgstr ""
+
+#: src/preferences/generalPage.ts:388
+msgid "Turn it on in the Privacy settings, or try an Online provider instead."
+msgstr ""
+
+#: src/preferences/generalPage.ts:394
+msgid "Checking My Location…"
+msgstr ""
+
+#: src/preferences/generalPage.ts:399
+msgid "Found your location"
+msgstr ""
+
+#: src/preferences/generalPage.ts:404
+msgid "Geoclue couldn't find your location"
+msgstr ""
+
+#: src/preferences/generalPage.ts:405 src/preferences/generalPage.ts:409
+msgid "Try an Online provider instead."
+msgstr ""
+
+#: src/preferences/generalPage.ts:412
+msgid "My Location didn't work"
+msgstr ""
+
+#: src/preferences/generalPage.ts:413
+msgid "Check the system log for details, or try a different provider."
+msgstr ""
+
+#: src/preferences/generalPage.ts:444
 msgid "Refresh Interval (Minutes)"
 msgstr "Oppdateringsintervall (minutter)"
 
-#: src/preferences/generalPage.ts:355
+#: src/preferences/generalPage.ts:462
 msgid "Accessibility"
 msgstr "Tilgjengelighet"
 
-#: src/preferences/generalPage.ts:356
+#: src/preferences/generalPage.ts:463
 msgid "Configure accessibility features"
 msgstr "Konfigurer tilgjengelighetsfunksjoner"
 
-#: src/preferences/generalPage.ts:359
+#: src/preferences/generalPage.ts:466
 msgid "High Contrast"
 msgstr "Høy kontrast"
 
-#: src/preferences/generalPage.ts:371
+#: src/preferences/generalPage.ts:478
 msgid "Configure the panel"
 msgstr ""
 
-#: src/preferences/generalPage.ts:375
+#: src/preferences/generalPage.ts:482
 msgid "Center"
 msgstr "Midtstilt"
 
-#: src/preferences/generalPage.ts:375
+#: src/preferences/generalPage.ts:482
 msgid "Left"
 msgstr "Venstre"
 
-#: src/preferences/generalPage.ts:375
+#: src/preferences/generalPage.ts:482
 msgid "Right"
 msgstr "Høyre"
 
-#: src/preferences/generalPage.ts:378
+#: src/preferences/generalPage.ts:485
 msgid "Side of Panel"
 msgstr "Side av Panel"
 
-#: src/preferences/generalPage.ts:391
+#: src/preferences/generalPage.ts:498
 msgid "Order in Panel"
 msgstr "Rekkefølge i Panel"
 
-#: src/preferences/generalPage.ts:408
+#: src/preferences/generalPage.ts:515
 msgid "Pop-Up Offset"
 msgstr ""
 
-#: src/preferences/generalPage.ts:409
+#: src/preferences/generalPage.ts:516
 msgid "Horizontal pop-up offset from 0–100."
 msgstr ""
 
-#: src/preferences/generalPage.ts:451
+#: src/preferences/generalPage.ts:558
 msgid "Show Refresh Button"
 msgstr ""
 
-#: src/preferences/generalPage.ts:462
+#: src/preferences/generalPage.ts:569
 msgid "Hide Error Popup"
 msgstr ""
 
-#: src/preferences/generalPage.ts:463
+#: src/preferences/generalPage.ts:570
 msgid "If the popup just says Error, don't even show it."
 msgstr ""
 
-#: src/preferences/generalPage.ts:476
+#: src/preferences/generalPage.ts:583
 msgid "Icons"
 msgstr ""
 
-#: src/preferences/generalPage.ts:477
+#: src/preferences/generalPage.ts:584
 msgid "Configure the weather icons"
 msgstr ""
 
-#: src/preferences/generalPage.ts:498
+#: src/preferences/generalPage.ts:605
 msgid "Icon Theme"
 msgstr ""
 
-#: src/preferences/generalPage.ts:499
+#: src/preferences/generalPage.ts:606
 msgid ""
 "Icon theme used for weather icons. *Packaged uses the icons included with "
 "the extension."
 msgstr ""
 
-#: src/preferences/generalPage.ts:500 src/preferences/generalPage.ts:547
+#: src/preferences/generalPage.ts:607 src/preferences/generalPage.ts:654
 msgid "Packaged*"
 msgstr ""
 
-#: src/preferences/generalPage.ts:500 src/preferences/generalPage.ts:547
+#: src/preferences/generalPage.ts:607 src/preferences/generalPage.ts:654
 msgid "System Default"
 msgstr ""
 
-#: src/preferences/generalPage.ts:520
+#: src/preferences/generalPage.ts:627
 msgid "Use Symbolic Icons in Pop-Up"
 msgstr ""
 
-#: src/preferences/generalPage.ts:544
+#: src/preferences/generalPage.ts:651
 msgid "Panel Icon Theme"
 msgstr ""
 
-#: src/preferences/generalPage.ts:545
+#: src/preferences/generalPage.ts:652
 msgid "Icon theme used for the weather icon in the panel."
 msgstr ""
 
-#: src/preferences/generalPage.ts:547
+#: src/preferences/generalPage.ts:654
 msgid "Same as Icon Theme"
 msgstr ""
 
-#: src/preferences/generalPage.ts:568
+#: src/preferences/generalPage.ts:675
 msgid "Use Symbolic Icons in Panel"
 msgstr ""
 
-#: src/preferences/generalPage.ts:624
+#: src/preferences/generalPage.ts:733
 msgid "API Key Warning"
 msgstr ""
 
-#: src/preferences/generalPage.ts:666
+#: src/preferences/generalPage.ts:767
 msgid "Key is invalid or is not subscribed to the One Call 3.0 API."
 msgstr ""
 
-#: src/preferences/generalPage.ts:670
+#: src/preferences/generalPage.ts:776
+msgid "Key is invalid or is not subscribed to the One Call by Call plan."
+msgstr ""
+
+#: src/preferences/generalPage.ts:794
 #, javascript-format
 msgid "Error when validating API Key: %s"
 msgstr ""
 
-#: src/preferences/generalPage.ts:681
+#: src/preferences/generalPage.ts:805
 msgid "Host is required."
 msgstr ""
 
-#: src/preferences/generalPage.ts:691
+#: src/preferences/generalPage.ts:815
 msgid "Key or host is invalid."
 msgstr ""
 
-#: src/preferences/generalPage.ts:696
+#: src/preferences/generalPage.ts:820
 msgid "Host is invalid."
 msgstr ""
 
-#: src/preferences/generalPage.ts:702
+#: src/preferences/generalPage.ts:826
 msgid "The API Host returned an invalid response."
 msgstr ""
 
-#: src/preferences/generalPage.ts:703
+#: src/preferences/generalPage.ts:827
 msgid "Error when validating credentials."
 msgstr ""
 
@@ -851,12 +891,12 @@ msgstr "Stormy"
 msgid "Windy"
 msgstr "Kuling"
 
-#: src/welcome.ts:54
+#: src/welcome.ts:96
 #, javascript-format
 msgid "Welcome to %s"
 msgstr "Velkommen til %s"
 
-#: src/welcome.ts:75
+#: src/welcome.ts:117
 #, javascript-format
 msgid ""
 "%s occasionally connects to the selected weather service. By default, it "
@@ -873,24 +913,24 @@ msgstr ""
 "  •  %s, for å søke etter lokasjoner med navn\n"
 "\n"
 
-#: src/welcome.ts:84
+#: src/welcome.ts:126
 #, javascript-format
 msgid "Thank you for installing %s!"
 msgstr "Takk for at du installerte %s!"
 
-#: src/welcome.ts:100
+#: src/welcome.ts:142
 msgid "Abort"
 msgstr "Avbryt"
 
-#: src/welcome.ts:152
+#: src/welcome.ts:187
 msgid "Manual Configuration"
 msgstr ""
 
-#: src/welcome.ts:172
+#: src/welcome.ts:207
 msgid "Failed to detect location."
 msgstr ""
 
-#: src/welcome.ts:175
+#: src/welcome.ts:210
 msgid "Please configure your location and units manually."
 msgstr ""
 

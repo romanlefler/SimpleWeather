@@ -44,6 +44,7 @@
 
 - Croatian (thanks drdrummie)
 - Hungarian (thanks HofiOne)
+- Italian
 
 # v51.0.2
 
