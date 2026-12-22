@@ -18,6 +18,7 @@
 - Packaged icons in the panel are now the same size as other panel icons (thanks HofiOne)
 - Fix subtitle for "Simplify Degree Label" option that suggested it did the opposite of what it does when Enabled
 - Weather now refreshes as soon as the internet connection comes back instead of waiting for the next refresh
+- Pop-up shows why My Location failed, like "No Internet", instead of a generic error
 
 ## Bug Fixes
 
@@ -28,6 +29,7 @@
 - Fixed the extension setting itself up twice when disabled and re-enabled during first-time setup
 - Fixed My Location still using the last found location after its provider is set to Disable
 - Fixed a My Location provider error, like being rate limited, breaking the weather until the next My Location refresh
+- Fixed My Location showing "Error!" at startup instead of waiting for the internet to connect
 - Fixed OpenWeatherMap API key echoing to the system log (thanks Maduka Jayalath)
 
 ## Translations

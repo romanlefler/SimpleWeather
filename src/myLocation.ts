@@ -104,14 +104,16 @@ export async function getMyLocation() : Promise<MyLocResult> {
         cachedMyLoc = loc;
     }
     catch (e) {
+        // With no old location to fall back on, the caller needs the real error
+        // to tell no internet apart from other failures and to show its message
+        if(!cachedMyLoc) throw e;
         console.error(e);
     }
-    isGettingLoc = null;
-    lastGotTime = new Date();
-
-    if (cachedMyLoc) return cachedMyLoc;
-
-    throw new Error("Failed to get My Location.");
+    finally {
+        isGettingLoc = null;
+        lastGotTime = new Date();
+    }
+    return cloneCache();
 }
 
 async function ipinfoGetLoc() : Promise<MyLocResult> {

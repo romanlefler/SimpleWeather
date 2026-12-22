@@ -127,7 +127,7 @@ export async function setFirstTimeConfig(settings : Gio.Settings) {
     try {
         myLoc = await getMyLocation();
     } catch(e) {
-        console.log("SimpleWeather caught get my location error in autoconfig.");
+        console.log(`SimpleWeather caught get my location error in autoconfig: ${e}`);
     }
     // Some providers succeed but don't know the country
     const ipCc = normalizeCountryCode(myLoc?.country ?? null);
