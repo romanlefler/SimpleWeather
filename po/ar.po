@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: simpleweather\n"
 "Report-Msgid-Bugs-To: simpleweather-gnome@proton.me\n"
-"POT-Creation-Date: 2026-08-13 00:08-0500\n"
+"POT-Creation-Date: 2026-12-21 21:23-0600\n"
 "PO-Revision-Date: 2025-07-23 22:06\n"
 "Last-Translator: \n"
 "Language-Team: Arabic\n"
@@ -18,11 +18,11 @@ msgstr ""
 "X-Crowdin-File: simple-weather@romanlefler.com.pot\n"
 "X-Crowdin-File-ID: 2\n"
 
-#: src/autoConfig.ts:115
+#: src/autoConfig.ts:152
 msgid "Unnamed Location"
 msgstr ""
 
-#: src/details.ts:60 src/preferences/generalPage.ts:70
+#: src/details.ts:60 src/preferences/generalPage.ts:81
 msgid "Temperature"
 msgstr "درجة"
 
@@ -50,7 +50,7 @@ msgstr "الغاز"
 msgid "UV High"
 msgstr "UV عالي"
 
-#: src/details.ts:67 src/preferences/generalPage.ts:98
+#: src/details.ts:67 src/preferences/generalPage.ts:109
 msgid "Pressure"
 msgstr "الضغط"
 
@@ -74,71 +74,81 @@ msgstr "غلاف سحابي"
 msgid "Sun Countdown"
 msgstr ""
 
-#: src/details.ts:77 src/layouts/classic.ts:217
-#: src/layouts/defaultlayout.ts:317
+#: src/details.ts:77 src/layouts/classic.ts:245
+#: src/layouts/defaultlayout.ts:352
 msgid "Invalid"
 msgstr "غير صالح"
 
 #: src/errors.ts:57
+#, javascript-format
+msgid "%s requires an API key and host."
+msgstr ""
+
+#: src/errors.ts:69
 msgid "Location unavailable or permission not granted."
 msgstr ""
 
-#: src/errors.ts:79
+#: src/errors.ts:91
 #, javascript-format
 msgid "Service down (%s)"
 msgstr ""
 
-#: src/extension.ts:368 src/preferences/search.ts:164
+#: src/extension.ts:423
+msgid "Error!"
+msgstr ""
+
+#: src/extension.ts:447 src/preferences/generalPage.ts:701
+#: src/preferences/search.ts:205
 msgid "No Internet"
 msgstr "لا يوجد إنترنت"
 
-#: src/extension.ts:374 src/preferences/generalPage.ts:441
+#: src/extension.ts:453 src/preferences/generalPage.ts:670
 msgid "Unknown Error"
 msgstr ""
 
-#: src/lang.ts:126 src/layouts/defaultlayout.ts:246
+#: src/lang.ts:145 src/layouts/defaultlayout.ts:276
 msgid "Today"
 msgstr "اليوم"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Monday"
 msgstr "الاثنين"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Sunday"
 msgstr "الأحد"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Tuesday"
 msgstr "الثلاثاء"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Wednesday"
 msgstr "الأربعاء"
 
-#: src/lang.ts:130
+#: src/lang.ts:149
 msgid "Friday"
 msgstr "الجمعة"
 
-#: src/lang.ts:130
+#: src/lang.ts:149
 msgid "Saturday"
 msgstr "السبت"
 
-#: src/lang.ts:130
+#: src/lang.ts:149
 msgid "Thursday"
 msgstr "الخميس"
 
-#: src/layouts/defaultlayout.ts:302
+#: src/layouts/defaultlayout.ts:337
 #, javascript-format
 msgid "H: %s"
 msgstr ""
 
-#: src/layouts/defaultlayout.ts:303
+#: src/layouts/defaultlayout.ts:338
 #, javascript-format
 msgid "L: %s"
 msgstr ""
 
-#: src/location.ts:64 src/location.ts:74 src/preferences/generalPage.ts:211
+#: src/location.ts:64 src/location.ts:74 src/preferences/generalPage.ts:313
 msgid "My Location"
 msgstr "موقعي"
 
@@ -162,19 +172,19 @@ msgstr "%f°E"
 msgid "%f°W"
 msgstr "%f°W"
 
-#: src/popup.ts:34
+#: src/popup.ts:83
 msgid "Weather Data"
 msgstr "بيانات الطقس"
 
-#: src/popup.ts:92
+#: src/popup.ts:134
 msgid "Refresh"
 msgstr ""
 
-#: src/popup.ts:128 src/preferences/aboutPage.ts:90
+#: src/popup.ts:170 src/preferences/aboutPage.ts:90
 msgid "Settings"
 msgstr "الإعدادات"
 
-#: src/popup.ts:247
+#: src/popup.ts:306
 msgid "Retry"
 msgstr ""
 
@@ -206,30 +216,30 @@ msgstr ""
 msgid "Copy"
 msgstr "نسخ"
 
-#: src/preferences/aboutPage.ts:116
+#: src/preferences/aboutPage.ts:118
 msgid "Copied settings JSON to clipboard."
 msgstr "تم نسخ الإعدادات JSON إلى الحافظة."
 
-#: src/preferences/aboutPage.ts:130
+#: src/preferences/aboutPage.ts:132
 #, javascript-format
 msgid "Contributions and translations are welcome! Read how on %s."
 msgstr "المساهمات والترجمات مرحب بها! اقرأ كيف على %s."
 
-#: src/preferences/aboutPage.ts:133
+#: src/preferences/aboutPage.ts:135
 #, javascript-format
 msgid "If you like this extension, consider starring it on %s."
 msgstr "إذا أعجبك هذا التمديد، فكر في بدئه على %s."
 
-#: src/preferences/aboutPage.ts:136
+#: src/preferences/aboutPage.ts:138
 msgid "here"
 msgstr "هنا"
 
-#: src/preferences/aboutPage.ts:138
+#: src/preferences/aboutPage.ts:140
 #, javascript-format
 msgid "Report bugs or request new features %s."
 msgstr "الإبلاغ عن الأخطاء أو طلب ميزات جديدة %s."
 
-#: src/preferences/aboutPage.ts:142 src/preferences/aboutPage.ts:152
+#: src/preferences/aboutPage.ts:144 src/preferences/aboutPage.ts:154
 msgid "Credits"
 msgstr "الاعتمادات"
 
@@ -241,7 +251,7 @@ msgstr "التفاصيل"
 msgid "Pop-Up"
 msgstr "أعلى"
 
-#: src/preferences/detailsPage.ts:129 src/preferences/generalPage.ts:218
+#: src/preferences/detailsPage.ts:129 src/preferences/generalPage.ts:321
 msgid "System"
 msgstr "النظام"
 
@@ -289,7 +299,7 @@ msgstr "السحب والإسقاط من الأسفل لتكوين النواف�
 msgid "Number of Details"
 msgstr ""
 
-#: src/preferences/detailsPage.ts:332 src/preferences/generalPage.ts:267
+#: src/preferences/detailsPage.ts:332 src/preferences/generalPage.ts:370
 msgid "Panel"
 msgstr "لوحة"
 
@@ -309,11 +319,23 @@ msgstr "تفاصيل اللوحة الثانوية"
 msgid "Show Condition Icon"
 msgstr "إظهار أيقونة الحالة"
 
-#: src/preferences/detailsPage.ts:387
+#: src/preferences/detailsPage.ts:389
+msgid "Condition Icon Position"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:390
+msgid "After Text"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:390
+msgid "Before Text"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:401
 msgid "Show Sunrise/Sunset"
 msgstr "إظهار الشمس/الغطاء الشمسي"
 
-#: src/preferences/detailsPage.ts:398
+#: src/preferences/detailsPage.ts:412
 msgid "Use Countdown for Sun"
 msgstr ""
 
@@ -364,192 +386,295 @@ msgstr "الاسم مطلوب."
 msgid "Invalid coordinates entry."
 msgstr "إدخال إحداثيات غير صالحة."
 
-#: src/preferences/generalPage.ts:43
+#: src/preferences/generalPage.ts:54 src/preferences/locationsPage.ts:177
 msgid "General"
 msgstr "عام"
 
-#: src/preferences/generalPage.ts:49 src/preferences/generalPage.ts:59
+#: src/preferences/generalPage.ts:60 src/preferences/generalPage.ts:70
 msgid "Units"
 msgstr "الوحدات"
 
-#: src/preferences/generalPage.ts:50
+#: src/preferences/generalPage.ts:61
 msgid "Configure units of measurement"
 msgstr "تكوين وحدات القياس"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:65
 msgid "Custom"
 msgstr "مخصص"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:65
 msgid "Metric"
 msgstr "متري"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:65
 msgid "Metric (m/s)"
 msgstr ""
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:65
 msgid "UK"
 msgstr "المملكة المتحدة"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:65
 msgid "US"
 msgstr "الولايات المتحدة"
 
-#: src/preferences/generalPage.ts:67
+#: src/preferences/generalPage.ts:78
 msgid "Fahrenheit"
 msgstr "Fahrenheit"
 
-#: src/preferences/generalPage.ts:68
+#: src/preferences/generalPage.ts:79
 msgid "Celsius"
 msgstr "سيلسيوس"
 
-#: src/preferences/generalPage.ts:84
+#: src/preferences/generalPage.ts:95
 msgid "Speed"
 msgstr "السرعة"
 
-#: src/preferences/generalPage.ts:112
+#: src/preferences/generalPage.ts:123
 msgid "Rain Measurement"
 msgstr "قياس الأمطار"
 
-#: src/preferences/generalPage.ts:126
+#: src/preferences/generalPage.ts:137
 msgid "Distance"
 msgstr "المسافة"
 
-#: src/preferences/generalPage.ts:154
+#: src/preferences/generalPage.ts:165
+msgid "Arrows"
+msgstr ""
+
+#: src/preferences/generalPage.ts:165
 msgid "Degrees"
 msgstr "الدرجات"
 
-#: src/preferences/generalPage.ts:154
+#: src/preferences/generalPage.ts:165
 msgid "Eight-Point Compass"
 msgstr "بوصلة من 8 نقاط"
 
-#: src/preferences/generalPage.ts:157
+#: src/preferences/generalPage.ts:168
 msgid "Direction"
 msgstr "الاتجاه"
 
-#: src/preferences/generalPage.ts:169
+#: src/preferences/generalPage.ts:179
+msgid "Simplify Degree Label"
+msgstr ""
+
+#: src/preferences/generalPage.ts:180
+msgid "Simply show \"°\" instead of \"°F\" or \"°C.\""
+msgstr ""
+
+#: src/preferences/generalPage.ts:191
 msgid "Weather Service"
 msgstr "خدمة الطقس"
 
-#: src/preferences/generalPage.ts:170
+#: src/preferences/generalPage.ts:192
 msgid "Configure how the weather is attained"
 msgstr "تكوين كيفية تحقيق الطقس"
 
-#: src/preferences/generalPage.ts:179
+#: src/preferences/generalPage.ts:201 src/preferences/locationsPage.ts:177
 msgid "Weather Provider"
 msgstr "موفر الطقس"
 
-#: src/preferences/generalPage.ts:190 src/preferences/generalPage.ts:199
+#: src/preferences/generalPage.ts:208
+msgid "The open-source, most privacy-friendly default."
+msgstr ""
+
+#: src/preferences/generalPage.ts:209
+msgid "Requires an account with a One Call 3.0 subscription."
+msgstr ""
+
+#: src/preferences/generalPage.ts:210
+msgid "Recommended primarily for users in mainland China. Requires an account."
+msgstr ""
+
+#: src/preferences/generalPage.ts:223 src/preferences/generalPage.ts:297
 msgid "API Key"
 msgstr ""
 
-#: src/preferences/generalPage.ts:190 src/preferences/generalPage.ts:199
+#: src/preferences/generalPage.ts:223 src/preferences/generalPage.ts:297
 msgid "API Key (Required)"
 msgstr ""
 
-#: src/preferences/generalPage.ts:212
+#: src/preferences/generalPage.ts:233 src/preferences/generalPage.ts:302
+msgid "API Host"
+msgstr ""
+
+#: src/preferences/generalPage.ts:233 src/preferences/generalPage.ts:302
+msgid "API Host (Required)"
+msgstr ""
+
+#: src/preferences/generalPage.ts:243
+msgid "Validate Credentials"
+msgstr ""
+
+#: src/preferences/generalPage.ts:247
+msgid "Validate"
+msgstr ""
+
+#: src/preferences/generalPage.ts:281 src/preferences/search.ts:146
+msgid "API Credentials Warning"
+msgstr ""
+
+#: src/preferences/generalPage.ts:314
 msgid "Configure how your location is found"
 msgstr "تكوين كيفية العثور على موقعك"
 
-#: src/preferences/generalPage.ts:216 src/preferences/generalPage.ts:217
+#: src/preferences/generalPage.ts:318 src/preferences/generalPage.ts:319
+#: src/preferences/generalPage.ts:320
 msgid "Online"
 msgstr "متصل"
 
-#: src/preferences/generalPage.ts:219
+#: src/preferences/generalPage.ts:322
 msgid "Disable"
 msgstr "تعطيل"
 
-#: src/preferences/generalPage.ts:222
+#: src/preferences/generalPage.ts:325
 msgid "Provider"
 msgstr "موفر"
 
-#: src/preferences/generalPage.ts:234
+#: src/preferences/generalPage.ts:337
 msgid "Refresh Interval (Minutes)"
 msgstr "الفاصل الزمني للتحديث (دقائق)"
 
-#: src/preferences/generalPage.ts:252
+#: src/preferences/generalPage.ts:355
 msgid "Accessibility"
 msgstr "إمكانية الوصول"
 
-#: src/preferences/generalPage.ts:253
+#: src/preferences/generalPage.ts:356
 msgid "Configure accessibility features"
 msgstr "تهيئة ميزات إمكانية الوصول"
 
-#: src/preferences/generalPage.ts:256
+#: src/preferences/generalPage.ts:359
 msgid "High Contrast"
 msgstr "تباين عالي"
 
-#: src/preferences/generalPage.ts:268
+#: src/preferences/generalPage.ts:371
 msgid "Configure the panel"
 msgstr ""
 
-#: src/preferences/generalPage.ts:272
+#: src/preferences/generalPage.ts:375
 msgid "Center"
 msgstr "الوسط"
 
-#: src/preferences/generalPage.ts:272
+#: src/preferences/generalPage.ts:375
 msgid "Left"
 msgstr "اليسار"
 
-#: src/preferences/generalPage.ts:272
+#: src/preferences/generalPage.ts:375
 msgid "Right"
 msgstr "يمين"
 
-#: src/preferences/generalPage.ts:275
+#: src/preferences/generalPage.ts:378
 msgid "Side of Panel"
 msgstr "جانب الفريق"
 
-#: src/preferences/generalPage.ts:288
+#: src/preferences/generalPage.ts:391
 msgid "Order in Panel"
 msgstr "الترتيب في اللوحة"
 
-#: src/preferences/generalPage.ts:305
+#: src/preferences/generalPage.ts:408
 msgid "Pop-Up Offset"
 msgstr ""
 
-#: src/preferences/generalPage.ts:306
+#: src/preferences/generalPage.ts:409
 msgid "Horizontal pop-up offset from 0–100."
 msgstr ""
 
-#: src/preferences/generalPage.ts:346
-msgid "Use Symbolic Icons in Panel"
-msgstr ""
-
-#: src/preferences/generalPage.ts:356
-msgid "Always Use Packaged Icons"
-msgstr ""
-
-#: src/preferences/generalPage.ts:367
+#: src/preferences/generalPage.ts:451
 msgid "Show Refresh Button"
 msgstr ""
 
-#: src/preferences/generalPage.ts:378
+#: src/preferences/generalPage.ts:462
 msgid "Hide Error Popup"
 msgstr ""
 
-#: src/preferences/generalPage.ts:379
+#: src/preferences/generalPage.ts:463
 msgid "If the popup just says Error, don't even show it."
 msgstr ""
 
-#: src/preferences/generalPage.ts:414
+#: src/preferences/generalPage.ts:476
+msgid "Icons"
+msgstr ""
+
+#: src/preferences/generalPage.ts:477
+msgid "Configure the weather icons"
+msgstr ""
+
+#: src/preferences/generalPage.ts:498
+msgid "Icon Theme"
+msgstr ""
+
+#: src/preferences/generalPage.ts:499
+msgid ""
+"Icon theme used for weather icons. *Packaged uses the icons included with "
+"the extension."
+msgstr ""
+
+#: src/preferences/generalPage.ts:500 src/preferences/generalPage.ts:547
+msgid "Packaged*"
+msgstr ""
+
+#: src/preferences/generalPage.ts:500 src/preferences/generalPage.ts:547
+msgid "System Default"
+msgstr ""
+
+#: src/preferences/generalPage.ts:520
+msgid "Use Symbolic Icons in Pop-Up"
+msgstr ""
+
+#: src/preferences/generalPage.ts:544
+msgid "Panel Icon Theme"
+msgstr ""
+
+#: src/preferences/generalPage.ts:545
+msgid "Icon theme used for the weather icon in the panel."
+msgstr ""
+
+#: src/preferences/generalPage.ts:547
+msgid "Same as Icon Theme"
+msgstr ""
+
+#: src/preferences/generalPage.ts:568
+msgid "Use Symbolic Icons in Panel"
+msgstr ""
+
+#: src/preferences/generalPage.ts:624
 msgid "API Key Warning"
 msgstr ""
 
-#: src/preferences/generalPage.ts:437
+#: src/preferences/generalPage.ts:666
 msgid "Key is invalid or is not subscribed to the One Call 3.0 API."
 msgstr ""
 
-#: src/preferences/generalPage.ts:441
+#: src/preferences/generalPage.ts:670
 #, javascript-format
 msgid "Error when validating API Key: %s"
+msgstr ""
+
+#: src/preferences/generalPage.ts:681
+msgid "Host is required."
+msgstr ""
+
+#: src/preferences/generalPage.ts:691
+msgid "Key or host is invalid."
+msgstr ""
+
+#: src/preferences/generalPage.ts:696
+msgid "Host is invalid."
+msgstr ""
+
+#: src/preferences/generalPage.ts:702
+msgid "The API Host returned an invalid response."
+msgstr ""
+
+#: src/preferences/generalPage.ts:703
+msgid "Error when validating credentials."
 msgstr ""
 
 #: src/preferences/locationsPage.ts:57 src/preferences/locationsPage.ts:80
 msgid "Locations"
 msgstr "المواقع"
 
-#: src/preferences/locationsPage.ts:70 src/preferences/search.ts:80
+#: src/preferences/locationsPage.ts:70 src/preferences/search.ts:96
 msgid "Add"
 msgstr "إضافة"
 
@@ -569,49 +694,64 @@ msgstr "أضف هنا"
 msgid "Add By Coords"
 msgstr ""
 
-#: src/preferences/locationsPage.ts:214
+#: src/preferences/locationsPage.ts:162
+msgid "Location Search"
+msgstr ""
+
+#: src/preferences/locationsPage.ts:168
+msgid "Search Provider"
+msgstr ""
+
+#: src/preferences/locationsPage.ts:176
+#, javascript-format
+msgid ""
+"QWeather requires you to input your credentials in the %s section in %s."
+msgstr ""
+
+#: src/preferences/locationsPage.ts:246
 #, javascript-format
 msgid "Are you sure you want delete %s?"
 msgstr "هل أنت متأكد من أنك تريد حذف %s؟"
 
-#: src/preferences/locationsPage.ts:215
+#: src/preferences/locationsPage.ts:247
 msgid "Cancel"
 msgstr "إلغاء"
 
-#: src/preferences/locationsPage.ts:215
+#: src/preferences/locationsPage.ts:247
 msgid "Delete"
 msgstr "حذف"
 
-#: src/preferences/locationsPage.ts:256
+#: src/preferences/locationsPage.ts:288
 #, javascript-format
 msgid "Internal Error: %s"
 msgstr "خطأ داخلي: %s"
 
-#: src/preferences/locationsPage.ts:257
+#: src/preferences/locationsPage.ts:289
 msgid "Internal Error"
 msgstr "خطأ داخلي"
 
-#: src/preferences/locationsPage.ts:282
+#: src/preferences/locationsPage.ts:314
 msgid "Something else edited the locations."
 msgstr "شيء آخر قام بتحرير المواقع."
 
-#: src/preferences/search.ts:50
+#: src/preferences/search.ts:66
 msgid "Search Location"
 msgstr "موقع البحث"
 
-#: src/preferences/search.ts:59
+#: src/preferences/search.ts:75
 msgid "City, Neighborhood, etc."
 msgstr "المدينة، الجوار، إلخ."
 
-#: src/preferences/search.ts:64
+#: src/preferences/search.ts:80
 msgid "Search"
 msgstr "البحث"
 
-#: src/preferences/search.ts:212
+#: src/preferences/search.ts:261 src/preferences/search.ts:313
+#: src/preferences/search.ts:364
 msgid "No results."
 msgstr "لا توجد نتائج."
 
-#: src/preferences/search.ts:217
+#: src/preferences/search.ts:271 src/preferences/search.ts:374
 msgid "No copyright information available."
 msgstr "لا تتوفر معلومات عن حقوق التأليف والنشر."
 
@@ -635,86 +775,86 @@ msgstr "تجاهل"
 msgid "Open GitHub"
 msgstr "Open GitHub"
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "E"
 msgstr ""
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "N"
 msgstr ""
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "NE"
 msgstr ""
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "NW"
 msgstr ""
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "S"
 msgstr ""
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "SE"
 msgstr ""
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "SW"
 msgstr ""
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "W"
 msgstr ""
 
-#: src/units.ts:302
+#: src/units.ts:342
 msgid "Now"
 msgstr ""
 
-#: src/units.ts:303
+#: src/units.ts:343
 #, javascript-format
 msgid "%d h"
 msgstr ""
 
-#: src/units.ts:304
+#: src/units.ts:344
 #, javascript-format
 msgid "%d min"
 msgstr ""
 
-#: src/weather.ts:109
+#: src/weather.ts:123
 msgid "Clear"
 msgstr "مسح"
 
-#: src/weather.ts:109
+#: src/weather.ts:123
 msgid "Sunny"
 msgstr "Sunny"
 
-#: src/weather.ts:111
+#: src/weather.ts:125
 msgid "Cloudy"
 msgstr "غيوم"
 
-#: src/weather.ts:113
+#: src/weather.ts:127
 msgid "Rainy"
 msgstr "Rainy"
 
-#: src/weather.ts:115
+#: src/weather.ts:129
 msgid "Snowy"
 msgstr "Snowy"
 
-#: src/weather.ts:117
+#: src/weather.ts:131
 msgid "Stormy"
 msgstr "Stormy"
 
-#: src/weather.ts:119
+#: src/weather.ts:133
 msgid "Windy"
 msgstr "الرياب"
 
-#: src/welcome.ts:53
+#: src/welcome.ts:54
 #, javascript-format
 msgid "Welcome to %s"
 msgstr "مرحبا بكم في %s"
 
-#: src/welcome.ts:74
+#: src/welcome.ts:75
 #, javascript-format
 msgid ""
 "%s occasionally connects to the selected weather service. By default, it "
@@ -731,24 +871,24 @@ msgstr ""
 "  •  %s، للبحث في المواقع بالاسم\n"
 "\n"
 
-#: src/welcome.ts:83
+#: src/welcome.ts:84
 #, javascript-format
 msgid "Thank you for installing %s!"
 msgstr "شكرا لك على تثبيت %s!"
 
-#: src/welcome.ts:99
+#: src/welcome.ts:100
 msgid "Abort"
 msgstr "الغاء"
 
-#: src/welcome.ts:151
+#: src/welcome.ts:152
 msgid "Manual Configuration"
 msgstr ""
 
-#: src/welcome.ts:171
+#: src/welcome.ts:172
 msgid "Failed to detect location."
 msgstr ""
 
-#: src/welcome.ts:174
+#: src/welcome.ts:175
 msgid "Please configure your location and units manually."
 msgstr ""
 

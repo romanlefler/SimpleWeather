@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: simpleweather\n"
 "Report-Msgid-Bugs-To: simpleweather-gnome@proton.me\n"
-"POT-Creation-Date: 2026-08-13 00:08-0500\n"
+"POT-Creation-Date: 2026-12-21 21:23-0600\n"
 "PO-Revision-Date: 2025-08-24 14:37+0800\n"
 "Last-Translator: Fakhrul Rijal <frijal@gmail.com>\n"
 "Language-Team: English\n"
@@ -18,11 +18,11 @@ msgstr ""
 "X-Crowdin-File-ID: 2\n"
 "X-Generator: Poedit 3.6\n"
 
-#: src/autoConfig.ts:115
+#: src/autoConfig.ts:152
 msgid "Unnamed Location"
 msgstr ""
 
-#: src/details.ts:60 src/preferences/generalPage.ts:70
+#: src/details.ts:60 src/preferences/generalPage.ts:81
 msgid "Temperature"
 msgstr "Temperatur"
 
@@ -50,7 +50,7 @@ msgstr "Hembusan Angin"
 msgid "UV High"
 msgstr "Sinar UV"
 
-#: src/details.ts:67 src/preferences/generalPage.ts:98
+#: src/details.ts:67 src/preferences/generalPage.ts:109
 msgid "Pressure"
 msgstr "Tekanan"
 
@@ -74,71 +74,81 @@ msgstr "Tertutup Awan"
 msgid "Sun Countdown"
 msgstr "Menjelang Terbenam"
 
-#: src/details.ts:77 src/layouts/classic.ts:217
-#: src/layouts/defaultlayout.ts:317
+#: src/details.ts:77 src/layouts/classic.ts:245
+#: src/layouts/defaultlayout.ts:352
 msgid "Invalid"
 msgstr "Gagal"
 
 #: src/errors.ts:57
+#, javascript-format
+msgid "%s requires an API key and host."
+msgstr ""
+
+#: src/errors.ts:69
 msgid "Location unavailable or permission not granted."
 msgstr "Lokasi tidak tersedia atau izin tidak diberikan."
 
-#: src/errors.ts:79
+#: src/errors.ts:91
 #, javascript-format
 msgid "Service down (%s)"
 msgstr "Layanan tidak tersedia (%s)"
 
-#: src/extension.ts:368 src/preferences/search.ts:164
+#: src/extension.ts:423
+msgid "Error!"
+msgstr ""
+
+#: src/extension.ts:447 src/preferences/generalPage.ts:701
+#: src/preferences/search.ts:205
 msgid "No Internet"
 msgstr "Tidak ada Internet"
 
-#: src/extension.ts:374 src/preferences/generalPage.ts:441
+#: src/extension.ts:453 src/preferences/generalPage.ts:670
 msgid "Unknown Error"
 msgstr "Kesalahan yang Tidak Diketahui"
 
-#: src/lang.ts:126 src/layouts/defaultlayout.ts:246
+#: src/lang.ts:145 src/layouts/defaultlayout.ts:276
 msgid "Today"
 msgstr "Hari ini"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Monday"
 msgstr "Senin"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Sunday"
 msgstr "Minggu"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Tuesday"
 msgstr "Selasa"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Wednesday"
 msgstr "Rabu"
 
-#: src/lang.ts:130
+#: src/lang.ts:149
 msgid "Friday"
 msgstr "Jumat"
 
-#: src/lang.ts:130
+#: src/lang.ts:149
 msgid "Saturday"
 msgstr "Sabtu"
 
-#: src/lang.ts:130
+#: src/lang.ts:149
 msgid "Thursday"
 msgstr "Kamis"
 
-#: src/layouts/defaultlayout.ts:302
+#: src/layouts/defaultlayout.ts:337
 #, javascript-format
 msgid "H: %s"
 msgstr "T: %s"
 
-#: src/layouts/defaultlayout.ts:303
+#: src/layouts/defaultlayout.ts:338
 #, javascript-format
 msgid "L: %s"
 msgstr "R: %s"
 
-#: src/location.ts:64 src/location.ts:74 src/preferences/generalPage.ts:211
+#: src/location.ts:64 src/location.ts:74 src/preferences/generalPage.ts:313
 msgid "My Location"
 msgstr "Lokasi Saya"
 
@@ -162,19 +172,19 @@ msgstr "%f°T"
 msgid "%f°W"
 msgstr "%f°B"
 
-#: src/popup.ts:34
+#: src/popup.ts:83
 msgid "Weather Data"
 msgstr "Data Cuaca"
 
-#: src/popup.ts:92
+#: src/popup.ts:134
 msgid "Refresh"
 msgstr "Segarkan"
 
-#: src/popup.ts:128 src/preferences/aboutPage.ts:90
+#: src/popup.ts:170 src/preferences/aboutPage.ts:90
 msgid "Settings"
 msgstr "Setelan"
 
-#: src/popup.ts:247
+#: src/popup.ts:306
 msgid "Retry"
 msgstr "Ulangi"
 
@@ -206,30 +216,30 @@ msgstr "Git Hash"
 msgid "Copy"
 msgstr "Salin"
 
-#: src/preferences/aboutPage.ts:116
+#: src/preferences/aboutPage.ts:118
 msgid "Copied settings JSON to clipboard."
 msgstr "Salin setelan JSON ke papan klip."
 
-#: src/preferences/aboutPage.ts:130
+#: src/preferences/aboutPage.ts:132
 #, javascript-format
 msgid "Contributions and translations are welcome! Read how on %s."
 msgstr "Kontribusi dan terjemahan sudah dibuka! baca di %s."
 
-#: src/preferences/aboutPage.ts:133
+#: src/preferences/aboutPage.ts:135
 #, javascript-format
 msgid "If you like this extension, consider starring it on %s."
 msgstr "Kalau anda berkenan, berikan bintang di %s."
 
-#: src/preferences/aboutPage.ts:136
+#: src/preferences/aboutPage.ts:138
 msgid "here"
 msgstr "disini"
 
-#: src/preferences/aboutPage.ts:138
+#: src/preferences/aboutPage.ts:140
 #, javascript-format
 msgid "Report bugs or request new features %s."
 msgstr "Laporkan bug atau minta fitur baru %s."
 
-#: src/preferences/aboutPage.ts:142 src/preferences/aboutPage.ts:152
+#: src/preferences/aboutPage.ts:144 src/preferences/aboutPage.ts:154
 msgid "Credits"
 msgstr "Kredit"
 
@@ -241,7 +251,7 @@ msgstr "Detail"
 msgid "Pop-Up"
 msgstr "Pop-Up"
 
-#: src/preferences/detailsPage.ts:129 src/preferences/generalPage.ts:218
+#: src/preferences/detailsPage.ts:129 src/preferences/generalPage.ts:321
 msgid "System"
 msgstr "Sistem"
 
@@ -289,7 +299,7 @@ msgstr "Geser dari bawah untuk mengatur pop-up"
 msgid "Number of Details"
 msgstr ""
 
-#: src/preferences/detailsPage.ts:332 src/preferences/generalPage.ts:267
+#: src/preferences/detailsPage.ts:332 src/preferences/generalPage.ts:370
 msgid "Panel"
 msgstr "Panel"
 
@@ -309,11 +319,23 @@ msgstr "Detail Panel Kedua"
 msgid "Show Condition Icon"
 msgstr "Tampilkan Ikon Kondisi"
 
-#: src/preferences/detailsPage.ts:387
+#: src/preferences/detailsPage.ts:389
+msgid "Condition Icon Position"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:390
+msgid "After Text"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:390
+msgid "Before Text"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:401
 msgid "Show Sunrise/Sunset"
 msgstr "Tampilkan Pagi/Petang"
 
-#: src/preferences/detailsPage.ts:398
+#: src/preferences/detailsPage.ts:412
 msgid "Use Countdown for Sun"
 msgstr "Gunakan Perhitungan Matahari"
 
@@ -364,192 +386,295 @@ msgstr "Nama di perlukan."
 msgid "Invalid coordinates entry."
 msgstr "Info koordinat salah."
 
-#: src/preferences/generalPage.ts:43
+#: src/preferences/generalPage.ts:54 src/preferences/locationsPage.ts:177
 msgid "General"
 msgstr "Umum"
 
-#: src/preferences/generalPage.ts:49 src/preferences/generalPage.ts:59
+#: src/preferences/generalPage.ts:60 src/preferences/generalPage.ts:70
 msgid "Units"
 msgstr "Unit"
 
-#: src/preferences/generalPage.ts:50
+#: src/preferences/generalPage.ts:61
 msgid "Configure units of measurement"
 msgstr "Atur jenis pengukuran"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:65
 msgid "Custom"
 msgstr "Kustom"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:65
 msgid "Metric"
 msgstr "Metrik"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:65
 msgid "Metric (m/s)"
 msgstr "Nordik"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:65
 msgid "UK"
 msgstr "UK"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:65
 msgid "US"
 msgstr "US"
 
-#: src/preferences/generalPage.ts:67
+#: src/preferences/generalPage.ts:78
 msgid "Fahrenheit"
 msgstr "Fahrenheit"
 
-#: src/preferences/generalPage.ts:68
+#: src/preferences/generalPage.ts:79
 msgid "Celsius"
 msgstr "Celsius"
 
-#: src/preferences/generalPage.ts:84
+#: src/preferences/generalPage.ts:95
 msgid "Speed"
 msgstr "Kecepatan"
 
-#: src/preferences/generalPage.ts:112
+#: src/preferences/generalPage.ts:123
 msgid "Rain Measurement"
 msgstr "Kondisi Hujan"
 
-#: src/preferences/generalPage.ts:126
+#: src/preferences/generalPage.ts:137
 msgid "Distance"
 msgstr "Jarak"
 
-#: src/preferences/generalPage.ts:154
+#: src/preferences/generalPage.ts:165
+msgid "Arrows"
+msgstr ""
+
+#: src/preferences/generalPage.ts:165
 msgid "Degrees"
 msgstr "Derajat"
 
-#: src/preferences/generalPage.ts:154
+#: src/preferences/generalPage.ts:165
 msgid "Eight-Point Compass"
 msgstr "Kompas 8 arah"
 
-#: src/preferences/generalPage.ts:157
+#: src/preferences/generalPage.ts:168
 msgid "Direction"
 msgstr "Arah"
 
-#: src/preferences/generalPage.ts:169
+#: src/preferences/generalPage.ts:179
+msgid "Simplify Degree Label"
+msgstr ""
+
+#: src/preferences/generalPage.ts:180
+msgid "Simply show \"°\" instead of \"°F\" or \"°C.\""
+msgstr ""
+
+#: src/preferences/generalPage.ts:191
 msgid "Weather Service"
 msgstr "Layanan Cuaca"
 
-#: src/preferences/generalPage.ts:170
+#: src/preferences/generalPage.ts:192
 msgid "Configure how the weather is attained"
 msgstr "Konfigurasikan bagaimana cuaca di atur"
 
-#: src/preferences/generalPage.ts:179
+#: src/preferences/generalPage.ts:201 src/preferences/locationsPage.ts:177
 msgid "Weather Provider"
 msgstr "Penyedia Layanan Cuaca"
 
-#: src/preferences/generalPage.ts:190 src/preferences/generalPage.ts:199
+#: src/preferences/generalPage.ts:208
+msgid "The open-source, most privacy-friendly default."
+msgstr ""
+
+#: src/preferences/generalPage.ts:209
+msgid "Requires an account with a One Call 3.0 subscription."
+msgstr ""
+
+#: src/preferences/generalPage.ts:210
+msgid "Recommended primarily for users in mainland China. Requires an account."
+msgstr ""
+
+#: src/preferences/generalPage.ts:223 src/preferences/generalPage.ts:297
 msgid "API Key"
 msgstr "API Key"
 
-#: src/preferences/generalPage.ts:190 src/preferences/generalPage.ts:199
+#: src/preferences/generalPage.ts:223 src/preferences/generalPage.ts:297
 msgid "API Key (Required)"
 msgstr "API Key (Diperlukan)"
 
-#: src/preferences/generalPage.ts:212
+#: src/preferences/generalPage.ts:233 src/preferences/generalPage.ts:302
+msgid "API Host"
+msgstr ""
+
+#: src/preferences/generalPage.ts:233 src/preferences/generalPage.ts:302
+msgid "API Host (Required)"
+msgstr ""
+
+#: src/preferences/generalPage.ts:243
+msgid "Validate Credentials"
+msgstr ""
+
+#: src/preferences/generalPage.ts:247
+msgid "Validate"
+msgstr ""
+
+#: src/preferences/generalPage.ts:281 src/preferences/search.ts:146
+msgid "API Credentials Warning"
+msgstr ""
+
+#: src/preferences/generalPage.ts:314
 msgid "Configure how your location is found"
 msgstr "Konfigurasikan bagaimana lokasi di atur"
 
-#: src/preferences/generalPage.ts:216 src/preferences/generalPage.ts:217
+#: src/preferences/generalPage.ts:318 src/preferences/generalPage.ts:319
+#: src/preferences/generalPage.ts:320
 msgid "Online"
 msgstr "Daring"
 
-#: src/preferences/generalPage.ts:219
+#: src/preferences/generalPage.ts:322
 msgid "Disable"
 msgstr "Sistem"
 
-#: src/preferences/generalPage.ts:222
+#: src/preferences/generalPage.ts:325
 msgid "Provider"
 msgstr "Layanan"
 
-#: src/preferences/generalPage.ts:234
+#: src/preferences/generalPage.ts:337
 msgid "Refresh Interval (Minutes)"
 msgstr "Tenggang Waktu (menit)"
 
-#: src/preferences/generalPage.ts:252
+#: src/preferences/generalPage.ts:355
 msgid "Accessibility"
 msgstr "Aksesibilitas"
 
-#: src/preferences/generalPage.ts:253
+#: src/preferences/generalPage.ts:356
 msgid "Configure accessibility features"
 msgstr "Konfigurasikan fitur aksesibilitas"
 
-#: src/preferences/generalPage.ts:256
+#: src/preferences/generalPage.ts:359
 msgid "High Contrast"
 msgstr "Kontras Tinggi"
 
-#: src/preferences/generalPage.ts:268
+#: src/preferences/generalPage.ts:371
 msgid "Configure the panel"
 msgstr ""
 
-#: src/preferences/generalPage.ts:272
+#: src/preferences/generalPage.ts:375
 msgid "Center"
 msgstr "Tengah"
 
-#: src/preferences/generalPage.ts:272
+#: src/preferences/generalPage.ts:375
 msgid "Left"
 msgstr "Kiri"
 
-#: src/preferences/generalPage.ts:272
+#: src/preferences/generalPage.ts:375
 msgid "Right"
 msgstr "Kanan"
 
-#: src/preferences/generalPage.ts:275
+#: src/preferences/generalPage.ts:378
 msgid "Side of Panel"
 msgstr "Panel Samping"
 
-#: src/preferences/generalPage.ts:288
+#: src/preferences/generalPage.ts:391
 msgid "Order in Panel"
 msgstr "Urutan di Panel"
 
-#: src/preferences/generalPage.ts:305
+#: src/preferences/generalPage.ts:408
 msgid "Pop-Up Offset"
 msgstr "Posisi Tampilan"
 
-#: src/preferences/generalPage.ts:306
+#: src/preferences/generalPage.ts:409
 msgid "Horizontal pop-up offset from 0–100."
 msgstr "Tampilan mendatar dari 0-100"
 
-#: src/preferences/generalPage.ts:346
-msgid "Use Symbolic Icons in Panel"
-msgstr "Gunakan Simbol di Panel"
-
-#: src/preferences/generalPage.ts:356
-msgid "Always Use Packaged Icons"
-msgstr "Selalu Gunakan Icon Aslinya"
-
-#: src/preferences/generalPage.ts:367
+#: src/preferences/generalPage.ts:451
 msgid "Show Refresh Button"
 msgstr "Tampilkan Tombol Refresh"
 
-#: src/preferences/generalPage.ts:378
+#: src/preferences/generalPage.ts:462
 msgid "Hide Error Popup"
 msgstr "Sembunyikan Tampilan Error"
 
-#: src/preferences/generalPage.ts:379
+#: src/preferences/generalPage.ts:463
 msgid "If the popup just says Error, don't even show it."
 msgstr "Jika ada kegagalan, tidak usah ditampilkan."
 
-#: src/preferences/generalPage.ts:414
+#: src/preferences/generalPage.ts:476
+msgid "Icons"
+msgstr ""
+
+#: src/preferences/generalPage.ts:477
+msgid "Configure the weather icons"
+msgstr ""
+
+#: src/preferences/generalPage.ts:498
+msgid "Icon Theme"
+msgstr ""
+
+#: src/preferences/generalPage.ts:499
+msgid ""
+"Icon theme used for weather icons. *Packaged uses the icons included with "
+"the extension."
+msgstr ""
+
+#: src/preferences/generalPage.ts:500 src/preferences/generalPage.ts:547
+msgid "Packaged*"
+msgstr ""
+
+#: src/preferences/generalPage.ts:500 src/preferences/generalPage.ts:547
+msgid "System Default"
+msgstr ""
+
+#: src/preferences/generalPage.ts:520
+msgid "Use Symbolic Icons in Pop-Up"
+msgstr ""
+
+#: src/preferences/generalPage.ts:544
+msgid "Panel Icon Theme"
+msgstr ""
+
+#: src/preferences/generalPage.ts:545
+msgid "Icon theme used for the weather icon in the panel."
+msgstr ""
+
+#: src/preferences/generalPage.ts:547
+msgid "Same as Icon Theme"
+msgstr ""
+
+#: src/preferences/generalPage.ts:568
+msgid "Use Symbolic Icons in Panel"
+msgstr "Gunakan Simbol di Panel"
+
+#: src/preferences/generalPage.ts:624
 msgid "API Key Warning"
 msgstr "Peringatan API Key"
 
-#: src/preferences/generalPage.ts:437
+#: src/preferences/generalPage.ts:666
 msgid "Key is invalid or is not subscribed to the One Call 3.0 API."
 msgstr "Key tidak valid atau tidak berlangganan API One Call 3.0."
 
-#: src/preferences/generalPage.ts:441
+#: src/preferences/generalPage.ts:670
 #, javascript-format
 msgid "Error when validating API Key: %s"
 msgstr "Kesalahan saat memvalidasi API Key: %s"
+
+#: src/preferences/generalPage.ts:681
+msgid "Host is required."
+msgstr ""
+
+#: src/preferences/generalPage.ts:691
+msgid "Key or host is invalid."
+msgstr ""
+
+#: src/preferences/generalPage.ts:696
+msgid "Host is invalid."
+msgstr ""
+
+#: src/preferences/generalPage.ts:702
+msgid "The API Host returned an invalid response."
+msgstr ""
+
+#: src/preferences/generalPage.ts:703
+msgid "Error when validating credentials."
+msgstr ""
 
 #: src/preferences/locationsPage.ts:57 src/preferences/locationsPage.ts:80
 msgid "Locations"
 msgstr "Lokasi"
 
-#: src/preferences/locationsPage.ts:70 src/preferences/search.ts:80
+#: src/preferences/locationsPage.ts:70 src/preferences/search.ts:96
 msgid "Add"
 msgstr "Masukkan"
 
@@ -569,49 +694,64 @@ msgstr "Masukkan Disini"
 msgid "Add By Coords"
 msgstr "Ditambahkan Oleh Coords"
 
-#: src/preferences/locationsPage.ts:214
+#: src/preferences/locationsPage.ts:162
+msgid "Location Search"
+msgstr ""
+
+#: src/preferences/locationsPage.ts:168
+msgid "Search Provider"
+msgstr ""
+
+#: src/preferences/locationsPage.ts:176
+#, javascript-format
+msgid ""
+"QWeather requires you to input your credentials in the %s section in %s."
+msgstr ""
+
+#: src/preferences/locationsPage.ts:246
 #, javascript-format
 msgid "Are you sure you want delete %s?"
 msgstr "Apakah anda yakin akan menghapus %s?"
 
-#: src/preferences/locationsPage.ts:215
+#: src/preferences/locationsPage.ts:247
 msgid "Cancel"
 msgstr "Batal"
 
-#: src/preferences/locationsPage.ts:215
+#: src/preferences/locationsPage.ts:247
 msgid "Delete"
 msgstr "Hapus"
 
-#: src/preferences/locationsPage.ts:256
+#: src/preferences/locationsPage.ts:288
 #, javascript-format
 msgid "Internal Error: %s"
 msgstr "Sistem Gagal: %s"
 
-#: src/preferences/locationsPage.ts:257
+#: src/preferences/locationsPage.ts:289
 msgid "Internal Error"
 msgstr "Sistem Gagal"
 
-#: src/preferences/locationsPage.ts:282
+#: src/preferences/locationsPage.ts:314
 msgid "Something else edited the locations."
 msgstr "Sesuatu yang lain mengedit lokasinya."
 
-#: src/preferences/search.ts:50
+#: src/preferences/search.ts:66
 msgid "Search Location"
 msgstr "Cari Lokasi"
 
-#: src/preferences/search.ts:59
+#: src/preferences/search.ts:75
 msgid "City, Neighborhood, etc."
 msgstr "Kota, Sekitarnya, dll."
 
-#: src/preferences/search.ts:64
+#: src/preferences/search.ts:80
 msgid "Search"
 msgstr "Cari"
 
-#: src/preferences/search.ts:212
+#: src/preferences/search.ts:261 src/preferences/search.ts:313
+#: src/preferences/search.ts:364
 msgid "No results."
 msgstr "Tidak Berhasil."
 
-#: src/preferences/search.ts:217
+#: src/preferences/search.ts:271 src/preferences/search.ts:374
 msgid "No copyright information available."
 msgstr "Tidak ada informasi hak cipta yang tersedia."
 
@@ -638,86 +778,86 @@ msgstr "Biarkan"
 msgid "Open GitHub"
 msgstr "Buka GitHub"
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "E"
 msgstr "T"
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "N"
 msgstr "U"
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "NE"
 msgstr "TL"
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "NW"
 msgstr "BL"
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "S"
 msgstr "D"
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "SE"
 msgstr "TG"
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "SW"
 msgstr "BD"
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "W"
 msgstr "B"
 
-#: src/units.ts:302
+#: src/units.ts:342
 msgid "Now"
 msgstr "Sekarang"
 
-#: src/units.ts:303
+#: src/units.ts:343
 #, javascript-format
 msgid "%d h"
 msgstr "%d j"
 
-#: src/units.ts:304
+#: src/units.ts:344
 #, javascript-format
 msgid "%d min"
 msgstr "%d mnt"
 
-#: src/weather.ts:109
+#: src/weather.ts:123
 msgid "Clear"
 msgstr "Cerah"
 
-#: src/weather.ts:109
+#: src/weather.ts:123
 msgid "Sunny"
 msgstr "Terang"
 
-#: src/weather.ts:111
+#: src/weather.ts:125
 msgid "Cloudy"
 msgstr "Berawan"
 
-#: src/weather.ts:113
+#: src/weather.ts:127
 msgid "Rainy"
 msgstr "Hujan"
 
-#: src/weather.ts:115
+#: src/weather.ts:129
 msgid "Snowy"
 msgstr "Salju"
 
-#: src/weather.ts:117
+#: src/weather.ts:131
 msgid "Stormy"
 msgstr "Petir"
 
-#: src/weather.ts:119
+#: src/weather.ts:133
 msgid "Windy"
 msgstr "Berangin"
 
-#: src/welcome.ts:53
+#: src/welcome.ts:54
 #, javascript-format
 msgid "Welcome to %s"
 msgstr "Selamat datang di %s"
 
-#: src/welcome.ts:74
+#: src/welcome.ts:75
 #, javascript-format
 msgid ""
 "%s occasionally connects to the selected weather service. By default, it "
@@ -734,26 +874,29 @@ msgstr ""
 "  •  %s, untuk mencari lokasi berdasarkan nama\n"
 "\n"
 
-#: src/welcome.ts:83
+#: src/welcome.ts:84
 #, javascript-format
 msgid "Thank you for installing %s!"
 msgstr "Terima kasih telah memasang ini! %s!"
 
-#: src/welcome.ts:99
+#: src/welcome.ts:100
 msgid "Abort"
 msgstr "Batalkan"
 
-#: src/welcome.ts:151
+#: src/welcome.ts:152
 msgid "Manual Configuration"
 msgstr "Konfigurasi Manual"
 
-#: src/welcome.ts:171
+#: src/welcome.ts:172
 msgid "Failed to detect location."
 msgstr "Gagal menemukan lokasi."
 
-#: src/welcome.ts:174
+#: src/welcome.ts:175
 msgid "Please configure your location and units manually."
 msgstr "Silakan atur unit dan lokasi secara manual."
+
+#~ msgid "Always Use Packaged Icons"
+#~ msgstr "Selalu Gunakan Icon Aslinya"
 
 #~ msgid "Configure the panel and pop-up"
 #~ msgstr "Konfigurasikan panel dan pop-up"

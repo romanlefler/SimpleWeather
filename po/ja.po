@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: simpleweather\n"
 "Report-Msgid-Bugs-To: simpleweather-gnome@proton.me\n"
-"POT-Creation-Date: 2026-08-13 00:08-0500\n"
+"POT-Creation-Date: 2026-12-21 21:23-0600\n"
 "PO-Revision-Date: 2026-07-02 14:10+0900\n"
 "Last-Translator: \n"
 "Language-Team: Japanese\n"
@@ -21,11 +21,11 @@ msgstr ""
 "X-Crowdin-File-ID: 2\n"
 "X-Generator: Gtranslator 50.0\n"
 
-#: src/autoConfig.ts:115
+#: src/autoConfig.ts:152
 msgid "Unnamed Location"
 msgstr ""
 
-#: src/details.ts:60 src/preferences/generalPage.ts:70
+#: src/details.ts:60 src/preferences/generalPage.ts:81
 msgid "Temperature"
 msgstr "気温"
 
@@ -53,7 +53,7 @@ msgstr "突風"
 msgid "UV High"
 msgstr "UVインデックス"
 
-#: src/details.ts:67 src/preferences/generalPage.ts:98
+#: src/details.ts:67 src/preferences/generalPage.ts:109
 msgid "Pressure"
 msgstr "気圧"
 
@@ -77,71 +77,81 @@ msgstr "雲量"
 msgid "Sun Countdown"
 msgstr "日没までの時間"
 
-#: src/details.ts:77 src/layouts/classic.ts:217
-#: src/layouts/defaultlayout.ts:317
+#: src/details.ts:77 src/layouts/classic.ts:245
+#: src/layouts/defaultlayout.ts:352
 msgid "Invalid"
 msgstr "無効"
 
 #: src/errors.ts:57
+#, javascript-format
+msgid "%s requires an API key and host."
+msgstr ""
+
+#: src/errors.ts:69
 msgid "Location unavailable or permission not granted."
 msgstr "位置情報を利用できないか、権限が許可されていません。"
 
-#: src/errors.ts:79
+#: src/errors.ts:91
 #, javascript-format
 msgid "Service down (%s)"
 msgstr "サービス停止 (%s)"
 
-#: src/extension.ts:368 src/preferences/search.ts:164
+#: src/extension.ts:423
+msgid "Error!"
+msgstr ""
+
+#: src/extension.ts:447 src/preferences/generalPage.ts:701
+#: src/preferences/search.ts:205
 msgid "No Internet"
 msgstr "インターネットがありません"
 
-#: src/extension.ts:374 src/preferences/generalPage.ts:441
+#: src/extension.ts:453 src/preferences/generalPage.ts:670
 msgid "Unknown Error"
 msgstr "不明なエラー"
 
-#: src/lang.ts:126 src/layouts/defaultlayout.ts:246
+#: src/lang.ts:145 src/layouts/defaultlayout.ts:276
 msgid "Today"
 msgstr "今日"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Monday"
 msgstr "月曜日"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Sunday"
 msgstr "日曜日"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Tuesday"
 msgstr "火曜日"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Wednesday"
 msgstr "水曜日"
 
-#: src/lang.ts:130
+#: src/lang.ts:149
 msgid "Friday"
 msgstr "金曜日"
 
-#: src/lang.ts:130
+#: src/lang.ts:149
 msgid "Saturday"
 msgstr "土曜日"
 
-#: src/lang.ts:130
+#: src/lang.ts:149
 msgid "Thursday"
 msgstr "木曜日"
 
-#: src/layouts/defaultlayout.ts:302
+#: src/layouts/defaultlayout.ts:337
 #, javascript-format
 msgid "H: %s"
 msgstr "最高: %s"
 
-#: src/layouts/defaultlayout.ts:303
+#: src/layouts/defaultlayout.ts:338
 #, javascript-format
 msgid "L: %s"
 msgstr "最低: %s"
 
-#: src/location.ts:64 src/location.ts:74 src/preferences/generalPage.ts:211
+#: src/location.ts:64 src/location.ts:74 src/preferences/generalPage.ts:313
 msgid "My Location"
 msgstr "自分の場所"
 
@@ -165,19 +175,19 @@ msgstr "東経 %f°"
 msgid "%f°W"
 msgstr "西経 %f°"
 
-#: src/popup.ts:34
+#: src/popup.ts:83
 msgid "Weather Data"
 msgstr "天気データ"
 
-#: src/popup.ts:92
+#: src/popup.ts:134
 msgid "Refresh"
 msgstr "リフレッシュ"
 
-#: src/popup.ts:128 src/preferences/aboutPage.ts:90
+#: src/popup.ts:170 src/preferences/aboutPage.ts:90
 msgid "Settings"
 msgstr "設定"
 
-#: src/popup.ts:247
+#: src/popup.ts:306
 msgid "Retry"
 msgstr "リトライ"
 
@@ -209,32 +219,32 @@ msgstr "Git ハッシュ"
 msgid "Copy"
 msgstr "コピー"
 
-#: src/preferences/aboutPage.ts:116
+#: src/preferences/aboutPage.ts:118
 msgid "Copied settings JSON to clipboard."
 msgstr "設定JSONをクリップボードにコピーしました。"
 
-#: src/preferences/aboutPage.ts:130
+#: src/preferences/aboutPage.ts:132
 #, javascript-format
 msgid "Contributions and translations are welcome! Read how on %s."
 msgstr "貢献と翻訳を歓迎します! %s の方法をお読みください。"
 
-#: src/preferences/aboutPage.ts:133
+#: src/preferences/aboutPage.ts:135
 #, javascript-format
 msgid "If you like this extension, consider starring it on %s."
 msgstr ""
 "この拡張機能が気に入った場合は、 %s で主要な役割を果たすことを検討してくださ"
 "い。"
 
-#: src/preferences/aboutPage.ts:136
+#: src/preferences/aboutPage.ts:138
 msgid "here"
 msgstr "ここ"
 
-#: src/preferences/aboutPage.ts:138
+#: src/preferences/aboutPage.ts:140
 #, javascript-format
 msgid "Report bugs or request new features %s."
 msgstr "バグを報告するか、新機能 %sをリクエストしてください。"
 
-#: src/preferences/aboutPage.ts:142 src/preferences/aboutPage.ts:152
+#: src/preferences/aboutPage.ts:144 src/preferences/aboutPage.ts:154
 msgid "Credits"
 msgstr "クレジット"
 
@@ -246,7 +256,7 @@ msgstr "詳細"
 msgid "Pop-Up"
 msgstr "ポップアップ"
 
-#: src/preferences/detailsPage.ts:129 src/preferences/generalPage.ts:218
+#: src/preferences/detailsPage.ts:129 src/preferences/generalPage.ts:321
 msgid "System"
 msgstr "システム"
 
@@ -294,7 +304,7 @@ msgstr "下からドラッグ＆ドロップしてポップアップを設定し
 msgid "Number of Details"
 msgstr ""
 
-#: src/preferences/detailsPage.ts:332 src/preferences/generalPage.ts:267
+#: src/preferences/detailsPage.ts:332 src/preferences/generalPage.ts:370
 msgid "Panel"
 msgstr "パネル"
 
@@ -314,11 +324,23 @@ msgstr "セカンダリパネルの詳細"
 msgid "Show Condition Icon"
 msgstr "状況アイコンを表示"
 
-#: src/preferences/detailsPage.ts:387
+#: src/preferences/detailsPage.ts:389
+msgid "Condition Icon Position"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:390
+msgid "After Text"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:390
+msgid "Before Text"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:401
 msgid "Show Sunrise/Sunset"
 msgstr "日の出/日没を表示"
 
-#: src/preferences/detailsPage.ts:398
+#: src/preferences/detailsPage.ts:412
 msgid "Use Countdown for Sun"
 msgstr "日没までの時間を表示"
 
@@ -369,194 +391,297 @@ msgstr "名前が必要です。"
 msgid "Invalid coordinates entry."
 msgstr "座標入力が無効です。"
 
-#: src/preferences/generalPage.ts:43
+#: src/preferences/generalPage.ts:54 src/preferences/locationsPage.ts:177
 msgid "General"
 msgstr "全般"
 
-#: src/preferences/generalPage.ts:49 src/preferences/generalPage.ts:59
+#: src/preferences/generalPage.ts:60 src/preferences/generalPage.ts:70
 msgid "Units"
 msgstr "単位"
 
-#: src/preferences/generalPage.ts:50
+#: src/preferences/generalPage.ts:61
 msgid "Configure units of measurement"
 msgstr "測定単位の設定"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:65
 msgid "Custom"
 msgstr "カスタム"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:65
 msgid "Metric"
 msgstr "メトリック"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:65
 msgid "Metric (m/s)"
 msgstr "ノルディック"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:65
 msgid "UK"
 msgstr "英国"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:65
 msgid "US"
 msgstr "米国"
 
-#: src/preferences/generalPage.ts:67
+#: src/preferences/generalPage.ts:78
 msgid "Fahrenheit"
 msgstr "華氏"
 
-#: src/preferences/generalPage.ts:68
+#: src/preferences/generalPage.ts:79
 msgid "Celsius"
 msgstr "摂氏"
 
-#: src/preferences/generalPage.ts:84
+#: src/preferences/generalPage.ts:95
 msgid "Speed"
 msgstr "速度"
 
-#: src/preferences/generalPage.ts:112
+#: src/preferences/generalPage.ts:123
 msgid "Rain Measurement"
 msgstr "雨量"
 
-#: src/preferences/generalPage.ts:126
+#: src/preferences/generalPage.ts:137
 msgid "Distance"
 msgstr "距離"
 
-#: src/preferences/generalPage.ts:154
+#: src/preferences/generalPage.ts:165
+msgid "Arrows"
+msgstr ""
+
+#: src/preferences/generalPage.ts:165
 msgid "Degrees"
 msgstr "度"
 
-#: src/preferences/generalPage.ts:154
+#: src/preferences/generalPage.ts:165
 msgid "Eight-Point Compass"
 msgstr "方位（8点）"
 
-#: src/preferences/generalPage.ts:157
+#: src/preferences/generalPage.ts:168
 msgid "Direction"
 msgstr "方向"
 
-#: src/preferences/generalPage.ts:169
+#: src/preferences/generalPage.ts:179
+msgid "Simplify Degree Label"
+msgstr ""
+
+#: src/preferences/generalPage.ts:180
+msgid "Simply show \"°\" instead of \"°F\" or \"°C.\""
+msgstr ""
+
+#: src/preferences/generalPage.ts:191
 msgid "Weather Service"
 msgstr "天気サービス"
 
-#: src/preferences/generalPage.ts:170
+#: src/preferences/generalPage.ts:192
 msgid "Configure how the weather is attained"
 msgstr "天気の取得方法を設定します"
 
-#: src/preferences/generalPage.ts:179
+#: src/preferences/generalPage.ts:201 src/preferences/locationsPage.ts:177
 msgid "Weather Provider"
 msgstr "天気プロバイダー"
 
-#: src/preferences/generalPage.ts:190 src/preferences/generalPage.ts:199
+#: src/preferences/generalPage.ts:208
+msgid "The open-source, most privacy-friendly default."
+msgstr ""
+
+#: src/preferences/generalPage.ts:209
+msgid "Requires an account with a One Call 3.0 subscription."
+msgstr ""
+
+#: src/preferences/generalPage.ts:210
+msgid "Recommended primarily for users in mainland China. Requires an account."
+msgstr ""
+
+#: src/preferences/generalPage.ts:223 src/preferences/generalPage.ts:297
 msgid "API Key"
 msgstr "API キー"
 
-#: src/preferences/generalPage.ts:190 src/preferences/generalPage.ts:199
+#: src/preferences/generalPage.ts:223 src/preferences/generalPage.ts:297
 msgid "API Key (Required)"
 msgstr "API キー (必須)"
 
-#: src/preferences/generalPage.ts:212
+#: src/preferences/generalPage.ts:233 src/preferences/generalPage.ts:302
+msgid "API Host"
+msgstr ""
+
+#: src/preferences/generalPage.ts:233 src/preferences/generalPage.ts:302
+msgid "API Host (Required)"
+msgstr ""
+
+#: src/preferences/generalPage.ts:243
+msgid "Validate Credentials"
+msgstr ""
+
+#: src/preferences/generalPage.ts:247
+msgid "Validate"
+msgstr ""
+
+#: src/preferences/generalPage.ts:281 src/preferences/search.ts:146
+msgid "API Credentials Warning"
+msgstr ""
+
+#: src/preferences/generalPage.ts:314
 msgid "Configure how your location is found"
 msgstr "場所をどのように見つけるかを設定します"
 
-#: src/preferences/generalPage.ts:216 src/preferences/generalPage.ts:217
+#: src/preferences/generalPage.ts:318 src/preferences/generalPage.ts:319
+#: src/preferences/generalPage.ts:320
 msgid "Online"
 msgstr "オンライン"
 
-#: src/preferences/generalPage.ts:219
+#: src/preferences/generalPage.ts:322
 msgid "Disable"
 msgstr "無効"
 
-#: src/preferences/generalPage.ts:222
+#: src/preferences/generalPage.ts:325
 msgid "Provider"
 msgstr "プロバイダー"
 
-#: src/preferences/generalPage.ts:234
+#: src/preferences/generalPage.ts:337
 msgid "Refresh Interval (Minutes)"
 msgstr "更新間隔 (分)"
 
-#: src/preferences/generalPage.ts:252
+#: src/preferences/generalPage.ts:355
 msgid "Accessibility"
 msgstr "アクセシビリティ"
 
-#: src/preferences/generalPage.ts:253
+#: src/preferences/generalPage.ts:356
 msgid "Configure accessibility features"
 msgstr "ユーザー補助機能を設定"
 
-#: src/preferences/generalPage.ts:256
+#: src/preferences/generalPage.ts:359
 msgid "High Contrast"
 msgstr "ハイコントラスト"
 
-#: src/preferences/generalPage.ts:268
+#: src/preferences/generalPage.ts:371
 msgid "Configure the panel"
 msgstr ""
 
-#: src/preferences/generalPage.ts:272
+#: src/preferences/generalPage.ts:375
 msgid "Center"
 msgstr "中央揃え"
 
-#: src/preferences/generalPage.ts:272
+#: src/preferences/generalPage.ts:375
 msgid "Left"
 msgstr "左"
 
-#: src/preferences/generalPage.ts:272
+#: src/preferences/generalPage.ts:375
 msgid "Right"
 msgstr "右"
 
-#: src/preferences/generalPage.ts:275
+#: src/preferences/generalPage.ts:378
 msgid "Side of Panel"
 msgstr "パネルの水平位置"
 
-#: src/preferences/generalPage.ts:288
+#: src/preferences/generalPage.ts:391
 msgid "Order in Panel"
 msgstr "パネルの順序"
 
-#: src/preferences/generalPage.ts:305
+#: src/preferences/generalPage.ts:408
 msgid "Pop-Up Offset"
 msgstr "ポップアップオフセット"
 
-#: src/preferences/generalPage.ts:306
+#: src/preferences/generalPage.ts:409
 msgid "Horizontal pop-up offset from 0–100."
 msgstr "0-100 での水平ポップアップオフセット"
 
-#: src/preferences/generalPage.ts:346
-msgid "Use Symbolic Icons in Panel"
-msgstr "シンボリックなアイコンを使用する"
-
-#: src/preferences/generalPage.ts:356
-msgid "Always Use Packaged Icons"
-msgstr "常にパッケージ内のアイコンを使用する"
-
-#: src/preferences/generalPage.ts:367
+#: src/preferences/generalPage.ts:451
 msgid "Show Refresh Button"
 msgstr "リフレッッシュボタンを表示"
 
-#: src/preferences/generalPage.ts:378
+#: src/preferences/generalPage.ts:462
 msgid "Hide Error Popup"
 msgstr "エラー・ポップアップを隠す"
 
-#: src/preferences/generalPage.ts:379
+#: src/preferences/generalPage.ts:463
 msgid "If the popup just says Error, don't even show it."
 msgstr "ポップアップにエラーとだけ表示される場合は、表示しない。"
 
-#: src/preferences/generalPage.ts:414
+#: src/preferences/generalPage.ts:476
+msgid "Icons"
+msgstr ""
+
+#: src/preferences/generalPage.ts:477
+msgid "Configure the weather icons"
+msgstr ""
+
+#: src/preferences/generalPage.ts:498
+msgid "Icon Theme"
+msgstr ""
+
+#: src/preferences/generalPage.ts:499
+msgid ""
+"Icon theme used for weather icons. *Packaged uses the icons included with "
+"the extension."
+msgstr ""
+
+#: src/preferences/generalPage.ts:500 src/preferences/generalPage.ts:547
+msgid "Packaged*"
+msgstr ""
+
+#: src/preferences/generalPage.ts:500 src/preferences/generalPage.ts:547
+msgid "System Default"
+msgstr ""
+
+#: src/preferences/generalPage.ts:520
+msgid "Use Symbolic Icons in Pop-Up"
+msgstr ""
+
+#: src/preferences/generalPage.ts:544
+msgid "Panel Icon Theme"
+msgstr ""
+
+#: src/preferences/generalPage.ts:545
+msgid "Icon theme used for the weather icon in the panel."
+msgstr ""
+
+#: src/preferences/generalPage.ts:547
+msgid "Same as Icon Theme"
+msgstr ""
+
+#: src/preferences/generalPage.ts:568
+msgid "Use Symbolic Icons in Panel"
+msgstr "シンボリックなアイコンを使用する"
+
+#: src/preferences/generalPage.ts:624
 msgid "API Key Warning"
 msgstr "API キーの警告"
 
-#: src/preferences/generalPage.ts:437
+#: src/preferences/generalPage.ts:666
 msgid "Key is invalid or is not subscribed to the One Call 3.0 API."
 msgstr ""
 "キーが無効であるか、One Call 3.0 APIのサブスクリプションが登録されていませ"
 "ん。"
 
-#: src/preferences/generalPage.ts:441
+#: src/preferences/generalPage.ts:670
 #, javascript-format
 msgid "Error when validating API Key: %s"
 msgstr "API キーの検証中にエラー: %s"
+
+#: src/preferences/generalPage.ts:681
+msgid "Host is required."
+msgstr ""
+
+#: src/preferences/generalPage.ts:691
+msgid "Key or host is invalid."
+msgstr ""
+
+#: src/preferences/generalPage.ts:696
+msgid "Host is invalid."
+msgstr ""
+
+#: src/preferences/generalPage.ts:702
+msgid "The API Host returned an invalid response."
+msgstr ""
+
+#: src/preferences/generalPage.ts:703
+msgid "Error when validating credentials."
+msgstr ""
 
 #: src/preferences/locationsPage.ts:57 src/preferences/locationsPage.ts:80
 msgid "Locations"
 msgstr "場所"
 
-#: src/preferences/locationsPage.ts:70 src/preferences/search.ts:80
+#: src/preferences/locationsPage.ts:70 src/preferences/search.ts:96
 msgid "Add"
 msgstr "追加"
 
@@ -576,49 +701,64 @@ msgstr "ここに追加"
 msgid "Add By Coords"
 msgstr "座標で追加"
 
-#: src/preferences/locationsPage.ts:214
+#: src/preferences/locationsPage.ts:162
+msgid "Location Search"
+msgstr ""
+
+#: src/preferences/locationsPage.ts:168
+msgid "Search Provider"
+msgstr ""
+
+#: src/preferences/locationsPage.ts:176
+#, javascript-format
+msgid ""
+"QWeather requires you to input your credentials in the %s section in %s."
+msgstr ""
+
+#: src/preferences/locationsPage.ts:246
 #, javascript-format
 msgid "Are you sure you want delete %s?"
 msgstr "%s を削除してもよろしいですか？"
 
-#: src/preferences/locationsPage.ts:215
+#: src/preferences/locationsPage.ts:247
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/preferences/locationsPage.ts:215
+#: src/preferences/locationsPage.ts:247
 msgid "Delete"
 msgstr "削除"
 
-#: src/preferences/locationsPage.ts:256
+#: src/preferences/locationsPage.ts:288
 #, javascript-format
 msgid "Internal Error: %s"
 msgstr "内部エラー: %s"
 
-#: src/preferences/locationsPage.ts:257
+#: src/preferences/locationsPage.ts:289
 msgid "Internal Error"
 msgstr "内部エラー"
 
-#: src/preferences/locationsPage.ts:282
+#: src/preferences/locationsPage.ts:314
 msgid "Something else edited the locations."
 msgstr "他の何かが場所を編集しました。"
 
-#: src/preferences/search.ts:50
+#: src/preferences/search.ts:66
 msgid "Search Location"
 msgstr "場所を検索"
 
-#: src/preferences/search.ts:59
+#: src/preferences/search.ts:75
 msgid "City, Neighborhood, etc."
 msgstr "市区町村等"
 
-#: src/preferences/search.ts:64
+#: src/preferences/search.ts:80
 msgid "Search"
 msgstr "検索"
 
-#: src/preferences/search.ts:212
+#: src/preferences/search.ts:261 src/preferences/search.ts:313
+#: src/preferences/search.ts:364
 msgid "No results."
 msgstr "結果はありません。"
 
-#: src/preferences/search.ts:217
+#: src/preferences/search.ts:271 src/preferences/search.ts:374
 msgid "No copyright information available."
 msgstr "著作権情報がありません。"
 
@@ -645,86 +785,86 @@ msgstr "無視"
 msgid "Open GitHub"
 msgstr "GitHubを開く"
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "E"
 msgstr "東"
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "N"
 msgstr "北"
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "NE"
 msgstr "北東"
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "NW"
 msgstr "北西"
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "S"
 msgstr "南"
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "SE"
 msgstr "南東"
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "SW"
 msgstr "南西"
 
-#: src/units.ts:133
+#: src/units.ts:134
 msgid "W"
 msgstr "西"
 
-#: src/units.ts:302
+#: src/units.ts:342
 msgid "Now"
 msgstr "現在"
 
-#: src/units.ts:303
+#: src/units.ts:343
 #, javascript-format
 msgid "%d h"
 msgstr "%d 時間"
 
-#: src/units.ts:304
+#: src/units.ts:344
 #, javascript-format
 msgid "%d min"
 msgstr "%d 分"
 
-#: src/weather.ts:109
+#: src/weather.ts:123
 msgid "Clear"
 msgstr "快晴"
 
-#: src/weather.ts:109
+#: src/weather.ts:123
 msgid "Sunny"
 msgstr "晴れ"
 
-#: src/weather.ts:111
+#: src/weather.ts:125
 msgid "Cloudy"
 msgstr "曇り"
 
-#: src/weather.ts:113
+#: src/weather.ts:127
 msgid "Rainy"
 msgstr "雨"
 
-#: src/weather.ts:115
+#: src/weather.ts:129
 msgid "Snowy"
 msgstr "雪"
 
-#: src/weather.ts:117
+#: src/weather.ts:131
 msgid "Stormy"
 msgstr "嵐"
 
-#: src/weather.ts:119
+#: src/weather.ts:133
 msgid "Windy"
 msgstr "強風"
 
-#: src/welcome.ts:53
+#: src/welcome.ts:54
 #, javascript-format
 msgid "Welcome to %s"
 msgstr "%s へようこそ"
 
-#: src/welcome.ts:74
+#: src/welcome.ts:75
 #, javascript-format
 msgid ""
 "%s occasionally connects to the selected weather service. By default, it "
@@ -741,26 +881,29 @@ msgstr ""
 "  •  %s、名前による場所検索\n"
 "\n"
 
-#: src/welcome.ts:83
+#: src/welcome.ts:84
 #, javascript-format
 msgid "Thank you for installing %s!"
 msgstr "%s をインストールしていただきありがとうございます！"
 
-#: src/welcome.ts:99
+#: src/welcome.ts:100
 msgid "Abort"
 msgstr "中止する"
 
-#: src/welcome.ts:151
+#: src/welcome.ts:152
 msgid "Manual Configuration"
 msgstr "手動設定"
 
-#: src/welcome.ts:171
+#: src/welcome.ts:172
 msgid "Failed to detect location."
 msgstr "場所の検知に失敗しました。"
 
-#: src/welcome.ts:174
+#: src/welcome.ts:175
 msgid "Please configure your location and units manually."
 msgstr "手動で場所と単位を設定してください。"
+
+#~ msgid "Always Use Packaged Icons"
+#~ msgstr "常にパッケージ内のアイコンを使用する"
 
 #~ msgid "Configure the panel and pop-up"
 #~ msgstr "パネルとポップアップを設定する"
