@@ -28,7 +28,8 @@ import { Config, PanelIconPosition } from "./config.js";
 import { Weather } from "./weather.js";
 import { delayTask, isNoInternet } from "./utils.js";
 import { displayTime, initLocales } from "./lang.js";
-import { freeMyLocation, setUpMyLocation } from "./myLocation.js";
+import { checkMyLocation, freeMyLocation, setUpMyLocation } from "./myLocation.js";
+import { MyLocationStatus } from "./myLocationStatus.js";
 import { setUpGettext, gettext as _g } from "./gettext.js";
 import { gettext as shellGettext } from "resource:///org/gnome/shell/extensions/extension.js";
 import { Popup } from "./popup.js";
@@ -265,6 +266,9 @@ export default class SimpleWeatherExtension extends Extension {
         // Some settings require the weather to be re-fetched
         this.#config!.onMainLocationChanged(this.#updateWeather.bind(this));
         this.#config!.onMyLocationProviderChanged(this.#updateWeather.bind(this));
+        // Lets Preferences warn if the new provider doesn't work, even when
+        // My Location isn't the main location so the weather doesn't look it up
+        this.#config!.onMyLocationProviderChanged(checkMyLocation);
         this.#config!.onApiKeysChanged(this.#updateWeather.bind(this));
         this.#config!.onWeatherProviderChanged(() => {
             this.#provider = createProvider(this.#libsoup!, this.#config!);
@@ -310,6 +314,8 @@ export default class SimpleWeatherExtension extends Extension {
 
         // First weather fetch
         this.#updateWeather();
+        // Finish a check that was cut off by disabling, like when the screen locks
+        if(this.#config!.getMyLocationStatus()[1] === MyLocationStatus.Checking) checkMyLocation();
     }
 
     #rebuildIndicator() {

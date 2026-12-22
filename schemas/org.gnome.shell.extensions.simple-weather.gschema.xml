@@ -114,6 +114,12 @@
             <summary>My Location Refresh Minutes</summary>
         </key>
 
+        <key name="my-loc-status" type="(is)">
+            <default>(0, '')</default>
+            <summary>My Location Status</summary>
+            <description>Set by the extension: the My Location provider last looked up and how it went, so Preferences can warn when it doesn't work.</description>
+        </key>
+
         <key name="dont-check-locales" type="b">
             <default>false</default>
             <summary>Supress dialog that says there's a bug in handling your locales</summary>

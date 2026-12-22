@@ -71,6 +71,18 @@ export class NoLocServiceError extends FriendlyError {
 
 }
 
+/**
+ * Thrown when Geoclue doesn't find a location in time.
+ */
+export class LocationTimeoutError extends NoLocServiceError {
+
+    constructor(msg? : string) {
+        super(msg);
+        this.name = "LocationTimeoutError";
+    }
+
+}
+
 export class AutoConfigFailError extends Error {
     constructor(msg? : string) {
         super(msg ?? "Automatic configuration failed.");

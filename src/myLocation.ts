@@ -21,7 +21,9 @@ import Gio from "gi://Gio";
 import GLib from "gi://GLib";
 
 import { LatLon } from "./location.js";
-import { NoLocServiceError } from "./errors.js";
+import { LocationTimeoutError, NoLocServiceError } from "./errors.js";
+import { MyLocationStatus } from "./myLocationStatus.js";
+import { isNoInternet } from "./utils.js";
 import { LibSoup } from "./libsoup.js";
 import { Config } from "./config.js";
 
@@ -85,12 +87,44 @@ export function freeMyLocation() {
     config = undefined;
 }
     
-export async function getMyLocation() : Promise<MyLocResult> {
+/**
+ * Looks up My Location now, skipping the cache, so the result is stored in
+ * the my-loc-status setting for Preferences to show.
+ */
+export function checkMyLocation() : void {
+    const provider = config.getMyLocationProvider();
+    if(provider === MyLocationProvider.Disable) return;
+    config.setMyLocationStatus(provider, MyLocationStatus.Checking);
+    getMyLocation(true).catch(() => {
+        // The result is in the status
+    });
+}
+
+function isCancelled(e : unknown) : boolean {
+    return e instanceof GLib.Error && e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED);
+}
+
+/**
+ * @returns The status for a lookup that threw this, or null if it shouldn't be recorded.
+ */
+function statusOfError(e : unknown) : MyLocationStatus | null {
+    // Cancelled requests are from disabling, which isn't a failure
+    if(isCancelled(e)) return null;
+    if(isNoInternet(e)) return MyLocationStatus.NoInternet;
+    if(e instanceof LocationTimeoutError) return MyLocationStatus.Timeout;
+    if(e instanceof NoLocServiceError) return MyLocationStatus.Unavailable;
+    return MyLocationStatus.Error;
+}
+
+/**
+ * @param skipCache Look up the location even if the cached one isn't due for a refresh.
+ */
+export async function getMyLocation(skipCache : boolean = false) : Promise<MyLocResult> {
     // Checked before the cache so a location found before disabling isn't used
     const provider = config.getMyLocationProvider();
     if(provider === MyLocationProvider.Disable) throw new Error("My Location Disabled");
 
-    if (cachedMyLoc && cachedProvider === provider) {
+    if (cachedMyLoc && cachedProvider === provider && !skipCache) {
         const diffMin = (Date.now() - lastGotTime.getTime()) / 1000 / 60;
 
         const refreshIntervalMin = config.getMyLocationRefreshMin();
@@ -105,6 +139,7 @@ export async function getMyLocation() : Promise<MyLocResult> {
     }
     const request = isGettingLoc;
 
+    let status : MyLocationStatus | null = MyLocationStatus.Ok;
     try {
         const loc = await request;
         // Error responses like rate limits can parse into a location with no coordinates
@@ -115,12 +150,11 @@ export async function getMyLocation() : Promise<MyLocResult> {
         cachedProvider = provider;
     }
     catch (e) {
+        status = statusOfError(e);
         // With no old location to fall back on, the caller needs the real error
         // to tell no internet apart from other failures and to show its message
         if(!cachedMyLoc) throw e;
-        // Cancelled requests are from disabling, which isn't a failure
-        const cancelled = e instanceof GLib.Error && e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED);
-        if(!cancelled) console.error(e);
+        if(!isCancelled(e)) console.error(e);
     }
     finally {
         if(isGettingLoc === request) {
@@ -128,6 +162,8 @@ export async function getMyLocation() : Promise<MyLocResult> {
             gettingProvider = null;
         }
         lastGotTime = new Date();
+        // Config is gone if the extension was disabled during the request
+        if(status !== null) config?.setMyLocationStatus(provider, status);
     }
     return cloneCache();
 }
@@ -205,7 +241,7 @@ async function geoclueGetLoc() : Promise <MyLocResult> {
             // Geoclue waits for the network instead of failing, so while offline
             // this is reported as no internet to get retried once it's back
             if(Gio.NetworkMonitor.get_default().network_available) {
-                reject(new NoLocServiceError(`${msg}.`));
+                reject(new LocationTimeoutError(`${msg}.`));
             } else {
                 reject(new Gio.IOErrorEnum({
                     code: Gio.IOErrorEnum.NETWORK_UNREACHABLE,

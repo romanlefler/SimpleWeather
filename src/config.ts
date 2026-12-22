@@ -20,6 +20,7 @@ import Gio from "gi://Gio";
 import { DirectionUnits, DistanceUnits, PressureUnits, RainMeasurementUnits, SpeedUnits, TempUnits } from "./units.js";
 import { Location } from "./location.js";
 import { MyLocationProvider } from "./myLocation.js";
+import { MyLocationStatus } from "./myLocationStatus.js";
 import { WeatherProviderKeys } from "./providers/provider.js";
 import { Details } from "./details.js";
 import { PanelIconSource } from "./icons.js";
@@ -180,6 +181,22 @@ export class Config {
             if(key === "my-loc-provider") callback();
         });
         this.#addId(id);
+    }
+
+    /**
+     * @returns The provider last looked up, or 0 if none has been, and how it went.
+     */
+    getMyLocationStatus() : [MyLocationProvider | 0, MyLocationStatus] {
+        const [provider, status] = this.#settings.get_value("my-loc-status")
+            .deepUnpack() as [number, string];
+        return [provider, status as MyLocationStatus];
+    }
+
+    setMyLocationStatus(provider : MyLocationProvider, status : MyLocationStatus) {
+        // Avoids writing to disk on every refresh
+        const [oldProvider, oldStatus] = this.getMyLocationStatus();
+        if(oldProvider === provider && oldStatus === status) return;
+        this.#settings.set_value("my-loc-status", new GLib.Variant("(is)", [provider, status]));
     }
 
     getMyLocationRefreshMin() : number {
