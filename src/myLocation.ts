@@ -96,7 +96,12 @@ export async function getMyLocation() : Promise<MyLocResult> {
             }
         }
 
-        cachedMyLoc = await isGettingLoc;
+        const loc = await isGettingLoc;
+        // Error responses like rate limits can parse into a location with no coordinates
+        if(!Number.isFinite(loc?.lat) || !Number.isFinite(loc?.lon)) {
+            throw new Error("My Location response had no coordinates.");
+        }
+        cachedMyLoc = loc;
     }
     catch (e) {
         console.error(e);
@@ -128,6 +133,8 @@ async function ipinfoGetLoc() : Promise<MyLocResult> {
 
 async function ipapiGetLoc() : Promise<MyLocResult> {
     const resp = await soup.fetchJson("https://ipapi.co/json", { });
+    if(!resp.is2xx) throw new Error(`ipapi.co responded with error ${resp.status}.`);
+
     const body = resp.body;
     return {
         lat: body.latitude,
