@@ -31,7 +31,7 @@ Consult the [gallery](./docs/gallery.md) for more screenshots.
 
 ### Customization
 
-- Choose from US, UK, Metric, Metric (m/s), or a custom mix of units
+- Choose from US, UK, Metric, or a custom mix of units
 - Auto-configuration selects the appropriate units based on your country
 - Customize the details shown in the panel and pop-up
 - Multiple themes and layouts, including a theme that looks like OpenWeather Refined
@@ -39,7 +39,7 @@ Consult the [gallery](./docs/gallery.md) for more screenshots.
 ### Weather Providers
 
 - Open-Meteo works out of the box with no API key
-- OpenWeatherMap is available with your own [One Call 3.0 API key](https://home.openweathermap.org/subscriptions/unauth_subscribe/onecall_30/base)
+- OpenWeatherMap is available with your own [One Call 4.0 API key](https://home.openweathermap.org/subscriptions/unauth_subscribe/onecall_40/base)
 - Does not depend on GNOME Weather
 
 ## Installation
