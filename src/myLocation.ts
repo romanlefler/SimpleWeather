@@ -192,7 +192,17 @@ async function geoclueGetLoc() : Promise <MyLocResult> {
             cleanUp();
             // Reject before cancelling because cancelling makes Geoclue call back with
             // a cancelled error, possibly right away, and only the first reject counts
-            reject(new NoLocServiceError(`Geoclue found no location within ${GEOCLUE_TIMEOUT_SEC} seconds.`));
+            const msg = `Geoclue found no location within ${GEOCLUE_TIMEOUT_SEC} seconds`;
+            // Geoclue waits for the network instead of failing, so while offline
+            // this is reported as no internet to get retried once it's back
+            if(Gio.NetworkMonitor.get_default().network_available) {
+                reject(new NoLocServiceError(`${msg}.`));
+            } else {
+                reject(new Gio.IOErrorEnum({
+                    code: Gio.IOErrorEnum.NETWORK_UNREACHABLE,
+                    message: `${msg} while offline.`
+                }));
+            }
             cancellable.cancel();
             return GLib.SOURCE_REMOVE;
         });
