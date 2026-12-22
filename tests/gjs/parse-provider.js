@@ -10,6 +10,7 @@ import {
 } from "../../dist/build/units.js";
 import { OpenMeteo } from "../../dist/build/providers/openmeteo.js";
 import { OpenWeatherMap3 } from "../../dist/build/providers/openweathermap3.js";
+import { OpenWeatherMap4 } from "../../dist/build/providers/openweathermap4.js";
 import { QWeather } from "../../dist/build/providers/qweather.js";
 
 setUpGettext(s => s);
@@ -38,6 +39,9 @@ switch(providerName) {
         break;
     case "openweathermap3":
         weather = new OpenWeatherMap3(null, config).parseWeatherJson(json, loc);
+        break;
+    case "openweathermap4":
+        weather = new OpenWeatherMap4(null, config).parseWeatherJson(json, loc);
         break;
     case "qweather":
         weather = new QWeather(null, config).parseWeatherJson(json, loc);
