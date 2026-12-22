@@ -19,6 +19,7 @@
 - Fix subtitle for "Simplify Degree Label" option that suggested it did the opposite of what it does when Enabled
 - Weather now refreshes as soon as the internet connection comes back instead of waiting for the next refresh
 - Pop-up shows why My Location failed, like "No Internet", instead of a generic error
+- Pop-up shows a more specific error than "Unknown Error" when a server sends an empty response
 
 ## Bug Fixes
 

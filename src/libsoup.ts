@@ -72,10 +72,10 @@ export class LibSoup {
                         let gBytes = sess.send_and_read_finish(result);
 
                         const byteArray = gBytes.get_data();
-                        if(!byteArray) return reject("Failed to get byte stream from server response.");
-                        
+                        if(!byteArray) return reject(new Error("Failed to get byte stream from server response."));
+
                         const json = new TextDecoder().decode(byteArray);
-                        if(!json) return reject("Server response was empty.");
+                        if(!json) return reject(new Error("Server response was empty."));
 
                         const status = msg.statusCode;
                         const is2xx = Math.floor(status / 100) === 2;
