@@ -26,6 +26,7 @@
 - Fixed blurry pop-up icons with some icon themes (thanks HofiOne)
 - Fixed errors that could happen when disabling the extension during a weather refresh (thanks Maduka Jayalath)
 - Fixed the extension setting itself up twice when disabled and re-enabled during first-time setup
+- Fixed My Location still using the last found location after its provider is set to Disable
 - Fixed OpenWeatherMap API key echoing to the system log (thanks Maduka Jayalath)
 
 ## Translations

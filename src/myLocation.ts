@@ -65,6 +65,10 @@ export function freeMyLocation() {
 }
     
 export async function getMyLocation() : Promise<MyLocResult> {
+    // Checked before the cache so a location found before disabling isn't used
+    const provider = config.getMyLocationProvider();
+    if(provider === MyLocationProvider.Disable) throw new Error("My Location Disabled");
+
     if (cachedMyLoc) {
         const diffMin = (Date.now() - lastGotTime.getTime()) / 1000 / 60;
 
@@ -76,7 +80,7 @@ export async function getMyLocation() : Promise<MyLocResult> {
         // This allows us to not wait for two or more different
         // async requests
         if(!isGettingLoc) {
-            switch(config.getMyLocationProvider()) {
+            switch(provider) {
                 case MyLocationProvider.IpInfoIo:
                     isGettingLoc = ipinfoGetLoc();
                     break;
@@ -89,8 +93,6 @@ export async function getMyLocation() : Promise<MyLocResult> {
                 case MyLocationProvider.IpSb:
                     isGettingLoc = ipsbGetLoc();
                     break;
-                case MyLocationProvider.Disable:
-                    throw new Error("My Location Disabled");
             }
         }
 
