@@ -74,6 +74,8 @@ export default class SimpleWeatherExtension extends Extension {
     /** True when the last fetch failed for lack of a connection and hasn't been retried. */
     #awaitingNetwork : boolean = false;
 
+    /** Incremented on each disable so an in-progress async enable can tell it's stale. */
+    #enableGeneration : number = 0;
     #resolverFailCount : number = 0;
     #indicIsErrored : boolean = false;
     #disabled : boolean = false;
@@ -119,13 +121,19 @@ export default class SimpleWeatherExtension extends Extension {
     }
 
     async #asyncEnable() {
+        // If the extension is disabled (and maybe re-enabled) during an await,
+        // this enable must stop or it would set up a second copy of everything
+        const generation = this.#enableGeneration;
+        const isStale = () => generation !== this.#enableGeneration;
+
         // First wait for the layout manager or the layout won't show
         await this.#waitForLayoutMan();
+        if(isStale()) return;
         // Show welcome screen if user's never seen it
         if(!this.#gsettings!.get_boolean("is-activated")) {
             const shouldContinue = await showWelcome();
             // If the user clicked abort, abort enabling
-            if(!shouldContinue) return;
+            if(isStale() || !shouldContinue) return;
             // Otherwise mark the welcome screen as accepted
             this.#gsettings!.set_boolean("is-activated", true);
 
@@ -135,11 +143,14 @@ export default class SimpleWeatherExtension extends Extension {
             try {
                 await setFirstTimeConfig(this.#gsettings!);
             } catch(e) {
+                // Disabling frees what the config was using, so its errors don't matter
+                if(isStale()) return;
                 if(e instanceof AutoConfigFailError) {
                     console.warn("Automatic configuration failed during first-time setup.");
                     await showManualConfig(this.openPreferences.bind(this));
                 } else throw e;
             }
+            if(isStale()) return;
         }
         else this.#basicSetup();
 
@@ -322,6 +333,7 @@ export default class SimpleWeatherExtension extends Extension {
      */
     disable() {
         this.#disabled = true;
+        this.#enableGeneration++;
         if(this.#fetchLoopId) GLib.source_remove(this.#fetchLoopId);
         this.#fetchLoopId = undefined;
         // The monitor is a shared singleton, so only disconnect from it
