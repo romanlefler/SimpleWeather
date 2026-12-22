@@ -350,17 +350,22 @@ export class GeneralPage extends Adw.PreferencesPage {
             model: myLocProvs,
             selected: myLocProvFromEnum[settings.get_enum("my-loc-provider")]
         });
+        // Success is only shown for a result the extension stored after the provider was
+        // changed here, so opening Preferences or an old result doesn't show it
+        let myLocChangedTo : number | null = null;
+        let myLocHasNewResult = false;
         myLocRow.connect("notify::selected", () => {
             const myLocProvToEnum = [ 4, 1, 5, 2, 3 ];
-            settings.set_enum("my-loc-provider", myLocProvToEnum[myLocRow.selected]);
+            myLocChangedTo = myLocProvToEnum[myLocRow.selected];
+            myLocHasNewResult = false;
+            settings.set_enum("my-loc-provider", myLocChangedTo);
             settings.apply();
         });
         myLocGroup.add(myLocRow);
 
-        // Warns when the extension couldn't find the location with this provider
+        // Shows whether the extension could find the location with this provider
         const myLocStatusRow = new Adw.ActionRow({ use_markup: false, visible: false });
-        const myLocStatusIcon = new Gtk.Image({ icon_name: "dialog-warning-symbolic" });
-        myLocStatusIcon.add_css_class("warning");
+        const myLocStatusIcon = new Gtk.Image();
         const myLocStatusSpinner = new Gtk.Spinner();
         myLocStatusRow.add_prefix(myLocStatusIcon);
         myLocStatusRow.add_prefix(myLocStatusSpinner);
@@ -377,6 +382,7 @@ export class GeneralPage extends Adw.PreferencesPage {
             let title : string | null = null;
             let subtitle = "";
             let checking = false;
+            let success = false;
             if(provider === MY_LOC_GEOCLUE && sysLocSettings?.get_boolean("enabled") === false) {
                 title = _g("Location is turned off in Settings");
                 subtitle = _g("Turn it on in the Privacy settings, or try an Online provider instead.");
@@ -387,6 +393,12 @@ export class GeneralPage extends Adw.PreferencesPage {
                     case MyLocationStatus.Checking:
                         title = _g("Checking My Location…");
                         checking = true;
+                        break;
+                    case MyLocationStatus.Ok:
+                        if(myLocHasNewResult && provider === myLocChangedTo) {
+                            title = _g("Found your location");
+                            success = true;
+                        }
                         break;
                     case MyLocationStatus.Timeout:
                         title = _g("Geoclue couldn't find your location");
@@ -407,10 +419,19 @@ export class GeneralPage extends Adw.PreferencesPage {
             myLocStatusRow.title = title ?? "";
             myLocStatusRow.subtitle = subtitle;
             myLocStatusIcon.visible = !checking;
+            myLocStatusIcon.icon_name = success ? "object-select-symbolic" : "dialog-warning-symbolic";
+            myLocStatusIcon.set_css_classes([ success ? "success" : "warning" ]);
             myLocStatusSpinner.visible = checking;
             myLocStatusSpinner.spinning = checking;
         };
         settings.connect("changed", (_, key) => {
+            if(key === "my-loc-status") {
+                // The extension may write checking and then the result faster than they're
+                // read here, so any write for the new provider counts as a new result
+                const [statusProvider] = settings.get_value("my-loc-status")
+                    .deepUnpack() as [number, string];
+                if(statusProvider === myLocChangedTo) myLocHasNewResult = true;
+            }
             if(key === "my-loc-provider" || key === "my-loc-status") updateMyLocStatus();
         });
         if(sysLocSettings) {
