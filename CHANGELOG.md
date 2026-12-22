@@ -9,7 +9,7 @@
 - Option to show the condition icon before or after the text in the panel (thanks Maduka Jayalath)
 - Arrows option for wind direction
 - New OpenWeatherMap 4.0 weather provider (account required)
-- Preferences warn when the My Location provider can't find your location, like Geoclue on systems where it no longer works
+- Preferences warn when the My Location provider can't find your location, like Geoclue on systems where it no longer works or when Location is turned off
 
 ## Improvements
 

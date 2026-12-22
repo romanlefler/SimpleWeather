@@ -37,7 +37,17 @@ import { PanelIconSource } from "../icons.js";
 import { MyLocationStatus } from "../myLocationStatus.js";
 
 // Same as MyLocationProvider, which isn't imported since it would load Geoclue here
+const MY_LOC_GEOCLUE = 2;
 const MY_LOC_DISABLE = 3;
+
+/**
+ * @returns GNOME's location settings, or null if this system doesn't have them.
+ */
+function getSystemLocationSettings() : Gio.Settings | null {
+    const id = "org.gnome.system.location";
+    const schema = Gio.SettingsSchemaSource.get_default()?.lookup(id, true);
+    return schema?.has_key("enabled") ? Gio.Settings.new(id) : null;
+}
 
 function setVisibilites(value : boolean, ...widgets : Gtk.Widget[]) {
     for(let w of widgets) w.visible = value;
@@ -356,6 +366,9 @@ export class GeneralPage extends Adw.PreferencesPage {
         myLocStatusRow.add_prefix(myLocStatusSpinner);
         myLocGroup.add(myLocStatusRow);
 
+        // Geoclue is denied when location is turned off, so this can be warned about right away
+        const sysLocSettings = getSystemLocationSettings();
+
         const updateMyLocStatus = () => {
             const provider = settings.get_enum("my-loc-provider");
             const [statusProvider, status] = settings.get_value("my-loc-status")
@@ -363,11 +376,17 @@ export class GeneralPage extends Adw.PreferencesPage {
 
             let title : string | null = null;
             let subtitle = "";
+            let checking = false;
+            if(provider === MY_LOC_GEOCLUE && sysLocSettings?.get_boolean("enabled") === false) {
+                title = _g("Location is turned off in Settings");
+                subtitle = _g("Turn it on in the Privacy settings, or try an Online provider instead.");
+            }
             // The status is from the extension's last lookup, which may have used another provider
-            if(provider !== MY_LOC_DISABLE && statusProvider === provider) {
+            else if(provider !== MY_LOC_DISABLE && statusProvider === provider) {
                 switch(status) {
                     case MyLocationStatus.Checking:
                         title = _g("Checking My Location…");
+                        checking = true;
                         break;
                     case MyLocationStatus.Timeout:
                         title = _g("Geoclue couldn't find your location");
@@ -384,7 +403,6 @@ export class GeneralPage extends Adw.PreferencesPage {
                 }
             }
 
-            const checking = title !== null && status === MyLocationStatus.Checking;
             myLocStatusRow.visible = title !== null;
             myLocStatusRow.title = title ?? "";
             myLocStatusRow.subtitle = subtitle;
@@ -395,6 +413,10 @@ export class GeneralPage extends Adw.PreferencesPage {
         settings.connect("changed", (_, key) => {
             if(key === "my-loc-provider" || key === "my-loc-status") updateMyLocStatus();
         });
+        if(sysLocSettings) {
+            const id = sysLocSettings.connect("changed::enabled", updateMyLocStatus);
+            this.connect("destroy", () => sysLocSettings.disconnect(id));
+        }
         updateMyLocStatus();
 
         const myLocRefresh = new Adw.SpinRow({
