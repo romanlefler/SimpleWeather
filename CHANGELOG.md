@@ -7,11 +7,13 @@
 - Option to use a different icon theme for the panel than the pop-up
 - Separate symbolic icon toggle into two toggles: one for the panel and one for the pop-up
 - Option to show the condition icon before or after the text in the panel (thanks Maduka Jayalath)
+- Arrows option for wind direction
 
 ## Improvements
 
 - Icon settings are now in their own Icons section, and Always Use Packaged Icons is now the Packaged option in the Icon Theme dropdown. This makes the menu significantly less confusing
 - Pop-up shows a centered error message when there is no weather to show
+- Wind speed and direction no longer has a comma unless direction is in degrees, like "SW 8 mph"
 - The "Error!" text in the panel can now be translated
 - Packaged icons in the panel are now the same size as other panel icons (thanks HofiOne)
 - Fix subtitle for "Simplify Degree Label" option that suggested it did the opposite of what it does when Enabled

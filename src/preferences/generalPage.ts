@@ -162,7 +162,7 @@ export class GeneralPage extends Adw.PreferencesPage {
         });
 
         const directionUnits = new Gtk.StringList({ strings: [
-            _g("Degrees"), _g("Eight-Point Compass")
+            _g("Degrees"), _g("Eight-Point Compass"), _g("Arrows")
         ]});
         const directionRow = new Adw.ComboRow({
             title: _g("Direction"),

@@ -39,6 +39,7 @@
     <enum id="org.gnome.shell.extensions.simple-weather.direction-unit">
         <value value="1" nick="degrees" />
         <value value="2" nick="eight-point" />
+        <value value="3" nick="arrows" />
     </enum>
     <enum id="org.gnome.shell.extensions.simple-weather.pressure-unit">
         <value value="1" nick="inHg" />

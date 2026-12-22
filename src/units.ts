@@ -109,7 +109,8 @@ export class Speed implements Displayable {
 
 export enum DirectionUnits {
     Degrees = 1,
-    EightPoint = 2
+    EightPoint = 2,
+    Arrows = 3
 }
 
 export class Direction implements Displayable {
@@ -132,6 +133,14 @@ export class Direction implements Displayable {
                 // We could round up to 8 since 7.9 and others are valid inputs
                 const map = [ _g("N"), _g("NE"), _g("E"), _g("SE"), _g("S"), _g("SW"), _g("W"), _g("NW"), _g("N") ];
                 return map[point];
+            case DirectionUnits.Arrows: {
+                // Wind direction is where the wind comes from, but the arrow
+                // points where it's going, so a north wind is a down arrow
+                const point = Math.round(this.#degrees / (360 / 8)) % 8;
+                const arrows = [ "\u2193", "\u2199", "\u2190", "\u2196", "\u2191", "\u2197", "\u2192", "\u2198" ];
+                // U+FE0E asks for the text glyph so the diagonals don't render as emoji
+                return arrows[point] + "\uFE0E";
+            }
             default:
                 throw new UnitError("Direction unit invalid.");
         }
@@ -286,7 +295,10 @@ export class SpeedAndDir implements Displayable {
     }
 
     display(cfg : Config) : string {
-        return displayDirection(this.#dir, cfg) + ", " +
+        // "SW 8 mph" and "↓ 8 mph" read naturally, but degrees need a comma
+        // so the two numbers don't run together, like "225°, 8 mph"
+        const sep = cfg.getDirectionUnit() === DirectionUnits.Degrees ? ", " : " ";
+        return displayDirection(this.#dir, cfg) + sep +
             displaySpeed(this.#speed, cfg);
     }
 
