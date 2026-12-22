@@ -34,7 +34,7 @@ import { setUpGettext, gettext as _g } from "./gettext.js";
 import { gettext as shellGettext } from "resource:///org/gnome/shell/extensions/extension.js";
 import { Popup } from "./popup.js";
 import { PopupMenu } from "resource:///org/gnome/shell/ui/popupMenu.js";
-import { showWelcome, showManualConfig } from "./welcome.js";
+import { showWelcome, showManualConfig, closeDialogs } from "./welcome.js";
 import { setFirstTimeConfig } from "./autoConfig.js";
 import { displayDetail } from "./details.js";
 import { theme, themeInitAll, themeRemoveAll } from "./theme.js";
@@ -354,6 +354,8 @@ export default class SimpleWeatherExtension extends Extension {
         this.#delayedFetches.clear();
         if(this.#waitLayoutId) GLib.source_remove(this.#waitLayoutId);
         this.#waitLayoutId = undefined;
+        // Left open, a first-time setup dialog would outlive the extension
+        closeDialogs();
 
         this.#panelIcon = undefined;
         this.#panelLabel = undefined;
