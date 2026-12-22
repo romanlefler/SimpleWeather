@@ -33,6 +33,7 @@
 - Fixed My Location still using the last found location after its provider is set to Disable
 - Fixed a My Location provider error, like being rate limited, breaking the weather until the next My Location refresh
 - Fixed My Location showing "Error!" at startup instead of waiting for the internet to connect
+- Fixed the panel indicator never appearing and My Location never updating when Geoclue can't find a location
 - Fixed OpenWeatherMap API key echoing to the system log (thanks Maduka Jayalath)
 
 ## Translations

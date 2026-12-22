@@ -17,6 +17,8 @@
 
 // @ts-ignore - no typescript declarations for Geoclue
 import Geoclue from "gi://Geoclue";
+import Gio from "gi://Gio";
+import GLib from "gi://GLib";
 
 import { LatLon } from "./location.js";
 import { NoLocServiceError } from "./errors.js";
@@ -29,6 +31,14 @@ let config : Config;
 let cachedMyLoc : MyLocResult | null = null;
 let isGettingLoc : Promise<MyLocResult> | null = null;
 let lastGotTime : Date = new Date(0);
+
+/**
+ * Geoclue only answers once it has a position, so without a working
+ * location source it would never answer and the weather would never load.
+ */
+const GEOCLUE_TIMEOUT_SEC = 30;
+let geoclueCancellable : Gio.Cancellable | null = null;
+let geoclueTimeoutId : number | null = null;
 
 export enum MyLocationProvider {
     IpInfoIo = 1,
@@ -58,6 +68,10 @@ export function setUpMyLocation(inSoup : LibSoup, inConfig : Config) : void {
 }
 
 export function freeMyLocation() {
+    if(geoclueTimeoutId !== null) GLib.source_remove(geoclueTimeoutId);
+    geoclueTimeoutId = null;
+    geoclueCancellable?.cancel();
+    geoclueCancellable = null;
     // @ts-ignore
     soup = undefined;
     // @ts-ignore
@@ -164,11 +178,31 @@ async function ipsbGetLoc() : Promise<MyLocResult> {
 // has disconitnued their geolocation service
 async function geoclueGetLoc() : Promise <MyLocResult> {
     return new Promise<MyLocResult>((resolve, reject) => {
+        const cancellable = new Gio.Cancellable();
+        geoclueCancellable = cancellable;
+        const cleanUp = () => {
+            if(geoclueCancellable !== cancellable) return;
+            if(geoclueTimeoutId !== null) GLib.source_remove(geoclueTimeoutId);
+            geoclueTimeoutId = null;
+            geoclueCancellable = null;
+        };
+
+        geoclueTimeoutId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, GEOCLUE_TIMEOUT_SEC, () => {
+            geoclueTimeoutId = null;
+            cleanUp();
+            // Reject before cancelling because cancelling makes Geoclue call back with
+            // a cancelled error, possibly right away, and only the first reject counts
+            reject(new NoLocServiceError(`Geoclue found no location within ${GEOCLUE_TIMEOUT_SEC} seconds.`));
+            cancellable.cancel();
+            return GLib.SOURCE_REMOVE;
+        });
+
         Geoclue.Simple.new(
             "simpleweather",
             Geoclue.AccuracyLevel.NEIGHBORHOOD,
-            null,
+            cancellable,
             (_ : any, result : any) => {
+                cleanUp();
                 let loc;
                 try {
                     let simple = Geoclue.Simple.new_finish(result);
