@@ -19,11 +19,8 @@ import { Config } from "../config.js";
 import { LibSoup } from "../libsoup.js";
 import { Weather } from "../weather.js";
 import { OpenMeteo } from "./openmeteo.js";
-import {
-    OPENWEATHERMAP3_API_KEY,
-    OPENWEATHERMAP3_NAME,
-    OpenWeatherMap3
-} from "./openweathermap3.js";
+import { OPENWEATHERMAP_API_KEY } from "./openweathermap.js";
+import { OPENWEATHERMAP3_NAME, OpenWeatherMap3 } from "./openweathermap3.js";
 import { QWeather } from "./qweather.js";
 
 export interface Provider {
@@ -56,7 +53,7 @@ export const WeatherProviderKeys : readonly string[] = Object.freeze([
  * Keys used by the api-keys setting.
  */
 export const WeatherProviderApiKeys : readonly string[] = Object.freeze([
-    "Open-Meteo", OPENWEATHERMAP3_API_KEY, "QWeather"
+    "Open-Meteo", OPENWEATHERMAP_API_KEY, "QWeather"
 ]);
 
 export function provRequiresKey(index : number) : boolean {
