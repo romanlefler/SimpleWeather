@@ -207,7 +207,8 @@ export class GeneralPage extends Adw.PreferencesPage {
         const weatherProviderNotes = [
             _g("The open-source, most privacy-friendly default."),
             _g("Requires an account with a One Call 3.0 subscription."),
-            _g("Recommended primarily for users in mainland China. Requires an account.")
+            _g("Recommended primarily for users in mainland China. Requires an account."),
+            _g("Requires an account with a One Call by Call subscription.")
         ];
         const weatherProviderNote = new Gtk.Label({
             label: weatherProviderNotes[currentWProv] ?? "",

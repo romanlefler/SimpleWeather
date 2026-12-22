@@ -21,6 +21,7 @@ import { Weather } from "../weather.js";
 import { OpenMeteo } from "./openmeteo.js";
 import { OPENWEATHERMAP_API_KEY } from "./openweathermap.js";
 import { OPENWEATHERMAP3_NAME, OpenWeatherMap3 } from "./openweathermap3.js";
+import { OPENWEATHERMAP4_NAME, OpenWeatherMap4 } from "./openweathermap4.js";
 import { QWeather } from "./qweather.js";
 
 export interface Provider {
@@ -40,27 +41,30 @@ export function createProvider(soup : LibSoup, config : Config) {
             return new OpenWeatherMap3(soup, config);
         case 3:
             return new QWeather(soup, config);
+        case 4:
+            return new OpenWeatherMap4(soup, config);
         default:
             throw new Error("Invalid weather provider ID.");
     }
 }
 
 export const WeatherProviderKeys : readonly string[] = Object.freeze([
-    "Open-Meteo", OPENWEATHERMAP3_NAME, "QWeather"
+    "Open-Meteo", OPENWEATHERMAP3_NAME, "QWeather", OPENWEATHERMAP4_NAME
 ]);
 
 /**
  * Keys used by the api-keys setting.
  */
 export const WeatherProviderApiKeys : readonly string[] = Object.freeze([
-    "Open-Meteo", OPENWEATHERMAP_API_KEY, "QWeather"
+    "Open-Meteo", OPENWEATHERMAP_API_KEY, "QWeather", OPENWEATHERMAP_API_KEY
 ]);
 
 export function provRequiresKey(index : number) : boolean {
     const v : Record<string, boolean> = {
         0: false,
         1: true,
-        2: true
+        2: true,
+        3: true
     };
     const ret = v[index];
     if(typeof ret !== "boolean") throw new Error("Invalid argument.");
@@ -71,7 +75,8 @@ export function provRequiresHost(index : number) : boolean {
     const v : Record<string, boolean> = {
         0: false,
         1: false,
-        2: true
+        2: true,
+        3: false
     };
     const ret = v[index];
     if(typeof ret !== "boolean") throw new Error("Invalid argument.");

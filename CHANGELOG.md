@@ -8,6 +8,7 @@
 - Separate symbolic icon toggle into two toggles: one for the panel and one for the pop-up
 - Option to show the condition icon before or after the text in the panel (thanks Maduka Jayalath)
 - Arrows option for wind direction
+- New OpenWeatherMap 4.0 weather provider (account required)
 
 ## Improvements
 
