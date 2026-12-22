@@ -34,6 +34,10 @@ import { LibSoup } from "../libsoup.js";
 import { isNoInternet } from "../utils.js";
 import { listIconThemes } from "./iconThemes.js";
 import { PanelIconSource } from "../icons.js";
+import { MyLocationStatus } from "../myLocationStatus.js";
+
+// Same as MyLocationProvider, which isn't imported since it would load Geoclue here
+const MY_LOC_DISABLE = 3;
 
 function setVisibilites(value : boolean, ...widgets : Gtk.Widget[]) {
     for(let w of widgets) w.visible = value;
@@ -342,6 +346,56 @@ export class GeneralPage extends Adw.PreferencesPage {
             settings.apply();
         });
         myLocGroup.add(myLocRow);
+
+        // Warns when the extension couldn't find the location with this provider
+        const myLocStatusRow = new Adw.ActionRow({ use_markup: false, visible: false });
+        const myLocStatusIcon = new Gtk.Image({ icon_name: "dialog-warning-symbolic" });
+        myLocStatusIcon.add_css_class("warning");
+        const myLocStatusSpinner = new Gtk.Spinner();
+        myLocStatusRow.add_prefix(myLocStatusIcon);
+        myLocStatusRow.add_prefix(myLocStatusSpinner);
+        myLocGroup.add(myLocStatusRow);
+
+        const updateMyLocStatus = () => {
+            const provider = settings.get_enum("my-loc-provider");
+            const [statusProvider, status] = settings.get_value("my-loc-status")
+                .deepUnpack() as [number, string];
+
+            let title : string | null = null;
+            let subtitle = "";
+            // The status is from the extension's last lookup, which may have used another provider
+            if(provider !== MY_LOC_DISABLE && statusProvider === provider) {
+                switch(status) {
+                    case MyLocationStatus.Checking:
+                        title = _g("Checking My Location…");
+                        break;
+                    case MyLocationStatus.Timeout:
+                        title = _g("Geoclue couldn't find your location");
+                        subtitle = _g("Try an Online provider instead.");
+                        break;
+                    case MyLocationStatus.Unavailable:
+                        title = _g("Location unavailable or permission not granted.");
+                        subtitle = _g("Try an Online provider instead.");
+                        break;
+                    case MyLocationStatus.Error:
+                        title = _g("My Location didn't work");
+                        subtitle = _g("Check the system log for details, or try a different provider.");
+                        break;
+                }
+            }
+
+            const checking = title !== null && status === MyLocationStatus.Checking;
+            myLocStatusRow.visible = title !== null;
+            myLocStatusRow.title = title ?? "";
+            myLocStatusRow.subtitle = subtitle;
+            myLocStatusIcon.visible = !checking;
+            myLocStatusSpinner.visible = checking;
+            myLocStatusSpinner.spinning = checking;
+        };
+        settings.connect("changed", (_, key) => {
+            if(key === "my-loc-provider" || key === "my-loc-status") updateMyLocStatus();
+        });
+        updateMyLocStatus();
 
         const myLocRefresh = new Adw.SpinRow({
             title: _g("Refresh Interval (Minutes)"),
