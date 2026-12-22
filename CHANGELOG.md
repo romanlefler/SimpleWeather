@@ -12,6 +12,7 @@
 
 - Icon settings are now in their own Icons section, and Always Use Packaged Icons is now the Packaged option in the Icon Theme dropdown. This makes the menu significantly less confusing
 - Pop-up shows a centered error message when there is no weather to show
+- The "Error!" text in the panel can now be translated
 - Packaged icons in the panel are now the same size as other panel icons (thanks HofiOne)
 - Fix subtitle for "Simplify Degree Label" option that suggested it did the opposite of what it does when Enabled
 

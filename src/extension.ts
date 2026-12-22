@@ -377,7 +377,7 @@ export default class SimpleWeatherExtension extends Extension {
                 this.#panelIcon.icon_size = THEME_DEFAULT_ICON_SIZE;
                 this.#panelIcon.icon_name = "error-app-symbolic";
             }
-            if(this.#panelLabel) this.#panelLabel.text = "Error!";
+            if(this.#panelLabel) this.#panelLabel.text = _g("Error!");
             if(this.#secondPanelLabel) this.#secondPanelLabel.visible = false;
             if(this.#sunTimeLabel) this.#sunTimeLabel.visible = false;
             if(this.#sunTimeIcon) this.#sunTimeIcon.visible = false;
