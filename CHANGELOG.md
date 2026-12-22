@@ -17,6 +17,7 @@
 - The "Error!" text in the panel can now be translated
 - Packaged icons in the panel are now the same size as other panel icons (thanks HofiOne)
 - Fix subtitle for "Simplify Degree Label" option that suggested it did the opposite of what it does when Enabled
+- Weather now refreshes as soon as the internet connection comes back instead of waiting for the next refresh
 
 ## Bug Fixes
 

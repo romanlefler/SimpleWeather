@@ -69,6 +69,11 @@ export default class SimpleWeatherExtension extends Extension {
     readonly #delayedFetches = new Map<number, () => void>();
     #waitLayoutId? : number;
 
+    #networkMonitor? : Gio.NetworkMonitor;
+    #networkChangedId? : number;
+    /** True when the last fetch failed for lack of a connection and hasn't been retried. */
+    #awaitingNetwork : boolean = false;
+
     #resolverFailCount : number = 0;
     #indicIsErrored : boolean = false;
     #disabled : boolean = false;
@@ -238,6 +243,14 @@ export default class SimpleWeatherExtension extends Extension {
             this.#updateWeather.bind(this)
         );
 
+        // Retry a fetch that failed for lack of a connection once it's back
+        this.#networkMonitor = Gio.NetworkMonitor.get_default();
+        this.#networkChangedId = this.#networkMonitor.connect(
+            // @ts-expect-error bad typings
+            "network-changed",
+            (_ : Gio.NetworkMonitor, available : boolean) => this.#onNetworkChanged(available)
+        );
+
         // Some settings require the weather to be re-fetched
         this.#config!.onMainLocationChanged(this.#updateWeather.bind(this));
         this.#config!.onMyLocationProviderChanged(this.#updateWeather.bind(this));
@@ -311,6 +324,11 @@ export default class SimpleWeatherExtension extends Extension {
         this.#disabled = true;
         if(this.#fetchLoopId) GLib.source_remove(this.#fetchLoopId);
         this.#fetchLoopId = undefined;
+        // The monitor is a shared singleton, so only disconnect from it
+        if(this.#networkChangedId) this.#networkMonitor?.disconnect(this.#networkChangedId);
+        this.#networkChangedId = undefined;
+        this.#networkMonitor = undefined;
+        this.#awaitingNetwork = false;
         for(const [id, resolve] of this.#delayedFetches) {
             GLib.source_remove(id);
             resolve();
@@ -347,6 +365,17 @@ export default class SimpleWeatherExtension extends Extension {
         return GLib.SOURCE_CONTINUE;
     }
 
+    #onNetworkChanged(available : boolean) {
+        if(!available || !this.#awaitingNetwork) return;
+        // A boot retry is already scheduled and will fetch shortly
+        if(this.#delayedFetches.size > 0) return;
+
+        // Clear the flag first so that more network changes while this fetch
+        // is in flight don't start more fetches; it's set again if this fails
+        this.#awaitingNetwork = false;
+        this.#updateWeatherAsync();
+    }
+
     async #handleErr(err : unknown) : Promise<void> {
         // This happens on boot presumably when things are loaded
         // out of order, try max 10 times
@@ -356,6 +385,8 @@ export default class SimpleWeatherExtension extends Extension {
         //
         // Fail count never resets so that if repeatedly trying to connect fails once
         // we don't constantly retry for a minute every time the timer goes off
+        //
+        // After giving up, #onNetworkChanged retries when the connection returns
         if(isNoInternet(err) && ++this.#resolverFailCount <= FAIL_RETRIES) {
             if(this.#resolverFailCount === FAIL_RETRIES) console.error(err);
 
@@ -395,8 +426,11 @@ export default class SimpleWeatherExtension extends Extension {
             // Each enable creates its own config, even when settings are unchanged.
             if(config !== this.#config) return;
             this.#cachedWeather = weather;
+            this.#awaitingNetwork = false;
         } catch(err) {
             if(config !== this.#config) return;
+            // Set before #handleErr so that its retries can overwrite this
+            this.#awaitingNetwork = isNoInternet(err);
             if(isNoInternet(err)) {
                 errStr = _g("No Internet");
             } else {
