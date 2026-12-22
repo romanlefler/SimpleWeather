@@ -31,6 +31,7 @@
 - Fixed errors that could happen when disabling the extension during a weather refresh (thanks Maduka Jayalath)
 - Fixed the extension setting itself up twice when disabled and re-enabled during first-time setup
 - Fixed My Location still using the last found location after its provider is set to Disable
+- Fixed My Location using the location from the previous provider until its next refresh after changing providers
 - Fixed a My Location provider error, like being rate limited, breaking the weather until the next My Location refresh
 - Fixed My Location showing "Error!" at startup instead of waiting for the internet to connect
 - Fixed the panel indicator never appearing and My Location never updating when Geoclue can't find a location

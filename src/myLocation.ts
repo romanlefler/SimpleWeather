@@ -29,7 +29,10 @@ let soup : LibSoup;
 let config : Config;
 
 let cachedMyLoc : MyLocResult | null = null;
+/** The provider that found the cached location. */
+let cachedProvider : MyLocationProvider | null = null;
 let isGettingLoc : Promise<MyLocResult> | null = null;
+let gettingProvider : MyLocationProvider | null = null;
 let lastGotTime : Date = new Date(0);
 
 /**
@@ -37,8 +40,8 @@ let lastGotTime : Date = new Date(0);
  * location source it would never answer and the weather would never load.
  */
 const GEOCLUE_TIMEOUT_SEC = 30;
-let geoclueCancellable : Gio.Cancellable | null = null;
-let geoclueTimeoutId : number | null = null;
+/** Timeout source IDs of Geoclue requests still waiting for an answer. */
+const geoclueRequests = new Map<Gio.Cancellable, number>();
 
 export enum MyLocationProvider {
     IpInfoIo = 1,
@@ -68,10 +71,14 @@ export function setUpMyLocation(inSoup : LibSoup, inConfig : Config) : void {
 }
 
 export function freeMyLocation() {
-    if(geoclueTimeoutId !== null) GLib.source_remove(geoclueTimeoutId);
-    geoclueTimeoutId = null;
-    geoclueCancellable?.cancel();
-    geoclueCancellable = null;
+    // Changing providers back and forth can leave more than one waiting.
+    // Cleared before cancelling since a request's callback can run during cancel().
+    const waiting = [ ...geoclueRequests ];
+    geoclueRequests.clear();
+    for(const [cancellable, timeoutId] of waiting) {
+        GLib.source_remove(timeoutId);
+        cancellable.cancel();
+    }
     // @ts-ignore
     soup = undefined;
     // @ts-ignore
@@ -83,51 +90,61 @@ export async function getMyLocation() : Promise<MyLocResult> {
     const provider = config.getMyLocationProvider();
     if(provider === MyLocationProvider.Disable) throw new Error("My Location Disabled");
 
-    if (cachedMyLoc) {
+    if (cachedMyLoc && cachedProvider === provider) {
         const diffMin = (Date.now() - lastGotTime.getTime()) / 1000 / 60;
 
         const refreshIntervalMin = config.getMyLocationRefreshMin();
         if (diffMin < refreshIntervalMin) return cloneCache();
     }
 
-    try {
-        // This allows us to not wait for two or more different
-        // async requests
-        if(!isGettingLoc) {
-            switch(provider) {
-                case MyLocationProvider.IpInfoIo:
-                    isGettingLoc = ipinfoGetLoc();
-                    break;
-                case MyLocationProvider.Geoclue:
-                    isGettingLoc = geoclueGetLoc();
-                    break;
-                case MyLocationProvider.Ipapi:
-                    isGettingLoc = ipapiGetLoc();
-                    break;
-                case MyLocationProvider.IpSb:
-                    isGettingLoc = ipsbGetLoc();
-                    break;
-            }
-        }
+    // Callers share one request instead of each starting their own,
+    // but not one that was started before the provider changed
+    if(!isGettingLoc || gettingProvider !== provider) {
+        isGettingLoc = lookUpMyLocation(provider);
+        gettingProvider = provider;
+    }
+    const request = isGettingLoc;
 
-        const loc = await isGettingLoc;
+    try {
+        const loc = await request;
         // Error responses like rate limits can parse into a location with no coordinates
         if(!Number.isFinite(loc?.lat) || !Number.isFinite(loc?.lon)) {
             throw new Error("My Location response had no coordinates.");
         }
         cachedMyLoc = loc;
+        cachedProvider = provider;
     }
     catch (e) {
         // With no old location to fall back on, the caller needs the real error
         // to tell no internet apart from other failures and to show its message
         if(!cachedMyLoc) throw e;
-        console.error(e);
+        // Cancelled requests are from disabling, which isn't a failure
+        const cancelled = e instanceof GLib.Error && e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED);
+        if(!cancelled) console.error(e);
     }
     finally {
-        isGettingLoc = null;
+        if(isGettingLoc === request) {
+            isGettingLoc = null;
+            gettingProvider = null;
+        }
         lastGotTime = new Date();
     }
     return cloneCache();
+}
+
+function lookUpMyLocation(provider : MyLocationProvider) : Promise<MyLocResult> {
+    switch(provider) {
+        case MyLocationProvider.IpInfoIo:
+            return ipinfoGetLoc();
+        case MyLocationProvider.Geoclue:
+            return geoclueGetLoc();
+        case MyLocationProvider.Ipapi:
+            return ipapiGetLoc();
+        case MyLocationProvider.IpSb:
+            return ipsbGetLoc();
+        default:
+            return Promise.reject(new Error(`Unknown My Location provider ${provider}.`));
+    }
 }
 
 async function ipinfoGetLoc() : Promise<MyLocResult> {
@@ -179,17 +196,9 @@ async function ipsbGetLoc() : Promise<MyLocResult> {
 async function geoclueGetLoc() : Promise <MyLocResult> {
     return new Promise<MyLocResult>((resolve, reject) => {
         const cancellable = new Gio.Cancellable();
-        geoclueCancellable = cancellable;
-        const cleanUp = () => {
-            if(geoclueCancellable !== cancellable) return;
-            if(geoclueTimeoutId !== null) GLib.source_remove(geoclueTimeoutId);
-            geoclueTimeoutId = null;
-            geoclueCancellable = null;
-        };
 
-        geoclueTimeoutId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, GEOCLUE_TIMEOUT_SEC, () => {
-            geoclueTimeoutId = null;
-            cleanUp();
+        const timeoutId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, GEOCLUE_TIMEOUT_SEC, () => {
+            geoclueRequests.delete(cancellable);
             // Reject before cancelling because cancelling makes Geoclue call back with
             // a cancelled error, possibly right away, and only the first reject counts
             const msg = `Geoclue found no location within ${GEOCLUE_TIMEOUT_SEC} seconds`;
@@ -206,13 +215,19 @@ async function geoclueGetLoc() : Promise <MyLocResult> {
             cancellable.cancel();
             return GLib.SOURCE_REMOVE;
         });
+        geoclueRequests.set(cancellable, timeoutId);
 
         Geoclue.Simple.new(
             "simpleweather",
             Geoclue.AccuracyLevel.NEIGHBORHOOD,
             cancellable,
             (_ : any, result : any) => {
-                cleanUp();
+                // Missing if the timeout or freeMyLocation already finished this request
+                const pendingTimeoutId = geoclueRequests.get(cancellable);
+                if(pendingTimeoutId !== undefined) {
+                    GLib.source_remove(pendingTimeoutId);
+                    geoclueRequests.delete(cancellable);
+                }
                 let loc;
                 try {
                     let simple = Geoclue.Simple.new_finish(result);
