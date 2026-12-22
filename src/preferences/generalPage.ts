@@ -26,6 +26,8 @@ import {
     provRequiresKey,
     provRequiresHost
 } from "../providers/provider.js";
+import { OPENWEATHERMAP_API_KEY } from "../providers/openweathermap.js";
+import { OPENWEATHERMAP4_NAME } from "../providers/openweathermap4.js";
 import { readGTypeABSS, writeGTypeABSS } from "../config.js";
 import { LibSoup } from "../libsoup.js";
 import { isNoInternet } from "../utils.js";
@@ -618,8 +620,11 @@ export class GeneralPage extends Adw.PreferencesPage {
         settings.set_value("api-keys", gtype);
         settings.apply();
 
-        if(k === "OpenWeatherMap") {
-            this.#validateOwm3Key(v).then(msg => {
+        if(k === OPENWEATHERMAP_API_KEY) {
+            // Both versions share the key, so check it with the selected one
+            const isV4 = WeatherProviderKeys[i] === OPENWEATHERMAP4_NAME;
+            const validation = isV4 ? this.#validateOwm4Key(v) : this.#validateOwm3Key(v);
+            validation.then(msg => {
                 if(msg !== null) {
                     const alert = new Gtk.AlertDialog({
                         message: _g("API Key Warning"),
@@ -649,22 +654,38 @@ export class GeneralPage extends Adw.PreferencesPage {
         // https://dev.qweather.com/en/docs/configuration/api-host/
     }
 
+    #validateOwm3Key(key : string) : Promise<string | null> {
+        return this.#validateOwmKey(
+            "https://api.openweathermap.org/data/3.0/onecall",
+            {
+                "lat": "40.73", "lon": "-73.93",
+                "exclude": "current,minutely,hourly,daily,alerts",
+                "appid": key
+            },
+            _g("Key is invalid or is not subscribed to the One Call 3.0 API.")
+        );
+    }
+
+    #validateOwm4Key(key : string) : Promise<string | null> {
+        // 4.0 can't exclude everything, so this asks for the smallest endpoint
+        return this.#validateOwmKey(
+            "https://api.openweathermap.org/data/4.0/onecall/current",
+            { "lat": "40.73", "lon": "-73.93", "appid": key },
+            _g("Key is invalid or is not subscribed to the One Call by Call plan.")
+        );
+    }
+
     /**
      * Returns an error message, or null if valid or unable to validate.
      */
-    async #validateOwm3Key(key : string) : Promise<string | null> {
+    async #validateOwmKey(url : string, params : Record<string, string>,
+        invalidMsg : string) : Promise<string | null> {
+
         const soup = new LibSoup();
         try {
-            const resp = await soup.fetchJson(
-                "https://api.openweathermap.org/data/3.0/onecall",
-                {
-                    "lat": "40.73", "lon": "-73.93",
-                    "exclude": "current,minutely,hourly,daily,alerts",
-                    "appid": key
-                }
-            );
+            const resp = await soup.fetchJson(url, params);
 
-            if(resp.status === 401) return _g("Key is invalid or is not subscribed to the One Call 3.0 API.");
+            if(resp.status === 401) return invalidMsg;
             else return null;
         } catch(e) {
             if(isNoInternet(e)) return null;
