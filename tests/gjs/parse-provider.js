@@ -32,16 +32,20 @@ const config = {
     getSpeedUnit: () => SpeedUnits.Mph
 };
 
+// Providers that calculate sun times find the next ones after this, so keep
+// it fixed at the fixtures' observation time
+const now = new Date("2099-01-01T12:00:00Z");
+
 let weather;
 switch(providerName) {
     case "openmeteo":
         weather = new OpenMeteo(null, config).parseWeatherJson(json, loc);
         break;
     case "openweathermap3":
-        weather = new OpenWeatherMap3(null, config).parseWeatherJson(json, loc);
+        weather = new OpenWeatherMap3(null, config).parseWeatherJson(json, loc, now);
         break;
     case "openweathermap4":
-        weather = new OpenWeatherMap4(null, config).parseWeatherJson(json, loc);
+        weather = new OpenWeatherMap4(null, config).parseWeatherJson(json, loc, now);
         break;
     case "qweather":
         weather = new QWeather(null, config).parseWeatherJson(json, loc);
@@ -52,6 +56,11 @@ switch(providerName) {
 
 function iso(date) {
     return date.toISOString();
+}
+
+// Calculated sun times can differ by a few milliseconds between JS engines
+function isoMinute(date) {
+    return new Date(Math.round(date.getTime() / 60000) * 60000).toISOString();
 }
 
 function conditionText(text) {
@@ -77,8 +86,8 @@ const snapshot = {
     gIconName: weather.gIconName,
     isNight: weather.isNight,
     observedAt: iso(weather.observedAt),
-    sunrise: iso(weather.sunrise),
-    sunset: iso(weather.sunset),
+    sunrise: isoMinute(weather.sunrise),
+    sunset: isoMinute(weather.sunset),
     forecast: weather.forecast.map(forecast),
     hourForecast: weather.hourForecast.map(forecast),
     feelsLikeFahrenheit: weather.feelsLike.get(TempUnits.Fahrenheit),

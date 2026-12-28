@@ -22,6 +22,7 @@ import { Direction, Percentage, Pressure, RainMeasurement, RainRate, Speed, Spee
 import { Condition, Forecast, PrecipitationForecast, Weather, gettextCondit } from "../weather.js";
 import { getGIconName, Icons } from "../icons.js"
 import { Location } from "../location.js";
+import { nextSunrise, nextSunset } from "../suntimes.js";
 
 // Both versions use the same key
 export const OPENWEATHERMAP_API_KEY = "OpenWeatherMap";
@@ -30,6 +31,8 @@ export const OPENWEATHERMAP_API_KEY = "OpenWeatherMap";
  * One Call records in the shape of a One Call 3.0 response.
  */
 export interface OneCallRecords {
+    lat : number;
+    lon : number;
     current : any;
     daily : any[];
     hourly : any[];
@@ -53,7 +56,8 @@ export async function fetchOneCallJson(soup : LibSoup, url : string,
     return response.body;
 }
 
-export function parseOneCall(records : OneCallRecords, loc : Location, providerName : string) : Weather {
+export function parseOneCall(records : OneCallRecords, loc : Location, providerName : string,
+    now : Date = new Date()) : Weather {
     const cur = records.current!;
     const daily = records.daily!;
     const hourly = records.hourly!;
@@ -85,15 +89,22 @@ export function parseOneCall(records : OneCallRecords, loc : Location, providerN
     const { c: condit, i: icon } = codeToIcon[weather.id] ?? codeToIcon[800];
     const gIconName = getGIconName(icon, isNight);
 
-    // If sunrise/sunset have already happened, take the next day's
-    const now = new Date();
-    let sunrise = unixToDate(cur.sunrise, now);
-    if(now > sunrise && daily[1]?.sunrise !== undefined) {
-        sunrise = unixToDate(daily[1].sunrise, sunrise);
+    // OpenWeatherMap's own sun times are unreliable, so calculate them. Only fall back
+    // to theirs if the response has no coordinates or the sun doesn't rise or set
+    // within a year, like at the poles.
+    let sunrise = nextSunrise(records.lat, records.lon, now);
+    if(sunrise === null) {
+        sunrise = unixToDate(cur.sunrise, now);
+        if(now > sunrise && daily[1]?.sunrise !== undefined) {
+            sunrise = unixToDate(daily[1].sunrise, sunrise);
+        }
     }
-    let sunset = unixToDate(cur.sunset, now);
-    if(now > sunset && daily[1]?.sunset !== undefined) {
-        sunset = unixToDate(daily[1].sunset, sunset);
+    let sunset = nextSunset(records.lat, records.lon, now);
+    if(sunset === null) {
+        sunset = unixToDate(cur.sunset, now);
+        if(now > sunset && daily[1]?.sunset !== undefined) {
+            sunset = unixToDate(daily[1].sunset, sunset);
+        }
     }
 
     const dayForecast : Forecast[] = [ ];

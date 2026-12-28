@@ -17,8 +17,8 @@ test("OpenWeatherMap 3.0 parses its JSON response into Weather", () => {
         gIconName: "weather-clear",
         isNight: false,
         observedAt: "2099-01-01T12:00:00.000Z",
-        sunrise: "2099-01-01T06:00:00.000Z",
-        sunset: "2099-01-01T18:00:00.000Z",
+        sunrise: "2099-01-01T12:20:00.000Z",
+        sunset: "2099-01-01T21:39:00.000Z",
         forecast: [
             {
                 date: "2099-01-01T12:00:00.000Z", gIconName: "weather-snow",

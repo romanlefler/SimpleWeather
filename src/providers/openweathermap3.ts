@@ -59,9 +59,9 @@ export class OpenWeatherMap3 implements Provider {
         return this.parseWeatherJson(body, loc);
     }
 
-    parseWeatherJson(body : any, loc : Location) : Weather {
+    parseWeatherJson(body : any, loc : Location, now? : Date) : Weather {
         // The shared parser takes records in the shape of a 3.0 response
-        return parseOneCall(body, loc, this.nameKey);
+        return parseOneCall(body, loc, this.nameKey, now);
     }
 
 }

@@ -88,17 +88,19 @@ export class OpenWeatherMap4 implements Provider {
         return this.parseWeatherJson(responses, loc);
     }
 
-    parseWeatherJson(responses : OneCall4Responses, loc : Location) : Weather {
+    parseWeatherJson(responses : OneCall4Responses, loc : Location, now? : Date) : Weather {
         // Move days from midnight UTC to midday at the location like 3.0 so
         // they don't show as the day before west of UTC
         const offset = responses.daily.timezone_offset;
         const daily = responses.daily.data.map((d : any) => ({ ...d, dt: d.dt + DAY_SECS / 2 - offset }));
 
         return parseOneCall({
+            lat: responses.current.lat,
+            lon: responses.current.lon,
             current: responses.current.data[0],
             hourly: responses.hourlyPages.flatMap(p => p.data),
             daily
-        }, loc, this.nameKey);
+        }, loc, this.nameKey, now);
     }
 
 }
