@@ -14,8 +14,9 @@ test("OpenWeatherMap 3.0 parses its JSON response into Weather", () => {
         ],
         condit: "clear",
         tempFahrenheit: 72,
-        gIconName: "weather-clear",
-        isNight: false,
+        // 7:00 in New York, before sunrise, even though the fixture's icons say otherwise
+        gIconName: "weather-clear-night",
+        isNight: true,
         observedAt: "2099-01-01T12:00:00.000Z",
         sunrise: "2099-01-01T12:20:00.000Z",
         sunset: "2099-01-01T21:39:00.000Z",
@@ -33,12 +34,12 @@ test("OpenWeatherMap 3.0 parses its JSON response into Weather", () => {
         ],
         hourForecast: [
             {
-                date: "2099-01-01T12:00:00.000Z", gIconName: "weather-clear",
-                conditionText: "Sunny", temp: 72, tempMin: null, tempMax: null,
+                date: "2099-01-01T12:00:00.000Z", gIconName: "weather-clear-night",
+                conditionText: "Clear", temp: 72, tempMin: null, tempMax: null,
                 precipChancePercent: 20
             },
             {
-                date: "2099-01-01T13:00:00.000Z", gIconName: "weather-few-clouds-night",
+                date: "2099-01-01T13:00:00.000Z", gIconName: "weather-few-clouds",
                 conditionText: "Cloudy", temp: 68, tempMin: null, tempMax: null,
                 precipChancePercent: 70
             }
@@ -60,7 +61,7 @@ test("OpenWeatherMap 3.0 parses its JSON response into Weather", () => {
         locationName: "Test location",
         windSpeedAndDirection: "225°, 12 mph",
         cloudCoverPercent: 10,
-        conditionText: "Sunny",
+        conditionText: "Clear",
         sunEventCountdownType: "Countdown"
     });
 });

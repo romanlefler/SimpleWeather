@@ -153,3 +153,17 @@ export function nextSunrise(lat : number, lon : number, after : Date) : Date | n
 export function nextSunset(lat : number, lon : number, after : Date) : Date | null {
     return nextSunEvent(lat, lon, after, false);
 }
+
+/**
+ * Whether the sun is up at a time, which is when the next sun event is a sunset.
+ * This way it always agrees with nextSunrise and nextSunset.
+ * @param lat Latitude in degrees, positive to the north.
+ * @param lon Longitude in degrees, positive to the east.
+ * @returns Whether the sun is up, or null if it doesn't rise or set within a year.
+ */
+export function isSunUp(lat : number, lon : number, at : Date) : boolean | null {
+    const sunrise = nextSunrise(lat, lon, at);
+    const sunset = nextSunset(lat, lon, at);
+    if(sunrise === null || sunset === null) return null;
+    return sunset < sunrise;
+}

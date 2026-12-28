@@ -22,7 +22,7 @@ import { Direction, Percentage, Pressure, RainMeasurement, RainRate, Speed, Spee
 import { Condition, Forecast, PrecipitationForecast, Weather, gettextCondit } from "../weather.js";
 import { getGIconName, Icons } from "../icons.js"
 import { Location } from "../location.js";
-import { nextSunrise, nextSunset } from "../suntimes.js";
+import { isSunUp, nextSunrise, nextSunset } from "../suntimes.js";
 
 // Both versions use the same key
 export const OPENWEATHERMAP_API_KEY = "OpenWeatherMap";
@@ -73,7 +73,8 @@ export function parseOneCall(records : OneCallRecords, loc : Location, providerN
     // hPa to inHg
     const pressure = new Pressure(cur.pressure * 0.02953);
     const uvIndex = cur.uvi;
-    const isNight = weather.icon.endsWith("n");
+    const observedAt = unixToDate(cur.dt);
+    const isNight = isNightAt(records, observedAt, weather.icon);
     const precipitation = new RainMeasurement(mmToIn(
         (cur.rain?.["1h"] ?? 0) + (cur.snow?.["1h"] ?? 0)
     ));
@@ -128,7 +129,7 @@ export function parseOneCall(records : OneCallRecords, loc : Location, providerN
     const hourCount = Math.min(hourly.length, 28);
     for(let i = 0; i < hourCount; i++) {
         const fWeather = hourly[i].weather[0]!;
-        const fIsNight = fWeather.icon.endsWith("n");
+        const fIsNight = isNightAt(records, unixToDate(hourly[i].dt), fWeather.icon);
         const fIcon = codeToIcon[fWeather.id] ?? codeToIcon[800];
         const fIconName = getGIconName(fIcon.i, fIsNight);
         hourForecast.push({
@@ -145,7 +146,7 @@ export function parseOneCall(records : OneCallRecords, loc : Location, providerN
         temp,
         gIconName,
         isNight,
-        observedAt: unixToDate(cur.dt),
+        observedAt,
         sunrise,
         sunset,
         forecast: dayForecast,
@@ -166,6 +167,15 @@ export function parseOneCall(records : OneCallRecords, loc : Location, providerN
         loc,
         sunEventCountdown: new Countdown(sunrise < sunset ? sunrise : sunset)
     };
+}
+
+/**
+ * Calculated like the sun times so the two agree. Falls back to OpenWeatherMap's
+ * icon if the response has no coordinates or the sun doesn't rise or set within a year.
+ */
+function isNightAt(records : OneCallRecords, date : Date, icon : string) : boolean {
+    const up = isSunUp(records.lat, records.lon, date);
+    return up === null ? icon.endsWith("n") : !up;
 }
 
 function mmToIn(mm : number) : number {

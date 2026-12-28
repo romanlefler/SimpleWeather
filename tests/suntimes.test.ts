@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { nextSunrise, nextSunset } from "../dist/build/suntimes.js";
+import { isSunUp, nextSunrise, nextSunset } from "../dist/build/suntimes.js";
 
 const MINUTE_MS = 60 * 1000;
 const DAY_MS = 24 * 60 * MINUTE_MS;
@@ -64,4 +64,15 @@ test("no sun times at the pole or without coordinates", () => {
     assert.equal(nextSunset(-90, 0, after), null);
     assert.equal(nextSunrise(NaN, 0, after), null);
     assert.equal(nextSunset(0, undefined as unknown as number, after), null);
+});
+
+test("the sun is up between sunrise and sunset, including polar day and night", () => {
+    // New York sunrise is about 12:19 and sunset about 21:36
+    assert.equal(isSunUp(40.7128, -74.0060, new Date("2026-12-28T12:00:00Z")), false);
+    assert.equal(isSunUp(40.7128, -74.0060, new Date("2026-12-28T15:00:00Z")), true);
+    assert.equal(isSunUp(40.7128, -74.0060, new Date("2026-12-28T22:00:00Z")), false);
+    // Utqiaġvik at noon in polar night and at midnight in polar day
+    assert.equal(isSunUp(71.2906, -156.7887, new Date("2026-12-28T22:00:00Z")), false);
+    assert.equal(isSunUp(71.2906, -156.7887, new Date("2026-06-21T10:00:00Z")), true);
+    assert.equal(isSunUp(90, 0, new Date("2026-12-28T00:00:00Z")), null);
 });
