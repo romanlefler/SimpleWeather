@@ -304,7 +304,11 @@ function hourlyValues<T>(layer : any, convert : (v : any, unit : string) => T | 
     for(const { validTime, value } of layer?.values ?? [ ]) {
         if(value === null) continue;
         const converted = convert(value, layer.uom);
-        if(converted === null) continue;
+        // Every value in a layer has the same unit
+        if(converted === null) {
+            console.warn(`NWS layer has an unknown unit: ${layer.uom}`);
+            return map;
+        }
         const [ start, duration ] = validTime.split("/");
         const startMs = new Date(start).getTime();
         const hours = durationHours(duration);
@@ -315,13 +319,18 @@ function hourlyValues<T>(layer : any, convert : (v : any, unit : string) => T | 
 
 function durationHours(duration : string) : number {
     const match = /^P(?:(\d+)D)?(?:T(?:(\d+)H)?)?$/.exec(duration);
-    if(!match) return 0;
+    if(!match) {
+        console.warn(`NWS gave an unknown duration: ${duration}`);
+        return 0;
+    }
     return Number(match[1] ?? 0) * 24 + Number(match[2] ?? 0);
 }
 
 function measure(field : any, convert : (v : number, unit : string) => number | null) : number | null {
     if(field?.value === null || field?.value === undefined) return null;
-    return convert(field.value, field.unitCode);
+    const converted = convert(field.value, field.unitCode);
+    if(converted === null) console.warn(`NWS observation has an unknown unit: ${field.unitCode}`);
+    return converted;
 }
 
 function asIs<T>(v : T) : T {
