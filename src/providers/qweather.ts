@@ -117,14 +117,14 @@ export class QWeather implements Provider {
         const temp = new Temp(cToF(cur.temperature.value));
         const feelsLike = new Temp(cToF(cur.feelsLike.value));
         const wind = new Speed(mpsToMph(cur.wind?.speed?.value ?? 0));
-        const gusts = new Speed(mpsToMph(cur.windGust?.value ?? 0));
+        const gusts = orNull(cur.windGust?.value, v => new Speed(mpsToMph(v)));
         const windDir = new Direction(cur.wind?.direction?.degree ?? 0);
         const humidity = new Percentage((cur.humidity ?? 0) * 100);
         // hPa to inHg
-        const pressure = new Pressure((cur.pressure?.value ?? 0) * 0.02953);
-        const uvIndex = cur.uvIndex ?? 0;
-        const precipitation = new RainMeasurement(mmToIn(cur.precipitation?.amount?.value ?? 0));
-        const cloudCover = new Percentage((cur.cloudCover ?? 0) * 100);
+        const pressure = orNull(cur.pressure?.value, v => new Pressure(v * 0.02953));
+        const uvIndex = orNull(cur.uvIndex, v => v);
+        const precipitation = orNull(cur.precipitation?.amount?.value, v => new RainMeasurement(mmToIn(v)));
+        const cloudCover = orNull(cur.cloudCover, v => new Percentage(v * 100));
 
         const observedAt = isoToDate(cur.forecastTime ?? cur.obsTime);
 
@@ -207,6 +207,10 @@ export class QWeather implements Provider {
         };
     }
 
+}
+
+function orNull<T>(value : number | null | undefined, make : (v : number) => T) : T | null {
+    return value === null || value === undefined ? null : make(value);
 }
 
 function cToF(c : number) : number {

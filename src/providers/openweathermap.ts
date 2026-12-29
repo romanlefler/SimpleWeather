@@ -90,9 +90,7 @@ export function parseOneCall(records : OneCallRecords, loc : Location, providerN
     const { c: condit, i: icon } = codeToIcon[weather.id] ?? codeToIcon[800];
     const gIconName = getGIconName(icon, isNight);
 
-    // OpenWeatherMap's own sun times are unreliable, so calculate them. Only fall back
-    // to theirs if the response has no coordinates or the sun doesn't rise or set
-    // within a year, like at the poles.
+    // OpenWeatherMap's own sun times are unreliable
     let sunrise = nextSunrise(records.lat, records.lon, now);
     if(sunrise === null) {
         sunrise = unixToDate(cur.sunrise, now);
@@ -169,10 +167,6 @@ export function parseOneCall(records : OneCallRecords, loc : Location, providerN
     };
 }
 
-/**
- * Calculated like the sun times so the two agree. Falls back to OpenWeatherMap's
- * icon if the response has no coordinates or the sun doesn't rise or set within a year.
- */
 function isNightAt(records : OneCallRecords, date : Date, icon : string) : boolean {
     const up = isSunUp(records.lat, records.lon, date);
     return up === null ? icon.endsWith("n") : !up;

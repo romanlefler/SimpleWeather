@@ -30,14 +30,12 @@
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MINUTE_MS = 60 * 1000;
-// JD of the Unix epoch
 const UNIX_EPOCH_JD = 2440587.5;
 const J2000_JD = 2451545;
 
 // The top of the sun touching the horizon, with standard refraction
 const ZENITH_DEG = 90.833;
 
-// Polar day and night can last up to half a year
 const MAX_SEARCH_DAYS = 366;
 
 const rad = (deg : number) => deg * Math.PI / 180;
@@ -82,9 +80,6 @@ function sunPosition(ms : number) : SunPosition {
     return { decl, eqTime };
 }
 
-/**
- * Hour angle of sunrise in degrees, or NaN if the sun doesn't cross the horizon.
- */
 function sunriseHourAngle(lat : number, decl : number) : number {
     const cosHa = Math.cos(rad(ZENITH_DEG)) / (Math.cos(rad(lat)) * Math.cos(rad(decl))) -
         Math.tan(rad(lat)) * Math.tan(rad(decl));
@@ -92,10 +87,6 @@ function sunriseHourAngle(lat : number, decl : number) : number {
     return deg(Math.acos(cosHa));
 }
 
-/**
- * Sunrise or sunset around the solar noon that follows midnight UTC on the given day,
- * or null if the sun stays up or down all day.
- */
 function sunEvent(dayMs : number, lat : number, lon : number, rising : boolean) : number | null {
     const noonMs = dayMs + (720 - 4 * lon) * MINUTE_MS;
     // When polar day ends the sun first dips below the horizon around midnight, where
@@ -107,13 +98,11 @@ function sunEvent(dayMs : number, lat : number, lon : number, rising : boolean) 
 
 function refineSunEvent(startMs : number, dayMs : number, lat : number, lon : number,
     rising : boolean) : number | null {
-    // Refine with the sun's position at each estimate since it moves throughout the day
     let estimate = startMs;
     for(let i = 0; i < 3; i++) {
         const { decl, eqTime } = sunPosition(estimate);
         const ha = sunriseHourAngle(lat, decl);
         if(Number.isNaN(ha)) return null;
-        // Minutes after midnight UTC, where longitude is positive to the east
         const noonMin = 720 - 4 * lon - eqTime;
         const eventMin = noonMin + (rising ? -4 : 4) * ha;
         estimate = dayMs + eventMin * MINUTE_MS;
@@ -125,7 +114,7 @@ function nextSunEvent(lat : number, lon : number, after : Date, rising : boolean
     if(!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
 
     const afterMs = after.getTime();
-    // Start the day before since a day's events can fall on either side of UTC midnight
+    // A day's events can fall on either side of UTC midnight
     const firstDayMs = Math.floor(afterMs / DAY_MS) * DAY_MS - DAY_MS;
     for(let i = 0; i <= MAX_SEARCH_DAYS; i++) {
         const event = sunEvent(firstDayMs + i * DAY_MS, lat, lon, rising);
@@ -134,33 +123,16 @@ function nextSunEvent(lat : number, lon : number, after : Date, rising : boolean
     return null;
 }
 
-/**
- * The first sunrise after a time. During polar night this is the day the sun returns.
- * @param lat Latitude in degrees, positive to the north.
- * @param lon Longitude in degrees, positive to the east.
- * @returns The sunrise, or null if there isn't one within a year (such as at the poles).
- */
+// Longitude is positive to the east for all of these
 export function nextSunrise(lat : number, lon : number, after : Date) : Date | null {
     return nextSunEvent(lat, lon, after, true);
 }
 
-/**
- * The first sunset after a time. During polar day this is the day the sun first sets.
- * @param lat Latitude in degrees, positive to the north.
- * @param lon Longitude in degrees, positive to the east.
- * @returns The sunset, or null if there isn't one within a year (such as at the poles).
- */
 export function nextSunset(lat : number, lon : number, after : Date) : Date | null {
     return nextSunEvent(lat, lon, after, false);
 }
 
-/**
- * Whether the sun is up at a time, which is when the next sun event is a sunset.
- * This way it always agrees with nextSunrise and nextSunset.
- * @param lat Latitude in degrees, positive to the north.
- * @param lon Longitude in degrees, positive to the east.
- * @returns Whether the sun is up, or null if it doesn't rise or set within a year.
- */
+// Based on the next event so it always agrees with nextSunrise and nextSunset
 export function isSunUp(lat : number, lon : number, at : Date) : boolean | null {
     const sunrise = nextSunrise(lat, lon, at);
     const sunset = nextSunset(lat, lon, at);

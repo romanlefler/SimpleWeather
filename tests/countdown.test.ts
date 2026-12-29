@@ -20,6 +20,5 @@ test("countdown shows minutes, hours, then days", () => {
 });
 
 test("countdown hours don't wrap around after 60", () => {
-    // These were 0 h when hours were shown modulo 60
     assert.deepStrictEqual(displayCountdowns([ 60 * 60 ]), [ "2 d" ]);
 });

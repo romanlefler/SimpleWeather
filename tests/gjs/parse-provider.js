@@ -32,8 +32,7 @@ const config = {
     getSpeedUnit: () => SpeedUnits.Mph
 };
 
-// Providers that calculate sun times find the next ones after this, so keep
-// it fixed at the fixtures' observation time
+// Fixed so calculated sun times don't depend on the real date
 const now = new Date("2099-01-01T12:00:00Z");
 
 let weather;
@@ -92,12 +91,12 @@ const snapshot = {
     hourForecast: weather.hourForecast.map(forecast),
     feelsLikeFahrenheit: weather.feelsLike.get(TempUnits.Fahrenheit),
     windMph: weather.wind.get(SpeedUnits.Mph),
-    gustsMph: weather.gusts.get(SpeedUnits.Mph),
+    gustsMph: weather.gusts?.get(SpeedUnits.Mph) ?? null,
     windDirectionDegrees: weather.windDir.get(DirectionUnits.Degrees),
     humidityPercent: weather.humidity.get(),
-    pressureInHg: weather.pressure.get(PressureUnits.InHg),
+    pressureInHg: weather.pressure?.get(PressureUnits.InHg) ?? null,
     uvIndex: weather.uvIndex,
-    precipitationInches: weather.precipitation.get(RainMeasurementUnits.In),
+    precipitationInches: weather.precipitation?.get(RainMeasurementUnits.In) ?? null,
     precipForecast: weather.precipForecast === undefined ? null : {
         start: iso(weather.precipForecast.start),
         intervalMin: weather.precipForecast.intervalMin,
@@ -108,7 +107,7 @@ const snapshot = {
     providerName: weather.providerName,
     locationName: weather.loc.getName(),
     windSpeedAndDirection: weather.windSpeedAndDir.display(config),
-    cloudCoverPercent: weather.cloudCover.get(),
+    cloudCoverPercent: weather.cloudCover?.get() ?? null,
     conditionText: conditionText(weather.conditionText),
     sunEventCountdownType: weather.sunEventCountdown.constructor.name
 };

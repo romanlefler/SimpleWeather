@@ -45,17 +45,17 @@ export interface Weather extends IDetails {
 
     wind : Speed;
 
-    gusts : Speed;
+    gusts : Speed | null;
 
     windDir : Direction,
 
     humidity: Percentage;
 
-    pressure : Pressure;
+    pressure : Pressure | null;
 
-    uvIndex : number;
+    uvIndex : number | null;
 
-    precipitation : RainMeasurement;
+    precipitation : RainMeasurement | null;
 
     precipForecast? : PrecipitationForecast;
 
@@ -65,7 +65,7 @@ export interface Weather extends IDetails {
 
     windSpeedAndDir : SpeedAndDir;
 
-    cloudCover : Percentage;
+    cloudCover : Percentage | null;
 
     conditionText : GettextKey;
 

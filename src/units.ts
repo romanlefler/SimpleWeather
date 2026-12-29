@@ -338,7 +338,6 @@ export class Countdown implements Displayable {
         const seconds = Math.floor(diff / 1000);
         const minutes = Math.floor(seconds / 60);
         const hours = Math.floor(minutes / 60);
-        // Sun events can be weeks away during polar day and night
         const days = Math.floor(hours / 24);
 
         if(minutes < 1) return _g("Now");

@@ -18,7 +18,6 @@ type Case = [ string, number, number, string, string, string ];
 const cases : Case[] = [
     [ "New York in winter", 40.7128, -74.0060, "2026-12-28T00:00:00Z", "2026-12-28T12:19Z", "2026-12-28T21:36Z" ],
     [ "New York in summer", 40.7128, -74.0060, "2026-06-21T00:00:00Z", "2026-06-21T09:25Z", "2026-06-21T00:30Z" ],
-    // Its day spans midnight UTC
     [ "Honolulu", 21.3069, -157.8583, "2026-12-28T00:00:00Z", "2026-12-28T17:07Z", "2026-12-28T03:58Z" ],
     [ "Pago Pago", -14.2756, -170.7020, "2026-06-21T00:00:00Z", "2026-06-21T17:46Z", "2026-06-21T05:03Z" ],
     [ "Guam", 13.4443, 144.7937, "2026-12-28T00:00:00Z", "2026-12-28T20:42Z", "2026-12-28T08:02Z" ],
@@ -43,7 +42,6 @@ test("sun times are the next ones after the given time", () => {
 
 test("polar night gives the day the sun returns", () => {
     const after = new Date("2026-12-28T00:00:00Z");
-    // Utqiaġvik's sun returns around January 23
     assertNear(nextSunrise(71.2906, -156.7887, after), "2027-01-23T22:00Z", DAY_MS);
     assertNear(nextSunset(71.2906, -156.7887, after), "2027-01-23T23:00Z", DAY_MS);
 });
