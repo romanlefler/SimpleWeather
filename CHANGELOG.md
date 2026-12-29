@@ -9,6 +9,7 @@
 - Option to show the condition icon before or after the text in the panel (thanks Maduka Jayalath)
 - Arrows option for wind direction
 - New OpenWeatherMap 4.0 weather provider (account required)
+- New NWS (US National Weather Service) weather provider for locations in the US, with no account needed
 - Preferences warn when the My Location provider can't find your location, like Geoclue on systems where it no longer works or when Location is turned off, and confirm when it works after changing providers
 
 ## Improvements

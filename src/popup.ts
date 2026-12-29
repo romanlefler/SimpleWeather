@@ -35,7 +35,8 @@ function providerUrl(providerName : string) : string | null {
     const urls : Record<string, string> = {
         "Open-Meteo": "https://open-meteo.com/",
         "OpenWeatherMap 3.0": "https://openweathermap.org/",
-        "QWeather": "https://www.qweather.com/"
+        "QWeather": "https://www.qweather.com/",
+        "NWS": "https://www.weather.gov/"
     };
     return urls[providerName] ?? null;
 }
@@ -201,7 +202,10 @@ export class Popup {
      */
     setLayout(preset : PopupLayoutPreset) {
         if(this.#destroyed || preset === this.#layoutPreset) return;
+        this.#replaceLayout(preset);
+    }
 
+    #replaceLayout(preset : PopupLayoutPreset) {
         this.#layoutItem.actor.remove_child(this.#layout.actor);
         this.#layout.destroy();
         this.#layoutPreset = preset;
@@ -222,6 +226,7 @@ export class Popup {
     updateGui(weather : Weather | undefined) {
         if(this.#destroyed) return;
         if(!weather) {
+            if(this.#cachedWeather) this.#clearWeather();
             this.#displayError();
             return;
         }
@@ -295,6 +300,13 @@ export class Popup {
         this.#setRefreshStatus(true);
         this.setError(null);
         this.#args.refreshWeather().finally(() => this.#setRefreshStatus(false));
+    }
+
+    #clearWeather() {
+        this.#menuBox.remove_style_class_name(`swa-${this.#cachedWeather!.condit}`);
+        this.#cachedWeather = undefined;
+        // Layouts only hide some of the old weather when showing an error
+        this.#replaceLayout(this.#layoutPreset);
     }
 
     #displayError(showProviderCredit = false) {

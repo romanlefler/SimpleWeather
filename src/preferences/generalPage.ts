@@ -29,6 +29,7 @@ import {
 } from "../providers/provider.js";
 import { OPENWEATHERMAP_API_KEY } from "../providers/openweathermap.js";
 import { OPENWEATHERMAP4_NAME } from "../providers/openweathermap4.js";
+import { NWS_NAME } from "../providers/nws.js";
 import { readGTypeABSS, writeGTypeABSS } from "../config.js";
 import { LibSoup } from "../libsoup.js";
 import { isNoInternet } from "../utils.js";
@@ -214,7 +215,8 @@ export class GeneralPage extends Adw.PreferencesPage {
         const wProvList = new Gtk.StringList({
             // Add an asterisk to paid providers
             strings: listedWProvs.map(i => {
-                const s = WeatherProviderKeys[i];
+                let s = WeatherProviderKeys[i];
+                if(s === NWS_NAME) s = _g("%s (USA Only)").format(s);
                 return provRequiresKey(i) ? s + "*" : s;
             })
         });
@@ -231,7 +233,8 @@ export class GeneralPage extends Adw.PreferencesPage {
             _g("The open-source, most privacy-friendly default."),
             _g("Requires an account with a One Call 3.0 subscription."),
             _g("Recommended primarily for users in mainland China. Requires an account."),
-            _g("Requires an account with a One Call by Call subscription.")
+            _g("Requires an account with a One Call by Call subscription."),
+            _g("Free, from the US National Weather Service. Only covers the United States.")
         ];
         const weatherProviderNote = new Gtk.Label({
             label: weatherProviderNotes[currentWProv] ?? "",

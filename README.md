@@ -39,6 +39,7 @@ Consult the [gallery](./docs/gallery.md) for more screenshots.
 ### Weather Providers
 
 - Open-Meteo works out of the box with no API key
+- NWS (US National Weather Service) works with no API key for locations in the US
 - OpenWeatherMap is available with your own [One Call 4.0 API key](https://home.openweathermap.org/subscriptions/unauth_subscribe/onecall_40/base)
 - Does not depend on GNOME Weather
 

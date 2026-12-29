@@ -1,0 +1,502 @@
+/*
+    Copyright 2026 Roman Lefler
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+import { Config } from "../config.js";
+import { LibSoup } from "../libsoup.js";
+import { Countdown, Direction, Percentage, Pressure, RainMeasurement, Speed, SpeedAndDir, Temp } from "../units.js";
+import { Condition, Forecast, Weather, gettextCondit } from "../weather.js";
+import { getGIconName, Icons } from "../icons.js";
+import { Provider } from "./provider.js";
+import { Location } from "../location.js";
+import { NwsOutsideUsError, ServiceStatusError } from "../errors.js";
+import { isSunUp, nextSunrise, nextSunset } from "../suntimes.js";
+
+const ENDPOINT = "https://api.weather.gov";
+export const NWS_NAME = "NWS";
+
+const HOUR_MS = 60 * 60 * 1000;
+const HOUR_COUNT = 28;
+const STATION_COUNT = 3;
+const MAX_OBSERVATION_AGE_MS = 2 * HOUR_MS;
+const SERVICE_DOWN_CODES = [ 408, 500, 502, 503, 504 ];
+
+interface NwsPoint {
+    gridUrl : string;
+    stationsUrl : string;
+    stations? : string[];
+}
+
+export interface NwsResponses {
+    lat : number;
+    lon : number;
+    grid : any;
+    observation : any | null;
+}
+
+class NwsNotFoundError extends Error {
+    readonly body : any;
+
+    constructor(url : string, body : any) {
+        super(`NWS gave status code 404 for ${url}.`);
+        this.name = "NwsNotFoundError";
+        this.body = body;
+    }
+}
+
+export class Nws implements Provider {
+
+    readonly #soup : LibSoup;
+    readonly #config : Config;
+    readonly #points = new Map<string, NwsPoint>();
+
+    readonly nameKey = NWS_NAME;
+
+    constructor(soup : LibSoup, config : Config) {
+        this.#soup = soup;
+        this.#config = config;
+    }
+
+    async fetchWeather() : Promise<Weather> {
+        const loc = this.#config.getMainLocation();
+        const coords = await loc.latLon();
+        // NWS redirects anything more precise to this
+        const lat = Number(coords.lat.toFixed(4));
+        const lon = Number(coords.lon.toFixed(4));
+        const responses = await this.#requestWeatherJson(lat, lon);
+        return this.parseWeatherJson(responses, loc);
+    }
+
+    async #requestWeatherJson(lat : number, lon : number, canRetry = true) : Promise<NwsResponses> {
+        const key = `${lat},${lon}`;
+        let point = this.#points.get(key);
+        if(!point) {
+            point = await this.#fetchPoint(lat, lon);
+            this.#points.set(key, point);
+        }
+
+        try {
+            const [ grid, observation ] = await Promise.all([
+                this.#fetchJson(point.gridUrl),
+                this.#fetchObservation(point)
+            ]);
+            return { lat, lon, grid, observation };
+        } catch(e) {
+            // NWS occasionally moves grid boundaries
+            if(e instanceof NwsNotFoundError && canRetry) {
+                this.#points.delete(key);
+                return this.#requestWeatherJson(lat, lon, false);
+            }
+            throw e;
+        }
+    }
+
+    async #fetchPoint(lat : number, lon : number) : Promise<NwsPoint> {
+        let body;
+        try {
+            body = await this.#fetchJson(`${ENDPOINT}/points/${lat},${lon}`);
+        } catch(e) {
+            if(e instanceof NwsNotFoundError && e.body?.type?.endsWith("/InvalidPoint")) {
+                throw new NwsOutsideUsError();
+            }
+            throw e;
+        }
+        return {
+            gridUrl: body.properties.forecastGridData,
+            stationsUrl: body.properties.observationStations
+        };
+    }
+
+    async #fetchObservation(point : NwsPoint) : Promise<any | null> {
+        // Without an observation the forecast is used instead, so don't fail over it
+        try {
+            if(!point.stations) {
+                const body = await this.#fetchJson(point.stationsUrl, { limit: String(STATION_COUNT) });
+                point.stations = body.features.map((f : any) => f.properties.stationIdentifier);
+            }
+
+            for(const id of point.stations!) {
+                const body = await this.#fetchJson(`${ENDPOINT}/stations/${id}/observations/latest`)
+                    .catch(e => {
+                        if(e instanceof NwsNotFoundError) return null;
+                        throw e;
+                    });
+                const obs = body?.properties;
+                if(!obs || obs.temperature?.value == null) continue;
+                if(Date.now() - new Date(obs.timestamp).getTime() > MAX_OBSERVATION_AGE_MS) continue;
+                return obs;
+            }
+        } catch(e) {
+            console.warn("Couldn't get an NWS observation:", e);
+        }
+        return null;
+    }
+
+    async #fetchJson(url : string, params : Record<string, string> = { }) : Promise<any> {
+        const response = await this.#soup.fetchJson(url, params, true);
+        if(response.is2xx) return response.body;
+        if(SERVICE_DOWN_CODES.includes(response.status)) throw new ServiceStatusError(response.status);
+        if(response.status === 404) throw new NwsNotFoundError(url, response.body);
+        throw new Error(
+            `NWS gave status code ${response.status}. ` +
+            `Reason: ${response.body?.detail ?? response.body?.title ?? "None Given"}`
+        );
+    }
+
+    parseWeatherJson(responses : NwsResponses, loc : Location, now : Date = new Date()) : Weather {
+        const { lat, lon, observation: obs } = responses;
+        const grid = responses.grid.properties;
+
+        const temps = hourlyValues(grid.temperature, toFahrenheit);
+        const feels = hourlyValues(grid.apparentTemperature, toFahrenheit);
+        const winds = hourlyValues(grid.windSpeed, toMph);
+        const gustSeries = hourlyValues(grid.windGust, toMph);
+        const windDirs = hourlyValues(grid.windDirection, asIs);
+        const humidities = hourlyValues(grid.relativeHumidity, asIs);
+        const pressures = hourlyValues(grid.pressure, toInHg);
+        const skies = hourlyValues(grid.skyCover, asIs);
+        const pops = hourlyValues(grid.probabilityOfPrecipitation, asIs);
+        const weathers = hourlyValues<any[]>(grid.weather, v => v);
+
+        const hour = Math.floor(now.getTime() / HOUR_MS) * HOUR_MS;
+        const atHour = <T>(series : Map<number, T>) => series.get(hour) ?? null;
+
+        const obsTemp = obs ? measure(obs.temperature, toFahrenheit) : null;
+        const tempF = obsTemp ?? atHour(temps);
+        if(tempF === null) throw new Error("NWS has no current temperature.");
+
+        const feelsLikeF = obsTemp !== null
+            ? measure(obs.heatIndex, toFahrenheit) ?? measure(obs.windChill, toFahrenheit) ?? obsTemp
+            : atHour(feels) ?? tempF;
+        const windMph = (obs && measure(obs.windSpeed, toMph)) ?? atHour(winds) ?? 0;
+        const gustsMph = (obs && measure(obs.windGust, toMph)) ?? atHour(gustSeries);
+        const windDeg = (obs && measure(obs.windDirection, asIs)) ?? atHour(windDirs) ?? 0;
+        const humidityPct = (obs && measure(obs.relativeHumidity, asIs)) ?? atHour(humidities) ?? 0;
+        const pressureInHg = (obs && (measure(obs.seaLevelPressure, toInHg) ??
+            measure(obs.barometricPressure, toInHg))) ?? atHour(pressures);
+        const precipIn = obs ? measure(obs.precipitationLastHour, toInches) : null;
+        const skyPct = atHour(skies);
+
+        const temp = new Temp(tempF);
+        const wind = new Speed(windMph);
+        const windDir = new Direction(windDeg);
+        const observedAt = obs ? new Date(obs.timestamp) : new Date(hour);
+        const isNight = isSunUp(lat, lon, observedAt) === false;
+        const { c: condit, i: icon } = (obs && observedCondition(obs)) ??
+            forecastCondition(atHour(weathers), skyPct);
+
+        // NWS only covers latitudes that always have a sunrise and sunset within a year
+        const sunrise = nextSunrise(lat, lon, now)!;
+        const sunset = nextSunset(lat, lon, now)!;
+
+        const hourForecast : Forecast[] = [ ];
+        for(let i = 0; i < HOUR_COUNT; i++) {
+            const t = hour + i * HOUR_MS;
+            const fTemp = temps.get(t);
+            if(fTemp === undefined) break;
+            const date = new Date(t);
+            const fIsNight = isSunUp(lat, lon, date) === false;
+            const fIcon = forecastCondition(weathers.get(t) ?? null, skies.get(t) ?? null);
+            hourForecast.push({
+                date,
+                gIconName: getGIconName(fIcon.i, fIsNight),
+                conditionText: gettextCondit(fIcon.c, fIsNight),
+                temp: new Temp(fTemp),
+                precipChancePercent: pops.get(t) ?? 0
+            });
+        }
+
+        const dayForecast = dailyForecast(now, temps, pops, weathers, skies);
+
+        return {
+            condit,
+            temp,
+            gIconName: getGIconName(icon, isNight),
+            isNight,
+            observedAt,
+            sunrise,
+            sunset,
+            forecast: dayForecast,
+            hourForecast,
+            feelsLike: new Temp(feelsLikeF),
+            wind,
+            gusts: gustsMph === null ? null : new Speed(gustsMph),
+            windDir,
+            humidity: new Percentage(humidityPct),
+            pressure: pressureInHg === null ? null : new Pressure(pressureInHg),
+            uvIndex: null,
+            precipitation: precipIn === null ? null : new RainMeasurement(precipIn),
+            cloudCover: skyPct === null ? null : new Percentage(skyPct),
+            conditionText: gettextCondit(condit, isNight),
+            windSpeedAndDir: new SpeedAndDir(wind, windDir),
+            providerName: this.nameKey,
+            loc,
+            sunEventCountdown: new Countdown(sunrise < sunset ? sunrise : sunset)
+        };
+    }
+
+}
+
+interface DayTotals {
+    date : Date;
+    hours : number;
+    min : number;
+    max : number;
+    pop : number;
+    cond : Cond;
+}
+
+function dailyForecast(now : Date, temps : Map<number, number>, pops : Map<number, number>,
+    weathers : Map<number, any[]>, skies : Map<number, number>) : Forecast[] {
+
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const days = new Map<number, DayTotals>();
+    for(const [ t, temp ] of [ ...temps ].sort((a, b) => a[0] - b[0])) {
+        if(t < today) continue;
+        const d = new Date(t);
+        const date = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        const cond = forecastCondition(weathers.get(t) ?? null, skies.get(t) ?? null);
+        const pop = pops.get(t) ?? 0;
+
+        const day = days.get(date.getTime());
+        if(!day) {
+            days.set(date.getTime(), { date, hours: 1, min: temp, max: temp, pop, cond });
+            continue;
+        }
+        day.hours++;
+        day.min = Math.min(day.min, temp);
+        day.max = Math.max(day.max, temp);
+        day.pop = Math.max(day.pop, pop);
+        if(cond.s > day.cond.s) day.cond = cond;
+    }
+
+    // Today has already started, but a later day missing hours is where the forecast ends.
+    // 23 allows for daylight saving time.
+    return [ ...days.values() ]
+        .filter((day, i) => i === 0 || day.hours >= 23)
+        .map(day => ({
+            date: day.date,
+            gIconName: getGIconName(day.cond.i, false),
+            conditionText: gettextCondit(day.cond.c, false),
+            tempMin: new Temp(day.min),
+            tempMax: new Temp(day.max),
+            precipChancePercent: day.pop
+        }));
+}
+
+/**
+ * Expands a gridpoint layer, whose values each cover an ISO 8601 interval, into a value per hour.
+ */
+function hourlyValues<T>(layer : any, convert : (v : any, unit : string) => T | null) : Map<number, T> {
+    const map = new Map<number, T>();
+    for(const { validTime, value } of layer?.values ?? [ ]) {
+        if(value === null) continue;
+        const converted = convert(value, layer.uom);
+        if(converted === null) continue;
+        const [ start, duration ] = validTime.split("/");
+        const startMs = new Date(start).getTime();
+        const hours = durationHours(duration);
+        for(let h = 0; h < hours; h++) map.set(startMs + h * HOUR_MS, converted);
+    }
+    return map;
+}
+
+function durationHours(duration : string) : number {
+    const match = /^P(?:(\d+)D)?(?:T(?:(\d+)H)?)?$/.exec(duration);
+    if(!match) return 0;
+    return Number(match[1] ?? 0) * 24 + Number(match[2] ?? 0);
+}
+
+function measure(field : any, convert : (v : number, unit : string) => number | null) : number | null {
+    if(field?.value === null || field?.value === undefined) return null;
+    return convert(field.value, field.unitCode);
+}
+
+function asIs(v : number) : number {
+    return v;
+}
+
+function toFahrenheit(v : number, unit : string) : number | null {
+    if(unit === "wmoUnit:degC") return v * 9 / 5 + 32;
+    if(unit === "wmoUnit:degF") return v;
+    return null;
+}
+
+function toMph(v : number, unit : string) : number | null {
+    if(unit === "wmoUnit:km_h-1") return v / 1.609344;
+    if(unit === "wmoUnit:m_s-1") return v * 2.236936;
+    return null;
+}
+
+function toInHg(v : number, unit : string) : number | null {
+    if(unit === "wmoUnit:Pa") return v / 3386.389;
+    if(unit === "wmoUnit:hPa") return v / 33.86389;
+    return null;
+}
+
+function toInches(v : number, unit : string) : number | null {
+    if(unit === "wmoUnit:mm") return v / 25.4;
+    return null;
+}
+
+/**
+ * A condition and icon, where a higher `s` is more severe and wins when several apply.
+ */
+interface Cond {
+    c : Condition;
+    i : string;
+    s : number;
+}
+
+const CLEAR : Cond = { c: Condition.CLEAR, i: Icons.Clear, s: 0 };
+const PARTLY_CLOUDY : Cond = { c: Condition.CLOUDY, i: Icons.Cloudy, s: 1 };
+const OVERCAST : Cond = { c: Condition.CLOUDY, i: Icons.Overcast, s: 2 };
+const FOG : Cond = { c: Condition.CLOUDY, i: Icons.Foggy, s: 3 };
+const WINDY : Cond = { c: Condition.WINDY, i: Icons.Windy, s: 4 };
+const LIGHT_RAIN : Cond = { c: Condition.RAINY, i: Icons.RainScattered, s: 5 };
+const RAIN : Cond = { c: Condition.RAINY, i: Icons.Rainy, s: 6 };
+const SNOW : Cond = { c: Condition.SNOWY, i: Icons.Snowy, s: 7 };
+const FREEZING_RAIN : Cond = { c: Condition.RAINY, i: Icons.FreezingRain, s: 8 };
+const HAIL : Cond = { c: Condition.SNOWY, i: Icons.Hail, s: 9 };
+const STORM : Cond = { c: Condition.STORMY, i: Icons.Stormy, s: 10 };
+const TORNADO : Cond = { c: Condition.STORMY, i: Icons.Tornado, s: 11 };
+
+// Below a "chance", like NWS's own forecast icons
+const IGNORED_COVERAGES = new Set([ "slight_chance", "isolated" ]);
+
+function forecastCondition(weathers : any[] | null, skyPct : number | null) : Cond {
+    let best = skyCondition(skyPct);
+    for(const w of weathers ?? [ ]) {
+        if(!w.weather || IGNORED_COVERAGES.has(w.coverage)) continue;
+        const cond = forecastWeatherCondition(w.weather, w.intensity);
+        if(cond && cond.s > best.s) best = cond;
+    }
+    return best;
+}
+
+function skyCondition(skyPct : number | null) : Cond {
+    if(skyPct === null || skyPct < 38) return CLEAR;
+    if(skyPct < 88) return PARTLY_CLOUDY;
+    return OVERCAST;
+}
+
+function forecastWeatherCondition(type : string, intensity : string | null) : Cond | null {
+    switch(type) {
+        case "thunderstorms":
+            return STORM;
+        case "hail":
+            return HAIL;
+        case "freezing_rain":
+        case "freezing_drizzle":
+        case "sleet":
+            return FREEZING_RAIN;
+        case "snow":
+        case "snow_showers":
+        case "blowing_snow":
+        case "ice_crystals":
+            return SNOW;
+        case "rain":
+        case "rain_showers":
+            return intensity === "light" || intensity === "very_light" ? LIGHT_RAIN : RAIN;
+        case "drizzle":
+            return LIGHT_RAIN;
+        case "fog":
+        case "freezing_fog":
+        case "ice_fog":
+        case "haze":
+        case "smoke":
+        case "blowing_dust":
+        case "blowing_sand":
+        case "volcanic_ash":
+            return FOG;
+        default:
+            return null;
+    }
+}
+
+/**
+ * The condition a station reports, or null if it reports neither weather nor clouds.
+ */
+function observedCondition(obs : any) : Cond | null {
+    let best : Cond | null = null;
+    for(const layer of obs.cloudLayers ?? [ ]) {
+        const cond = observedCloudCondition(layer.amount);
+        if(cond && (!best || cond.s > best.s)) best = cond;
+    }
+    for(const w of obs.presentWeather ?? [ ]) {
+        if(w.inVicinity) continue;
+        const cond = observedWeatherCondition(w);
+        if(cond && (!best || cond.s > best.s)) best = cond;
+    }
+    return best;
+}
+
+function observedCloudCondition(amount : string) : Cond | null {
+    switch(amount) {
+        case "CLR":
+        case "SKC":
+        case "FEW":
+            return CLEAR;
+        case "SCT":
+        case "BKN":
+            return PARTLY_CLOUDY;
+        case "OVC":
+        case "VV":
+            return OVERCAST;
+        default:
+            return null;
+    }
+}
+
+function observedWeatherCondition(w : any) : Cond | null {
+    const freezing = w.modifier === "freezing";
+    switch(w.weather) {
+        case "funnel_cloud":
+            return TORNADO;
+        case "thunderstorms":
+            return STORM;
+        case "hail":
+        case "snow_pellets":
+            return HAIL;
+        case "ice_pellets":
+            return FREEZING_RAIN;
+        case "snow":
+        case "snow_grains":
+        case "ice_crystals":
+            return SNOW;
+        case "rain":
+            if(freezing) return FREEZING_RAIN;
+            return w.intensity === "light" ? LIGHT_RAIN : RAIN;
+        case "drizzle":
+            return freezing ? FREEZING_RAIN : LIGHT_RAIN;
+        case "squalls":
+            return WINDY;
+        case "fog_mist":
+        case "fog":
+        case "haze":
+        case "smoke":
+        case "dust":
+        case "sand":
+        case "spray":
+        case "volcanic_ash":
+        case "dust_storm":
+        case "sand_storm":
+        case "dust_whirls":
+            return FOG;
+        default:
+            return null;
+    }
+}

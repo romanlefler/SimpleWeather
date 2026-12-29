@@ -12,6 +12,7 @@ import { OpenMeteo } from "../../dist/build/providers/openmeteo.js";
 import { OpenWeatherMap3 } from "../../dist/build/providers/openweathermap3.js";
 import { OpenWeatherMap4 } from "../../dist/build/providers/openweathermap4.js";
 import { QWeather } from "../../dist/build/providers/qweather.js";
+import { Nws } from "../../dist/build/providers/nws.js";
 
 setUpGettext(s => s);
 
@@ -48,6 +49,9 @@ switch(providerName) {
         break;
     case "qweather":
         weather = new QWeather(null, config).parseWeatherJson(json, loc);
+        break;
+    case "nws":
+        weather = new Nws(null, config).parseWeatherJson(json, loc, now);
         break;
     default:
         throw new Error(`Unknown provider: ${providerName}`);

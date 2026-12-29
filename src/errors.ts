@@ -103,3 +103,15 @@ export class ServiceStatusError extends FriendlyError {
         return gettext("Service down (%s)").format(this.#code.toString());
     }
 }
+
+export class NwsOutsideUsError extends FriendlyError {
+
+    constructor() {
+        super("%s Only Covers the US");
+        this.name = "NwsOutsideUsError";
+    }
+
+    transl(gettext : ((s : string) => string)) : string {
+        return gettext("%s Only Covers the US").format("NWS");
+    }
+}

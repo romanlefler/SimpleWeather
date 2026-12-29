@@ -16,6 +16,7 @@
         <value value="2" nick="openweathermap" />
         <value value="3" nick="qweather" />
         <value value="4" nick="openweathermap4" />
+        <value value="5" nick="nws" />
     </enum>
     <enum id="org.gnome.shell.extensions.simple-weather.search-provider">
         <value value="0" nick="nominatim" />
