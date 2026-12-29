@@ -96,7 +96,7 @@ export class ServiceStatusError extends FriendlyError {
     #code : number;
 
     constructor(code : number) {
-        super("Got ${code} (Service is temporarily down.)");
+        super(`Got ${code} (Service is temporarily down.)`);
         this.#code = code;
         this.name = "Provider502Error";
     }
