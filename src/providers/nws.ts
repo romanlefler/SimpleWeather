@@ -32,11 +32,13 @@ const HOUR_MS = 60 * 60 * 1000;
 const HOUR_COUNT = 28;
 const STATION_COUNT = 3;
 const MAX_OBSERVATION_AGE_MS = 2 * HOUR_MS;
+// Stations can stop reporting for good, so look for nearby ones again eventually
+const MAX_STATIONS_AGE_MS = 24 * HOUR_MS;
 
 interface NwsPoint {
     gridUrl : string;
     stationsUrl : string;
-    stations? : string[];
+    stations? : { ids : string[], fetchedAt : number };
 }
 
 export interface NwsResponses {
@@ -122,12 +124,15 @@ export class Nws implements Provider {
     async #fetchObservation(point : NwsPoint) : Promise<any> {
         // Without an observation the forecast is used instead, so don't fail over it
         try {
-            if(!point.stations) {
+            if(!point.stations || Date.now() - point.stations.fetchedAt > MAX_STATIONS_AGE_MS) {
                 const body = await this.#fetchJson(point.stationsUrl, { limit: String(STATION_COUNT) });
-                point.stations = body.features.map((f : any) => f.properties.stationIdentifier);
+                point.stations = {
+                    ids: body.features.map((f : any) => f.properties.stationIdentifier),
+                    fetchedAt: Date.now()
+                };
             }
 
-            for(const id of point.stations!) {
+            for(const id of point.stations.ids) {
                 const body = await this.#fetchJson(`${ENDPOINT}/stations/${id}/observations/latest`)
                     .catch(e => {
                         if(e instanceof NwsNotFoundError) return null;
