@@ -234,7 +234,7 @@ export class GeneralPage extends Adw.PreferencesPage {
             _g("Requires an account with a One Call 3.0 subscription."),
             _g("Recommended primarily for users in mainland China. Requires an account."),
             _g("Requires an account with a One Call by Call subscription."),
-            _g("Free, from the US National Weather Service. Only covers the United States.")
+            _g("Official weather data from the US National Weather Service. USA only.")
         ];
         const weatherProviderNote = new Gtk.Label({
             label: weatherProviderNotes[currentWProv] ?? "",
