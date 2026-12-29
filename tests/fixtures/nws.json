@@ -20,6 +20,28 @@
         ],
         "uom": "wmoUnit:degC"
       },
+      "maxTemperature": {
+        "values": [
+          {
+            "validTime": "2099-01-01T13:00:00+00:00/PT13H",
+            "value": 15
+          }
+        ],
+        "uom": "wmoUnit:degC"
+      },
+      "minTemperature": {
+        "values": [
+          {
+            "validTime": "2099-01-01T00:00:00+00:00/PT14H",
+            "value": 0
+          },
+          {
+            "validTime": "2099-01-02T00:00:00+00:00/PT14H",
+            "value": 5
+          }
+        ],
+        "uom": "wmoUnit:degC"
+      },
       "apparentTemperature": {
         "values": [
           {

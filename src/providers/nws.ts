@@ -228,7 +228,8 @@ export class Nws implements Provider {
             });
         }
 
-        const dayForecast = dailyForecast(now, temps, pops, weathers, skies);
+        const dayForecast = dailyForecast(now, temps, pops, weathers, skies,
+            dailyValues(grid.minTemperature, toFahrenheit), dailyValues(grid.maxTemperature, toFahrenheit));
 
         return {
             condit,
@@ -269,14 +270,14 @@ interface DayTotals {
 }
 
 function dailyForecast(now : Date, temps : Map<number, number>, pops : Map<number, number>,
-    weathers : Map<number, any[]>, skies : Map<number, number>) : Forecast[] {
+    weathers : Map<number, any[]>, skies : Map<number, number>,
+    mins : Map<number, number>, maxes : Map<number, number>) : Forecast[] {
 
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const today = localDay(now.getTime()).getTime();
     const days = new Map<number, DayTotals>();
     for(const [ t, temp ] of [ ...temps ].sort((a, b) => a[0] - b[0])) {
         if(t < today) continue;
-        const d = new Date(t);
-        const date = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        const date = localDay(t);
         const cond = forecastCondition(weathers.get(t) ?? null, skies.get(t) ?? null);
         const pop = pops.get(t) ?? 0;
 
@@ -300,10 +301,33 @@ function dailyForecast(now : Date, temps : Map<number, number>, pops : Map<numbe
             date: day.date,
             gIconName: getGIconName(day.cond.i, false),
             conditionText: gettextCondit(day.cond.c, false),
-            tempMin: new Temp(day.min),
-            tempMax: new Temp(day.max),
+            // The hours left may not include the whole day's low or high
+            tempMin: new Temp(mins.get(day.date.getTime()) ?? day.min),
+            tempMax: new Temp(maxes.get(day.date.getTime()) ?? day.max),
             precipChancePercent: day.pop
         }));
+}
+
+interface LayerValue<T> {
+    startMs : number;
+    hours : number;
+    value : T;
+}
+
+function layerValues<T>(layer : any, convert : (v : any, unit : string) => T | null) : LayerValue<T>[] {
+    const values : LayerValue<T>[] = [ ];
+    for(const { validTime, value } of layer?.values ?? [ ]) {
+        if(value === null) continue;
+        const converted = convert(value, layer.uom);
+        // Every value in a layer has the same unit
+        if(converted === null) {
+            console.warn(`NWS layer has an unknown unit: ${layer.uom}`);
+            return [ ];
+        }
+        const [ start, duration ] = validTime.split("/");
+        values.push({ startMs: new Date(start).getTime(), hours: durationHours(duration), value: converted });
+    }
+    return values;
 }
 
 /**
@@ -311,20 +335,27 @@ function dailyForecast(now : Date, temps : Map<number, number>, pops : Map<numbe
  */
 function hourlyValues<T>(layer : any, convert : (v : any, unit : string) => T | null) : Map<number, T> {
     const map = new Map<number, T>();
-    for(const { validTime, value } of layer?.values ?? [ ]) {
-        if(value === null) continue;
-        const converted = convert(value, layer.uom);
-        // Every value in a layer has the same unit
-        if(converted === null) {
-            console.warn(`NWS layer has an unknown unit: ${layer.uom}`);
-            return map;
-        }
-        const [ start, duration ] = validTime.split("/");
-        const startMs = new Date(start).getTime();
-        const hours = durationHours(duration);
-        for(let h = 0; h < hours; h++) map.set(startMs + h * HOUR_MS, converted);
+    for(const { startMs, hours, value } of layerValues(layer, convert)) {
+        for(let h = 0; h < hours; h++) map.set(startMs + h * HOUR_MS, value);
     }
     return map;
+}
+
+/**
+ * Puts each value of a gridpoint layer on the local day its interval is mostly in, like an
+ * overnight low on the morning it ends.
+ */
+function dailyValues(layer : any, convert : (v : any, unit : string) => number | null) : Map<number, number> {
+    const map = new Map<number, number>();
+    for(const { startMs, hours, value } of layerValues(layer, convert)) {
+        map.set(localDay(startMs + hours * HOUR_MS / 2).getTime(), value);
+    }
+    return map;
+}
+
+function localDay(ms : number) : Date {
+    const d = new Date(ms);
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
 }
 
 function durationHours(duration : string) : number {
