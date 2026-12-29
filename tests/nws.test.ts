@@ -53,7 +53,7 @@ test("NWS parses its gridpoint forecast and station observation into Weather", (
         providerName: "NWS",
         locationName: "Test location",
         windSpeedAndDirection: "5 mph",
-        cloudCoverPercent: 95,
+        cloudCoverPercent: 100,
         conditionText: "Snowy",
         sunEventCountdownType: "Countdown"
     });

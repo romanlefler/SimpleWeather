@@ -196,7 +196,7 @@ export class Nws implements Provider {
         const pressureInHg = fromObs("seaLevelPressure", toInHg) ??
             fromObs("barometricPressure", toInHg) ?? atHour(pressures);
         const precipIn = fromObs("precipitationLastHour", toInches);
-        const skyPct = atHour(skies);
+        const skyPct = (obs ? observedCloudCover(obs) : null) ?? atHour(skies);
 
         const temp = new Temp(tempF);
         const wind = windMph === null ? null : new Speed(windMph);
@@ -475,11 +475,8 @@ function forecastWeatherCondition(type : string, intensity : string | null) : Co
  * The condition a station reports, or null if it reports neither weather nor clouds.
  */
 function observedCondition(obs : any) : Cond | null {
-    let best : Cond | null = null;
-    for(const layer of obs.cloudLayers ?? [ ]) {
-        const cond = observedCloudCondition(layer.amount);
-        if(cond && (!best || cond.s > best.s)) best = cond;
-    }
+    const cloudPct = observedCloudCover(obs);
+    let best = cloudPct === null ? null : skyCondition(cloudPct);
     for(const w of obs.presentWeather ?? [ ]) {
         if(w.inVicinity) continue;
         const cond = observedWeatherCondition(w);
@@ -488,21 +485,18 @@ function observedCondition(obs : any) : Cond | null {
     return best;
 }
 
-function observedCloudCondition(amount : string) : Cond | null {
-    switch(amount) {
-        case "CLR":
-        case "SKC":
-        case "FEW":
-            return CLEAR;
-        case "SCT":
-        case "BKN":
-            return PARTLY_CLOUDY;
-        case "OVC":
-        case "VV":
-            return OVERCAST;
-        default:
-            return null;
+// The middle of each amount's range of oktas
+const CLOUD_AMOUNT_PCT = new Map([
+    [ "CLR", 0 ], [ "SKC", 0 ], [ "FEW", 19 ], [ "SCT", 44 ], [ "BKN", 75 ], [ "OVC", 100 ], [ "VV", 100 ]
+]);
+
+function observedCloudCover(obs : any) : number | null {
+    let max : number | null = null;
+    for(const layer of obs.cloudLayers ?? [ ]) {
+        const pct = CLOUD_AMOUNT_PCT.get(layer.amount);
+        if(pct !== undefined && (max === null || pct > max)) max = pct;
     }
+    return max;
 }
 
 function observedWeatherCondition(w : any) : Cond | null {
