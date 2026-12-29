@@ -43,13 +43,13 @@ export interface Weather extends IDetails {
 
     feelsLike : Temp;
 
-    wind : Speed;
+    wind : Speed | null;
 
     gusts : Speed | null;
 
-    windDir : Direction,
+    windDir : Direction | null,
 
-    humidity: Percentage;
+    humidity: Percentage | null;
 
     pressure : Pressure | null;
 
@@ -63,7 +63,7 @@ export interface Weather extends IDetails {
 
     loc : Location;
 
-    windSpeedAndDir : SpeedAndDir;
+    windSpeedAndDir : SpeedAndDir | null;
 
     cloudCover : Percentage | null;
 

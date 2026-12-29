@@ -188,18 +188,18 @@ export class Nws implements Provider {
         const feelsLikeF = obsTemp !== null
             ? fromObs("heatIndex", toFahrenheit) ?? fromObs("windChill", toFahrenheit) ?? obsTemp
             : atHour(feels) ?? tempF;
-        const windMph = fromObs("windSpeed", toMph) ?? atHour(winds) ?? 0;
+        const windMph = fromObs("windSpeed", toMph) ?? atHour(winds);
         const gustsMph = fromObs("windGust", toMph) ?? atHour(gustSeries);
-        const windDeg = fromObs("windDirection", asIs) ?? atHour(windDirs) ?? 0;
-        const humidityPct = fromObs("relativeHumidity", asIs) ?? atHour(humidities) ?? 0;
+        const windDeg = fromObs("windDirection", asIs) ?? atHour(windDirs);
+        const humidityPct = fromObs("relativeHumidity", asIs) ?? atHour(humidities);
         const pressureInHg = fromObs("seaLevelPressure", toInHg) ??
             fromObs("barometricPressure", toInHg) ?? atHour(pressures);
         const precipIn = fromObs("precipitationLastHour", toInches);
         const skyPct = atHour(skies);
 
         const temp = new Temp(tempF);
-        const wind = new Speed(windMph);
-        const windDir = new Direction(windDeg);
+        const wind = windMph === null ? null : new Speed(windMph);
+        const windDir = windDeg === null ? null : new Direction(windDeg);
         const observedAt = obs ? new Date(obs.timestamp) : new Date(hour);
         const isNight = isSunUp(lat, lon, now) === false;
         const { c: condit, i: icon } = (obs && observedCondition(obs)) ??
@@ -242,13 +242,13 @@ export class Nws implements Provider {
             wind,
             gusts: gustsMph === null ? null : new Speed(gustsMph),
             windDir,
-            humidity: new Percentage(humidityPct),
+            humidity: humidityPct === null ? null : new Percentage(humidityPct),
             pressure: pressureInHg === null ? null : new Pressure(pressureInHg),
             uvIndex: null,
             precipitation: precipIn === null ? null : new RainMeasurement(precipIn),
             cloudCover: skyPct === null ? null : new Percentage(skyPct),
             conditionText: gettextCondit(condit, isNight),
-            windSpeedAndDir: new SpeedAndDir(wind, windDir),
+            windSpeedAndDir: wind === null ? null : new SpeedAndDir(wind, windDir),
             providerName: this.nameKey,
             loc,
             sunEventCountdown: new Countdown(sunrise < sunset ? sunrise : sunset)

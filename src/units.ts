@@ -287,14 +287,15 @@ export class Distance implements Displayable {
 export class SpeedAndDir implements Displayable {
 
     #speed : Speed;
-    #dir : Direction;
+    #dir : Direction | null;
 
-    constructor(speed : Speed, dir : Direction) {
+    constructor(speed : Speed, dir : Direction | null) {
         this.#speed = speed;
         this.#dir = dir;
     }
 
     display(cfg : Config) : string {
+        if(!this.#dir) return displaySpeed(this.#speed, cfg);
         // "SW 8 mph" and "↓ 8 mph" read naturally, but degrees need a comma
         // so the two numbers don't run together, like "225°, 8 mph"
         const sep = cfg.getDirectionUnit() === DirectionUnits.Degrees ? ", " : " ";
