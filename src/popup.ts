@@ -305,7 +305,6 @@ export class Popup {
     #clearWeather() {
         this.#menuBox.remove_style_class_name(`swa-${this.#cachedWeather!.condit}`);
         this.#cachedWeather = undefined;
-        // A new layout starts out without weather, which is simpler than each layout undoing it
         this.#replaceLayout(this.#layoutPreset);
     }
 

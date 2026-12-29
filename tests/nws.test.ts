@@ -30,13 +30,11 @@ test("NWS parses its gridpoint forecast and station observation into Weather", (
         forecast: [
             {
                 date: "2099-01-01T00:00:00.000Z", gIconName: "weather-storm",
-                // NWS's own low and high, rather than the hours left in the day
                 conditionText: "Stormy", temp: null, tempMin: 32, tempMax: 59,
                 precipChancePercent: 80
             },
             // January 3rd only has 5 hours, so it's left out
             {
-                // Without NWS's high, it's the highest hourly temperature
                 date: "2099-01-02T00:00:00.000Z", gIconName: "weather-snow",
                 conditionText: "Snowy", temp: null, tempMin: 41, tempMax: 50,
                 precipChancePercent: 80
@@ -46,7 +44,6 @@ test("NWS parses its gridpoint forecast and station observation into Weather", (
         windMph: 5,
         // The station has no gusts, so they're the forecast's
         gustsMph: 20,
-        // The direction isn't taken from the forecast since the speed is the station's
         windDirectionDegrees: null,
         humidityPercent: 80,
         pressureInHg: 30.000097448934543,

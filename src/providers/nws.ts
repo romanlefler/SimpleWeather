@@ -32,7 +32,6 @@ const HOUR_MS = 60 * 60 * 1000;
 const HOUR_COUNT = 28;
 const STATION_COUNT = 3;
 const MAX_OBSERVATION_AGE_MS = 2 * HOUR_MS;
-// Stations can stop reporting for good, so look for nearby ones again eventually
 const MAX_STATIONS_AGE_MS = 24 * HOUR_MS;
 
 interface NwsPoint {
@@ -190,7 +189,7 @@ export class Nws implements Provider {
             : atHour(feels) ?? tempF;
         const obsWindMph = fromObs("windSpeed", toMph);
         const windMph = obsWindMph ?? atHour(winds);
-        // From the same source as the speed since they're shown together
+        // Same source as the speed so they describe the same moment
         const windDeg = obsWindMph !== null ? fromObs("windDirection", asIs) : atHour(windDirs);
         const gustsMph = fromObs("windGust", toMph) ?? atHour(gustSeries);
         const humidityPct = fromObs("relativeHumidity", asIs) ?? atHour(humidities);
@@ -301,7 +300,6 @@ function dailyForecast(now : Date, temps : Map<number, number>, pops : Map<numbe
             date: day.date,
             gIconName: getGIconName(day.cond.i, false),
             conditionText: gettextCondit(day.cond.c, false),
-            // The hours left may not include the whole day's low or high
             tempMin: new Temp(mins.get(day.date.getTime()) ?? day.min),
             tempMax: new Temp(maxes.get(day.date.getTime()) ?? day.max),
             precipChancePercent: day.pop
@@ -341,10 +339,7 @@ function hourlyValues<T>(layer : any, convert : (v : any, unit : string) => T | 
     return map;
 }
 
-/**
- * Puts each value of a gridpoint layer on the local day its interval is mostly in, like an
- * overnight low on the morning it ends.
- */
+// Keyed by the local day of each interval's midpoint, so an overnight low goes on the morning it ends
 function dailyValues(layer : any, convert : (v : any, unit : string) => number | null) : Map<number, number> {
     const map = new Map<number, number>();
     for(const { startMs, hours, value } of layerValues(layer, convert)) {

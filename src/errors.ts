@@ -106,9 +106,6 @@ export class ServiceStatusError extends FriendlyError {
     }
 }
 
-/**
- * Thrown when the weather provider doesn't cover the location, so old weather shouldn't be shown.
- */
 export abstract class UnsupportedLocationError extends FriendlyError {
     protected readonly providerName : string;
 
