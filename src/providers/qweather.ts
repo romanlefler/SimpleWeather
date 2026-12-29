@@ -116,10 +116,10 @@ export class QWeather implements Provider {
 
         const temp = new Temp(cToF(cur.temperature.value));
         const feelsLike = new Temp(cToF(cur.feelsLike.value));
-        const wind = new Speed(mpsToMph(cur.wind?.speed?.value ?? 0));
+        const wind = orNull(cur.wind?.speed?.value, v => new Speed(mpsToMph(v)));
         const gusts = orNull(cur.windGust?.value, v => new Speed(mpsToMph(v)));
-        const windDir = new Direction(cur.wind?.direction?.degree ?? 0);
-        const humidity = new Percentage((cur.humidity ?? 0) * 100);
+        const windDir = orNull(cur.wind?.direction?.degree, v => new Direction(v));
+        const humidity = orNull(cur.humidity, v => new Percentage(v * 100));
         // hPa to inHg
         const pressure = orNull(cur.pressure?.value, v => new Pressure(v * 0.02953));
         const uvIndex = orNull(cur.uvIndex, v => v);
@@ -200,7 +200,7 @@ export class QWeather implements Provider {
             precipitation,
             cloudCover,
             conditionText: gettextCondit(condit, isNight),
-            windSpeedAndDir: new SpeedAndDir(wind, windDir),
+            windSpeedAndDir: wind === null ? null : new SpeedAndDir(wind, windDir),
             providerName: this.nameKey,
             loc,
             sunEventCountdown: new Countdown(sunrise < sunset ? sunrise : sunset)

@@ -13,12 +13,8 @@
     "wind": {
       "speed": {
         "value": 0.44704
-      },
-      "direction": {
-        "degree": 270
       }
-    },
-    "humidity": 0.65
+    }
   },
   "daily": {
     "days": [

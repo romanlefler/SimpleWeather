@@ -67,6 +67,8 @@ test("QWeather details it leaves out are null instead of 0", () => {
     assert.equal(snapshot.uvIndex, null);
     assert.equal(snapshot.precipitationInches, null);
     assert.equal(snapshot.cloudCoverPercent, null);
+    assert.equal(snapshot.humidityPercent, null);
     assert.equal(snapshot.windMph, 1);
-    assert.equal(snapshot.humidityPercent, 65);
+    assert.equal(snapshot.windDirectionDegrees, null);
+    assert.equal(snapshot.windSpeedAndDirection, "1 mph");
 });
