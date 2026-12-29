@@ -11,8 +11,8 @@ setUpGettext(s => s);
 const [ source, arg ] = ARGV;
 
 let airQuality;
-if(source === "usAqi") {
-    airQuality = AirQuality.fromUsAqi(JSON.parse(arg));
+if(source === "ugm3") {
+    airQuality = AirQuality.fromConcentrations(JSON.parse(arg));
 } else {
     const [ success, contents ] = Gio.File.new_for_path(arg).load_contents(null);
     if(!success) throw new Error(`Could not load fixture: ${arg}`);

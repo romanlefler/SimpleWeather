@@ -19,7 +19,7 @@ import { Config } from "./config.js";
 import { UnitError } from "./errors.js";
 import { displayDirection, displayPressure, displayRainMeasurement, displayRainRate, displaySpeed, displayTemp } from "./lang.js";
 import { gettext as _g } from "./gettext.js";
-import { concentrationFromUsAqi, europeanAqiFromConcentration, Pollutant, PollutantValues, usAqiFromConcentration } from "./airQuality.js";
+import { europeanAqiFromConcentration, Pollutant, PollutantValues, usAqiFromConcentration } from "./airQuality.js";
 
 /*
     The measures are classes.
@@ -356,24 +356,13 @@ export enum AirQualityUnits {
 
 export class AirQuality implements Displayable {
 
-    #usAqi : PollutantValues;
+    #ugm3 : PollutantValues;
 
     /**
-     * @param usAqi The US AQI of each pollutant
+     * @param ugm3 The concentration of each pollutant in µg/m³
      */
-    constructor(usAqi : PollutantValues) {
-        this.#usAqi = usAqi;
-    }
-
-    /**
-     * @returns The air quality, or null if no pollutant has a value
-     */
-    static fromUsAqi(usAqi : Partial<Record<Pollutant, number | null>>) : AirQuality | null {
-        const known : PollutantValues = { };
-        for(const [ p, aqi ] of Object.entries(usAqi) as [ Pollutant, number | null ][]) {
-            if(typeof aqi === "number" && Number.isFinite(aqi)) known[p] = aqi;
-        }
-        return Object.keys(known).length > 0 ? new AirQuality(known) : null;
+    constructor(ugm3 : PollutantValues) {
+        this.#ugm3 = ugm3;
     }
 
     /**
@@ -381,11 +370,11 @@ export class AirQuality implements Displayable {
      * @returns The air quality, or null if no pollutant has a value
      */
     static fromConcentrations(ugm3 : Partial<Record<Pollutant, number | null>>) : AirQuality | null {
-        const usAqi : Partial<Record<Pollutant, number | null>> = { };
+        const known : PollutantValues = { };
         for(const [ p, c ] of Object.entries(ugm3) as [ Pollutant, number | null ][]) {
-            usAqi[p] = typeof c === "number" ? usAqiFromConcentration(p, c) : null;
+            if(typeof c === "number" && Number.isFinite(c)) known[p] = c;
         }
-        return AirQuality.fromUsAqi(usAqi);
+        return Object.keys(known).length > 0 ? new AirQuality(known) : null;
     }
 
     /**
@@ -393,15 +382,15 @@ export class AirQuality implements Displayable {
      * or null if none of the pollutants are part of that index.
      */
     get(units : AirQualityUnits) : number | null {
-        const entries = Object.entries(this.#usAqi) as [ Pollutant, number ][];
+        const entries = Object.entries(this.#ugm3) as [ Pollutant, number ][];
         let indices : number[];
         switch(units) {
             case AirQualityUnits.UsAqi:
-                indices = entries.map(([ _, aqi ]) => aqi);
+                indices = entries.map(([ p, c ]) => usAqiFromConcentration(p, c));
                 break;
             case AirQualityUnits.EuropeanAqi:
                 indices = entries
-                    .map(([ p, aqi ]) => europeanAqiFromConcentration(p, concentrationFromUsAqi(p, aqi)))
+                    .map(([ p, c ]) => europeanAqiFromConcentration(p, c))
                     .filter(i => i !== null);
                 break;
             default:

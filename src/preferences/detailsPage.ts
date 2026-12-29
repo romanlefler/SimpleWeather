@@ -55,7 +55,7 @@ const MOCK_WEATHER : Weather = {
     humidity: new Percentage(87),
     pressure: new Pressure(24),
     uvIndex: 7,
-    airQuality: new AirQuality({ pm2_5: 42 }),
+    airQuality: new AirQuality({ pm2_5: 8 }),
     precipitation: new RainMeasurement(0.0),
     providerName: "Open-Meteo",
     loc: Location.newCoords("Dallas", 32.7792, -96.8089),

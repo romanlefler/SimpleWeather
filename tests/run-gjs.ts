@@ -28,6 +28,6 @@ export function parseAirQualityFixture(provider: string, fixtureName: string): R
     return runAirQuality(provider, fileURLToPath(new URL(`./fixtures/${fixtureName}.json`, import.meta.url)));
 }
 
-export function airQualityFromUsAqi(usAqi: Record<string, number | null>): Record<string, unknown> | null {
-    return runAirQuality("usAqi", JSON.stringify(usAqi));
+export function airQualityFromConcentrations(ugm3: Record<string, number | null>): Record<string, unknown> | null {
+    return runAirQuality("ugm3", JSON.stringify(ugm3));
 }

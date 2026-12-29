@@ -22,10 +22,6 @@
 
 export type Pollutant = "pm2_5" | "pm10" | "o3" | "no2" | "so2" | "co";
 
-export const POLLUTANTS : readonly Pollutant[] = Object.freeze([
-    "pm2_5", "pm10", "o3", "no2", "so2", "co"
-]);
-
 /**
  * Value of each pollutant, missing for any the source didn't give.
  */
@@ -75,12 +71,6 @@ function position(breakpoints : number[], value : number) : number {
     return Math.max(pos, 0);
 }
 
-function valueAt(breakpoints : number[], pos : number) : number {
-    const i = Math.min(Math.floor(pos), breakpoints.length - 2);
-    const lo = breakpoints[i];
-    return lo + (pos - i) * (breakpoints[i + 1] - lo);
-}
-
 // US categories are 50 wide until 200, then 100, then 200
 function usScale(pos : number) : number {
     if(pos <= 4) return pos * 50;
@@ -88,24 +78,11 @@ function usScale(pos : number) : number {
     return pos * 200 - 700;
 }
 
-function usUnscale(aqi : number) : number {
-    if(aqi <= 200) return aqi / 50;
-    if(aqi <= 300) return (aqi + 200) / 100;
-    return (aqi + 700) / 200;
-}
-
 /**
  * Gets a pollutant's US AQI from its concentration in µg/m³.
  */
 export function usAqiFromConcentration(p : Pollutant, ugm3 : number) : number {
     return usScale(position(US_BREAKPOINTS[p], ugm3 * US_UNIT_PER_UGM3[p]));
-}
-
-/**
- * Gets a pollutant's concentration in µg/m³ from its US AQI.
- */
-export function concentrationFromUsAqi(p : Pollutant, aqi : number) : number {
-    return valueAt(US_BREAKPOINTS[p], usUnscale(aqi)) / US_UNIT_PER_UGM3[p];
 }
 
 /**

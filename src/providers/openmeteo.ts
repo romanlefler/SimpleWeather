@@ -81,8 +81,7 @@ export class OpenMeteo implements Provider {
         const params = {
             latitude: String(coords.lat),
             longitude: String(coords.lon),
-            current: "us_aqi_pm2_5,us_aqi_pm10,us_aqi_ozone,us_aqi_nitrogen_dioxide," +
-                "us_aqi_sulphur_dioxide,us_aqi_carbon_monoxide"
+            current: "pm2_5,pm10,ozone,nitrogen_dioxide,sulphur_dioxide,carbon_monoxide"
         };
 
         const response = await this.#soup.fetchJson(AIR_QUALITY_ENDPOINT, params, false);
@@ -109,14 +108,15 @@ export class OpenMeteo implements Provider {
     }
 
     parseAirQualityJson(body : any) : AirQuality | null {
+        // Concentrations are in µg/m³
         const cur = body.current;
-        return AirQuality.fromUsAqi({
-            pm2_5: cur?.us_aqi_pm2_5,
-            pm10: cur?.us_aqi_pm10,
-            o3: cur?.us_aqi_ozone,
-            no2: cur?.us_aqi_nitrogen_dioxide,
-            so2: cur?.us_aqi_sulphur_dioxide,
-            co: cur?.us_aqi_carbon_monoxide
+        return AirQuality.fromConcentrations({
+            pm2_5: cur?.pm2_5,
+            pm10: cur?.pm10,
+            o3: cur?.ozone,
+            no2: cur?.nitrogen_dioxide,
+            so2: cur?.sulphur_dioxide,
+            co: cur?.carbon_monoxide
         });
     }
 

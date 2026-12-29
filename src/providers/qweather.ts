@@ -22,7 +22,7 @@ import { Condition, Forecast, Weather, gettextCondit } from "../weather.js";
 import { getGIconName, Icons } from "../icons.js"
 import { Provider } from "./provider.js";
 import { Location } from "../location.js";
-import { airQualityOrNull, Pollutant, toUgm3, usAqiFromConcentration } from "../airQuality.js";
+import { airQualityOrNull, Pollutant, PollutantValues, toUgm3 } from "../airQuality.js";
 
 interface QWeatherJson {
     current : any;
@@ -116,24 +116,16 @@ export class QWeather implements Provider {
     }
 
     parseAirQualityJson(body : any) : AirQuality | null {
-        const usAqi : Partial<Record<Pollutant, number>> = { };
+        const ugm3 : PollutantValues = { };
         for(const pollutant of body.pollutants ?? [ ]) {
             const p = pollutantCodes[pollutant.code];
-            if(!p) continue;
-
-            // Only given where the US EPA's index is the local one
-            const epa = pollutant.subIndexes?.find((i : any) => i.code === "us-epa")?.aqi;
-            if(typeof epa === "number") {
-                usAqi[p] = epa;
-                continue;
-            }
-
             const c = pollutant.concentration;
-            if(typeof c?.value !== "number" || typeof c.unit !== "string") continue;
-            const ugm3 = toUgm3(p, c.value, c.unit);
-            if(ugm3 !== null) usAqi[p] = usAqiFromConcentration(p, ugm3);
+            if(!p || typeof c?.value !== "number" || typeof c.unit !== "string") continue;
+
+            const value = toUgm3(p, c.value, c.unit);
+            if(value !== null) ugm3[p] = value;
         }
-        return AirQuality.fromUsAqi(usAqi);
+        return AirQuality.fromConcentrations(ugm3);
     }
 
     parseWeatherJson(body : QWeatherJson, loc : Location) : Omit<Weather, "airQuality"> {

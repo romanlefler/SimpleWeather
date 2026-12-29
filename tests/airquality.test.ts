@@ -3,13 +3,11 @@ import test from "node:test";
 
 import {
     airQualityOrNull,
-    concentrationFromUsAqi,
     europeanAqiFromConcentration,
-    POLLUTANTS,
     toUgm3,
     usAqiFromConcentration
 } from "../dist/build/airQuality.js";
-import { airQualityFromUsAqi, parseAirQualityFixture } from "./run-gjs.ts";
+import { airQualityFromConcentrations, parseAirQualityFixture } from "./run-gjs.ts";
 
 function near(actual: number | null, expected: number, tolerance = 0.01) {
     assert.ok(actual !== null && Math.abs(actual - expected) <= tolerance,
@@ -34,15 +32,6 @@ test("US AQI converts gases from µg/m³ to the EPA's ppb and ppm", () => {
 test("US AQI keeps rising past 500 and never goes below 0", () => {
     assert.ok(usAqiFromConcentration("pm2_5", 425.5) > 500);
     assert.equal(usAqiFromConcentration("pm10", -1), 0);
-});
-
-test("a concentration survives the round trip through US AQI", () => {
-    for(const p of POLLUTANTS) {
-        for(const aqi of [ 0, 12, 50, 87, 100, 163, 200, 250, 300, 420, 500, 650 ]) {
-            const ugm3 = concentrationFromUsAqi(p, aqi);
-            near(usAqiFromConcentration(p, ugm3), aqi, 1e-6);
-        }
-    }
 });
 
 test("European AQI matches the EEA's 2024 bands", () => {
@@ -78,29 +67,32 @@ test("a failed air quality request gives null so the weather still shows", async
 });
 
 test("air quality is the worst pollutant's index on either scale", () => {
-    assert.deepStrictEqual(airQualityFromUsAqi({ pm2_5: 42.4, o3: 30, co: null }), {
-        usAqi: 42.4,
-        europeanAqi: 25.26,
-        usDisplay: "42",
-        europeanDisplay: "25"
+    // PM2.5 is worst on both scales, ahead of ozone at 27.78 US and 20 European
+    assert.deepStrictEqual(airQualityFromConcentrations({ pm2_5: 8, o3: 60, co: null }), {
+        usAqi: 44.44,
+        europeanAqi: 26,
+        usDisplay: "44",
+        europeanDisplay: "26"
     });
 });
 
 test("air quality without any European pollutants shows an em dash in European AQI", () => {
-    assert.deepStrictEqual(airQualityFromUsAqi({ co: 30 }), {
-        usAqi: 30,
+    assert.deepStrictEqual(airQualityFromConcentrations({ co: 500 }), {
+        usAqi: 4.85,
         europeanAqi: null,
-        usDisplay: "30",
+        usDisplay: "5",
         europeanDisplay: "\u2014"
     });
-    assert.equal(airQualityFromUsAqi({ pm2_5: null }), null);
+    assert.equal(airQualityFromConcentrations({ pm2_5: null }), null);
 });
 
-test("Open-Meteo air quality is close to Open-Meteo's own European AQI", () => {
-    const aq = parseAirQualityFixture("openmeteo", "openmeteo-air")!;
-    assert.equal(aq.usAqi, 37);
-    // Open-Meteo gave a European AQI of 27 for this reading
-    near(aq.europeanAqi as number, 27, 3);
+test("Open-Meteo air quality is computed from its concentrations", () => {
+    assert.deepStrictEqual(parseAirQualityFixture("openmeteo", "openmeteo-air"), {
+        usAqi: 45,
+        europeanAqi: 26.2,
+        usDisplay: "45",
+        europeanDisplay: "26"
+    });
     assert.equal(parseAirQualityFixture("openmeteo", "openmeteo-air-missing"), null);
 });
 
@@ -113,9 +105,14 @@ test("OpenWeatherMap air quality is computed from its concentrations", () => {
     });
 });
 
-test("QWeather air quality uses the US EPA's index where it's given", () => {
-    const aq = parseAirQualityFixture("qweather", "qweather-air")!;
-    assert.equal(aq.usAqi, 46);
+test("QWeather air quality is computed from concentrations even where it gives the US EPA's index", () => {
+    // QWeather's own sub-index for this PM2.5 is 46, from the EPA's breakpoints before 2024
+    assert.deepStrictEqual(parseAirQualityFixture("qweather", "qweather-air"), {
+        usAqi: 53.77,
+        europeanAqi: 39.08,
+        usDisplay: "54",
+        europeanDisplay: "39"
+    });
 });
 
 test("QWeather air quality is computed from concentrations elsewhere", () => {
