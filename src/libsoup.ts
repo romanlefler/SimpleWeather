@@ -17,7 +17,7 @@
 
 import GLib from "gi://GLib";
 import Soup from "gi://Soup";
-import { ServiceStatusError } from "./errors.js";
+import { SERVICE_DOWN_CODES, ServiceStatusError } from "./errors.js";
 
 const genericUserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) " +
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
@@ -88,7 +88,7 @@ export class LibSoup {
                             if(e instanceof SyntaxError) {
                                 // For the sake of informing the user we're gonna simplify
                                 // all these codes to "the service is down"
-                                if([ 408, 500, 502, 503, 504 ].includes(status)) {
+                                if(SERVICE_DOWN_CODES.includes(status)) {
                                     return reject(new ServiceStatusError(status));
                                 }
 

@@ -22,7 +22,7 @@ import { Condition, Forecast, Weather, gettextCondit } from "../weather.js";
 import { getGIconName, Icons } from "../icons.js";
 import { Provider } from "./provider.js";
 import { Location } from "../location.js";
-import { NwsOutsideUsError, ServiceStatusError } from "../errors.js";
+import { NwsOutsideUsError, SERVICE_DOWN_CODES, ServiceStatusError } from "../errors.js";
 import { isSunUp, nextSunrise, nextSunset } from "../suntimes.js";
 
 const ENDPOINT = "https://api.weather.gov";
@@ -32,7 +32,6 @@ const HOUR_MS = 60 * 60 * 1000;
 const HOUR_COUNT = 28;
 const STATION_COUNT = 3;
 const MAX_OBSERVATION_AGE_MS = 2 * HOUR_MS;
-const SERVICE_DOWN_CODES = [ 408, 500, 502, 503, 504 ];
 
 interface NwsPoint {
     gridUrl : string;

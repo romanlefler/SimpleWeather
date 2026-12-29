@@ -90,6 +90,8 @@ export class AutoConfigFailError extends Error {
     }
 }
 
+export const SERVICE_DOWN_CODES : readonly number[] = Object.freeze([ 408, 500, 502, 503, 504 ]);
+
 export class ServiceStatusError extends FriendlyError {
     #code : number;
 
