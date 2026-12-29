@@ -43,7 +43,7 @@ export interface NwsResponses {
     lat : number;
     lon : number;
     grid : any;
-    observation : any | null;
+    observation : any;
 }
 
 class NwsNotFoundError extends Error {
@@ -119,7 +119,7 @@ export class Nws implements Provider {
         };
     }
 
-    async #fetchObservation(point : NwsPoint) : Promise<any | null> {
+    async #fetchObservation(point : NwsPoint) : Promise<any> {
         // Without an observation the forecast is used instead, so don't fail over it
         try {
             if(!point.stations) {
@@ -163,12 +163,12 @@ export class Nws implements Provider {
         const feels = hourlyValues(grid.apparentTemperature, toFahrenheit);
         const winds = hourlyValues(grid.windSpeed, toMph);
         const gustSeries = hourlyValues(grid.windGust, toMph);
-        const windDirs = hourlyValues(grid.windDirection, asIs);
-        const humidities = hourlyValues(grid.relativeHumidity, asIs);
+        const windDirs = hourlyValues<number>(grid.windDirection, asIs);
+        const humidities = hourlyValues<number>(grid.relativeHumidity, asIs);
         const pressures = hourlyValues(grid.pressure, toInHg);
-        const skies = hourlyValues(grid.skyCover, asIs);
-        const pops = hourlyValues(grid.probabilityOfPrecipitation, asIs);
-        const weathers = hourlyValues<any[]>(grid.weather, v => v);
+        const skies = hourlyValues<number>(grid.skyCover, asIs);
+        const pops = hourlyValues<number>(grid.probabilityOfPrecipitation, asIs);
+        const weathers = hourlyValues<any[]>(grid.weather, asIs);
 
         const hour = Math.floor(now.getTime() / HOUR_MS) * HOUR_MS;
         const atHour = <T>(series : Map<number, T>) => series.get(hour) ?? null;
@@ -324,7 +324,7 @@ function measure(field : any, convert : (v : number, unit : string) => number | 
     return convert(field.value, field.unitCode);
 }
 
-function asIs(v : number) : number {
+function asIs<T>(v : T) : T {
     return v;
 }
 
