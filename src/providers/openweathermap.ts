@@ -18,14 +18,17 @@
 // Shared by the OpenWeatherMap One Call versions since their records are the same
 
 import { LibSoup } from "../libsoup.js";
-import { Direction, Percentage, Pressure, RainMeasurement, RainRate, Speed, SpeedAndDir, Temp, Countdown } from "../units.js";
+import { AirQuality, Direction, Percentage, Pressure, RainMeasurement, RainRate, Speed, SpeedAndDir, Temp, Countdown } from "../units.js";
 import { Condition, Forecast, PrecipitationForecast, Weather, gettextCondit } from "../weather.js";
 import { getGIconName, Icons } from "../icons.js"
 import { Location } from "../location.js";
 import { isSunUp, nextSunrise, nextSunset } from "../suntimes.js";
+import { airQualityOrNull } from "../airQuality.js";
 
 // Both versions use the same key
 export const OPENWEATHERMAP_API_KEY = "OpenWeatherMap";
+
+const AIR_POLLUTION_ENDPOINT = "https://api.openweathermap.org/data/2.5/air_pollution";
 
 /**
  * One Call records in the shape of a One Call 3.0 response.
@@ -56,8 +59,39 @@ export async function fetchOneCallJson(soup : LibSoup, url : string,
     return response.body;
 }
 
+/**
+ * Gets the air quality from the Air Pollution API, or null if it fails.
+ */
+export async function fetchAirQuality(soup : LibSoup, loc : Location, key : string,
+    providerName : string) : Promise<AirQuality | null> {
+
+    const request = async () => {
+        const coords = await loc.latLon();
+        const body = await fetchOneCallJson(soup, AIR_POLLUTION_ENDPOINT, {
+            lat: String(coords.lat),
+            lon: String(coords.lon),
+            appid: key
+        }, providerName);
+        return parseAirPollution(body);
+    };
+    return airQualityOrNull(request(), providerName);
+}
+
+export function parseAirPollution(body : any) : AirQuality | null {
+    // Concentrations are in µg/m³
+    const c = body.list?.[0]?.components;
+    return AirQuality.fromConcentrations({
+        pm2_5: c?.pm2_5,
+        pm10: c?.pm10,
+        o3: c?.o3,
+        no2: c?.no2,
+        so2: c?.so2,
+        co: c?.co
+    });
+}
+
 export function parseOneCall(records : OneCallRecords, loc : Location, providerName : string,
-    now : Date = new Date()) : Weather {
+    now : Date = new Date()) : Omit<Weather, "airQuality"> {
     const cur = records.current!;
     const daily = records.daily!;
     const hourly = records.hourly!;

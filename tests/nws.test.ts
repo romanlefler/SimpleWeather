@@ -13,9 +13,9 @@ test("NWS parses its gridpoint forecast and station observation into Weather", (
 
     assert.deepStrictEqual(snapshot, {
         modelKeys: [
-            "cloudCover", "condit", "conditionText", "feelsLike", "forecast",
-            "gIconName", "gusts", "hourForecast", "humidity", "isNight", "loc",
-            "observedAt", "precipitation", "pressure", "providerName",
+            "airQuality", "cloudCover", "condit", "conditionText", "feelsLike",
+            "forecast", "gIconName", "gusts", "hourForecast", "humidity", "isNight",
+            "loc", "observedAt", "precipitation", "pressure", "providerName",
             "sunEventCountdown", "sunrise", "sunset", "temp", "uvIndex", "wind",
             "windDir", "windSpeedAndDir"
         ],

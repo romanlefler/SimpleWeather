@@ -253,6 +253,7 @@ export class Nws implements Provider {
             humidity: humidityPct === null ? null : new Percentage(humidityPct),
             pressure: pressureInHg === null ? null : new Pressure(pressureInHg),
             uvIndex: null,
+            airQuality: null,
             precipitation: precipIn === null ? null : new RainMeasurement(precipIn),
             cloudCover: skyPct === null ? null : new Percentage(skyPct),
             conditionText: gettextCondit(condit, isNight),

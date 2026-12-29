@@ -23,7 +23,7 @@ import Adw from "gi://Adw";
 import { gettext as _g } from "../gettext.js";
 import { detailName, Details, displayDetail } from "../details.js";
 import { Condition, Weather, gettextCondit } from "../weather.js";
-import { Direction, Percentage, Pressure, RainMeasurement, Speed, SpeedAndDir, Temp, Countdown } from "../units.js";
+import { AirQuality, Direction, Percentage, Pressure, RainMeasurement, Speed, SpeedAndDir, Temp, Countdown } from "../units.js";
 import { Location } from "../location.js";
 import { Config, PopupLayout, writeGTypeAS } from "../config.js";
 
@@ -55,6 +55,7 @@ const MOCK_WEATHER : Weather = {
     humidity: new Percentage(87),
     pressure: new Pressure(24),
     uvIndex: 7,
+    airQuality: new AirQuality({ pm2_5: 42 }),
     precipitation: new RainMeasurement(0.0),
     providerName: "Open-Meteo",
     loc: Location.newCoords("Dallas", 32.7792, -96.8089),
@@ -77,6 +78,7 @@ const DEFAULT_LAYOUT_DETAILS = [
     Details.SUNSET,
     Details.CLOUD_COVER,
     Details.SUN_EVENT_COUNTDOWN,
+    Details.AIR_QUALITY,
     Details.CONDITION_TEXT
 ];
 
@@ -92,6 +94,7 @@ const CLASSIC_LAYOUT_DETAILS = [
     Details.SUNSET,
     Details.CLOUD_COVER,
     Details.SUN_EVENT_COUNTDOWN,
+    Details.AIR_QUALITY,
     Details.TEMP,
     Details.CONDITION_TEXT
 ];

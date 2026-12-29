@@ -60,6 +60,10 @@
         <value value="3" nick="ft" />
         <value value="4" nick="meter" />
     </enum>
+    <enum id="org.gnome.shell.extensions.simple-weather.air-quality-unit">
+        <value value="1" nick="us-aqi" />
+        <value value="2" nick="european-aqi" />
+    </enum>
     <enum id="org.gnome.shell.extensions.simple-weather.panel-box">
         <value value="0" nick="right" />
         <value value="1" nick="center" />
@@ -164,6 +168,11 @@
         <key name="distance-unit" enum="org.gnome.shell.extensions.simple-weather.distance-unit">
             <default>'km'</default>
             <summary>Distance Unit</summary>
+        </key>
+
+        <key name="air-quality-unit" enum="org.gnome.shell.extensions.simple-weather.air-quality-unit">
+            <default>'european-aqi'</default>
+            <summary>Air Quality Unit</summary>
         </key>
 
         <key name="unit-preset" enum="org.gnome.shell.extensions.simple-weather.unit-preset">

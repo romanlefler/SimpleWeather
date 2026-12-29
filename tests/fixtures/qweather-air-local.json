@@ -1,0 +1,23 @@
+{
+  "metadata": { "tag": "test" },
+  "indexes": [
+    { "code": "eu-eea", "name": "EAQI", "aqi": 4, "aqiDisplay": "4", "level": "4", "category": "Poor" },
+    { "code": "qaqi", "name": "QAQI", "aqi": 5.5, "aqiDisplay": "5.5", "level": "4", "category": "Bad" }
+  ],
+  "pollutants": [
+    {
+      "code": "pm2p5", "name": "PM 2.5",
+      "concentration": { "value": 35.5, "unit": "μg/m3" },
+      "subIndexes": [ { "code": "eu-eea", "aqi": 3, "aqiDisplay": "3" } ]
+    },
+    {
+      "code": "no2", "name": "NO2",
+      "concentration": { "value": 20, "unit": "µg/m³" },
+      "subIndexes": [ ]
+    },
+    {
+      "code": "co", "name": "CO",
+      "concentration": { "value": 0.5, "unit": "mg/m3" }
+    }
+  ]
+}

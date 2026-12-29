@@ -20,7 +20,7 @@ import { LibSoup } from "../libsoup.js";
 import { Weather } from "../weather.js";
 import { Provider } from "./provider.js";
 import { Location } from "../location.js";
-import { OPENWEATHERMAP_API_KEY, fetchOneCallJson, parseOneCall } from "./openweathermap.js";
+import { OPENWEATHERMAP_API_KEY, fetchAirQuality, fetchOneCallJson, parseOneCall } from "./openweathermap.js";
 
 const ENDPOINT = "https://api.openweathermap.org/data/4.0/onecall";
 export const OPENWEATHERMAP4_NAME = "OpenWeatherMap 4.0";
@@ -84,11 +84,15 @@ export class OpenWeatherMap4 implements Provider {
 
     async fetchWeather() : Promise<Weather> {
         const loc = this.#config.getMainLocation();
-        const responses = await this.#requestWeatherJson(loc);
-        return this.parseWeatherJson(responses, loc);
+        const key = this.#config.getApiKeys().get(OPENWEATHERMAP_API_KEY) ?? "";
+        const [ responses, airQuality ] = await Promise.all([
+            this.#requestWeatherJson(loc),
+            fetchAirQuality(this.#soup, loc, key, this.nameKey)
+        ]);
+        return { ...this.parseWeatherJson(responses, loc), airQuality };
     }
 
-    parseWeatherJson(responses : OneCall4Responses, loc : Location, now? : Date) : Weather {
+    parseWeatherJson(responses : OneCall4Responses, loc : Location, now? : Date) : Omit<Weather, "airQuality"> {
         // Move days from midnight UTC to midday at the location like 3.0 so
         // they don't show as the day before west of UTC
         const offset = responses.daily.timezone_offset;

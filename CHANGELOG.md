@@ -4,12 +4,13 @@
 ## Features
 
 - ICON THEMES: Choose any installed icon theme for the weather icons, or use the packaged icons
+- NWS: New NWS Provider for locations in the USA with no sign-in required
+- OPENWEATHERMAP 4.0: New OpenWeatherMap 4.0 provider, account required
+- AIR QUALITY: Air Quality detail with a new unit setting to go with it
 - Option to use a different icon theme for the panel than the pop-up
 - Separate symbolic icon toggle into two toggles: one for the panel and one for the pop-up
 - Option to show the condition icon before or after the text in the panel (thanks Maduka Jayalath)
 - Arrows option for wind direction
-- New OpenWeatherMap 4.0 weather provider (account required)
-- New NWS (US National Weather Service) weather provider for locations in the US, with no account needed
 - Preferences warn when the My Location provider can't find your location, like Geoclue on systems where it no longer works or when Location is turned off, and confirm when it works after changing providers
 
 ## Improvements

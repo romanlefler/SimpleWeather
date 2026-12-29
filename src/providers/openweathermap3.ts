@@ -20,7 +20,7 @@ import { LibSoup } from "../libsoup.js";
 import { Weather } from "../weather.js";
 import { Provider } from "./provider.js";
 import { Location } from "../location.js";
-import { OPENWEATHERMAP_API_KEY, fetchOneCallJson, parseOneCall } from "./openweathermap.js";
+import { OPENWEATHERMAP_API_KEY, fetchAirQuality, fetchOneCallJson, parseOneCall } from "./openweathermap.js";
 
 const ENDPOINT = "https://api.openweathermap.org/data/3.0/onecall";
 export const OPENWEATHERMAP3_NAME = "OpenWeatherMap 3.0";
@@ -55,11 +55,15 @@ export class OpenWeatherMap3 implements Provider {
 
     async fetchWeather() : Promise<Weather> {
         const loc = this.#config.getMainLocation();
-        const body = await this.#requestWeatherJson(loc);
-        return this.parseWeatherJson(body, loc);
+        const key = this.#config.getApiKeys().get(OPENWEATHERMAP_API_KEY) ?? "";
+        const [ body, airQuality ] = await Promise.all([
+            this.#requestWeatherJson(loc),
+            fetchAirQuality(this.#soup, loc, key, this.nameKey)
+        ]);
+        return { ...this.parseWeatherJson(body, loc), airQuality };
     }
 
-    parseWeatherJson(body : any, loc : Location, now? : Date) : Weather {
+    parseWeatherJson(body : any, loc : Location, now? : Date) : Omit<Weather, "airQuality"> {
         // The shared parser takes records in the shape of a 3.0 response
         return parseOneCall(body, loc, this.nameKey, now);
     }

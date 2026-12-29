@@ -17,7 +17,7 @@
 
 import GLib from "gi://GLib";
 import Gio from "gi://Gio";
-import { DirectionUnits, DistanceUnits, PressureUnits, RainMeasurementUnits, SpeedUnits, TempUnits } from "./units.js";
+import { AirQualityUnits, DirectionUnits, DistanceUnits, PressureUnits, RainMeasurementUnits, SpeedUnits, TempUnits } from "./units.js";
 import { Location } from "./location.js";
 import { MyLocationProvider } from "./myLocation.js";
 import { MyLocationStatus } from "./myLocationStatus.js";
@@ -318,6 +318,13 @@ export class Config {
             if(key === "distance-unit" || key === "unit-preset") callback();
         });
         this.#addId(id);
+    }
+
+    getAirQualityUnit() : AirQualityUnits {
+        return this.#returnUnit(
+            "air-quality-unit",
+            { us: AirQualityUnits.UsAqi, metric: AirQualityUnits.EuropeanAqi }
+        );
     }
 
     getHighContrast() : boolean {
@@ -652,7 +659,7 @@ export class Config {
             const unitKeys = [
                 "unit-preset", "temp-unit", "speed-unit", "pressure-unit",
                 "rain-measurement-unit", "distance-unit", "direction-unit",
-                "simplify-degree-label"
+                "air-quality-unit", "simplify-degree-label"
              ];
              if(unitKeys.includes(key)) callback();
         });

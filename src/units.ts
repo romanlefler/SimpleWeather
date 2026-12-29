@@ -19,6 +19,7 @@ import { Config } from "./config.js";
 import { UnitError } from "./errors.js";
 import { displayDirection, displayPressure, displayRainMeasurement, displayRainRate, displaySpeed, displayTemp } from "./lang.js";
 import { gettext as _g } from "./gettext.js";
+import { concentrationFromUsAqi, europeanAqiFromConcentration, Pollutant, PollutantValues, usAqiFromConcentration } from "./airQuality.js";
 
 /*
     The measures are classes.
@@ -345,5 +346,72 @@ export class Countdown implements Displayable {
         if(days >= 1) return _g("%d d").format(days);
         if(hours >= 1) return _g("%d h").format(hours);
         return _g("%d min").format(minutes);
+    }
+}
+
+export enum AirQualityUnits {
+    UsAqi = 1,
+    EuropeanAqi = 2
+}
+
+export class AirQuality implements Displayable {
+
+    #usAqi : PollutantValues;
+
+    /**
+     * @param usAqi The US AQI of each pollutant
+     */
+    constructor(usAqi : PollutantValues) {
+        this.#usAqi = usAqi;
+    }
+
+    /**
+     * @returns The air quality, or null if no pollutant has a value
+     */
+    static fromUsAqi(usAqi : Partial<Record<Pollutant, number | null>>) : AirQuality | null {
+        const known : PollutantValues = { };
+        for(const [ p, aqi ] of Object.entries(usAqi) as [ Pollutant, number | null ][]) {
+            if(typeof aqi === "number" && Number.isFinite(aqi)) known[p] = aqi;
+        }
+        return Object.keys(known).length > 0 ? new AirQuality(known) : null;
+    }
+
+    /**
+     * @param ugm3 The concentration of each pollutant in µg/m³
+     * @returns The air quality, or null if no pollutant has a value
+     */
+    static fromConcentrations(ugm3 : Partial<Record<Pollutant, number | null>>) : AirQuality | null {
+        const usAqi : Partial<Record<Pollutant, number | null>> = { };
+        for(const [ p, c ] of Object.entries(ugm3) as [ Pollutant, number | null ][]) {
+            usAqi[p] = typeof c === "number" ? usAqiFromConcentration(p, c) : null;
+        }
+        return AirQuality.fromUsAqi(usAqi);
+    }
+
+    /**
+     * Gets the index, which is the worst of any pollutant's,
+     * or null if none of the pollutants are part of that index.
+     */
+    get(units : AirQualityUnits) : number | null {
+        const entries = Object.entries(this.#usAqi) as [ Pollutant, number ][];
+        let indices : number[];
+        switch(units) {
+            case AirQualityUnits.UsAqi:
+                indices = entries.map(([ _, aqi ]) => aqi);
+                break;
+            case AirQualityUnits.EuropeanAqi:
+                indices = entries
+                    .map(([ p, aqi ]) => europeanAqiFromConcentration(p, concentrationFromUsAqi(p, aqi)))
+                    .filter(i => i !== null);
+                break;
+            default:
+                throw new UnitError("Air quality unit invalid.");
+        }
+        return indices.length > 0 ? Math.max(...indices) : null;
+    }
+
+    display(cfg : Config) : string {
+        const index = this.get(cfg.getAirQualityUnit());
+        return index === null ? "\u2014" : `${Math.round(index)}`;
     }
 }

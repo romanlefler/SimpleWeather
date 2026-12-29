@@ -1,0 +1,23 @@
+{
+  "metadata": { "tag": "test" },
+  "indexes": [
+    { "code": "us-epa", "name": "AQI (US)", "aqi": 46, "aqiDisplay": "46", "level": "1", "category": "Good" }
+  ],
+  "pollutants": [
+    {
+      "code": "pm2p5", "name": "PM 2.5",
+      "concentration": { "value": 11.0, "unit": "μg/m3" },
+      "subIndexes": [ { "code": "us-epa", "aqi": 46, "aqiDisplay": "46" } ]
+    },
+    {
+      "code": "o3", "name": "O3",
+      "concentration": { "value": 50.0, "unit": "ppb" },
+      "subIndexes": [ { "code": "us-epa", "aqi": 30, "aqiDisplay": "30" } ]
+    },
+    {
+      "code": "nmhc", "name": "NMHC",
+      "concentration": { "value": 100.0, "unit": "ppb" },
+      "subIndexes": [ ]
+    }
+  ]
+}

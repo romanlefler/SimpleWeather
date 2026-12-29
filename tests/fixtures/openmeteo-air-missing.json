@@ -1,0 +1,14 @@
+{
+  "latitude": 52.5,
+  "longitude": 13.4,
+  "current": {
+    "time": "2099-01-01T12:00",
+    "interval": 3600,
+    "us_aqi_pm2_5": null,
+    "us_aqi_pm10": null,
+    "us_aqi_ozone": null,
+    "us_aqi_nitrogen_dioxide": null,
+    "us_aqi_sulphur_dioxide": null,
+    "us_aqi_carbon_monoxide": null
+  }
+}

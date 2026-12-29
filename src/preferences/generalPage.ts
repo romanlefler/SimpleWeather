@@ -162,9 +162,23 @@ export class GeneralPage extends Adw.PreferencesPage {
         });
         unitGroup.add(distanceRow);
 
+        const airQualityUnits = new Gtk.StringList({ strings: [
+            _g("US AQI"), _g("European AQI")
+        ]});
+        const airQualityRow = new Adw.ComboRow({
+            title: _g("Air Quality"),
+            model: airQualityUnits,
+            selected: settings.get_enum("air-quality-unit") - 1
+        });
+        airQualityRow.connect("notify::selected", () => {
+            settings.set_enum("air-quality-unit", airQualityRow.selected + 1);
+            settings.apply();
+        });
+        unitGroup.add(airQualityRow);
+
         // If unit preset is not custom, most unit rows shouldn't be shown
         setVisibilites(curUnitPreset === 0, tempRow, speedRow, pressureRow,
-            rainMeasurementRow, distanceRow);
+            rainMeasurementRow, distanceRow, airQualityRow);
 
         // This line automatically reverses the mapping from enum to menu
         const unitPresetInverse = unitPresetFromEnumMap.reduce<number[]>(
@@ -173,7 +187,7 @@ export class GeneralPage extends Adw.PreferencesPage {
         unitPresetRow.connect("notify::selected", () => {
             const val = unitPresetInverse[unitPresetRow.selected];
             setVisibilites(val === 0, tempRow, speedRow, pressureRow,
-                rainMeasurementRow, distanceRow);
+                rainMeasurementRow, distanceRow, airQualityRow);
 
             settings.set_enum("unit-preset", val);
             settings.apply();
