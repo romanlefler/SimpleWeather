@@ -188,9 +188,11 @@ export class Nws implements Provider {
         const feelsLikeF = obsTemp !== null
             ? fromObs("heatIndex", toFahrenheit) ?? fromObs("windChill", toFahrenheit) ?? obsTemp
             : atHour(feels) ?? tempF;
-        const windMph = fromObs("windSpeed", toMph) ?? atHour(winds);
+        const obsWindMph = fromObs("windSpeed", toMph);
+        const windMph = obsWindMph ?? atHour(winds);
+        // From the same source as the speed since they're shown together
+        const windDeg = obsWindMph !== null ? fromObs("windDirection", asIs) : atHour(windDirs);
         const gustsMph = fromObs("windGust", toMph) ?? atHour(gustSeries);
-        const windDeg = fromObs("windDirection", asIs) ?? atHour(windDirs);
         const humidityPct = fromObs("relativeHumidity", asIs) ?? atHour(humidities);
         const pressureInHg = fromObs("seaLevelPressure", toInHg) ??
             fromObs("barometricPressure", toInHg) ?? atHour(pressures);

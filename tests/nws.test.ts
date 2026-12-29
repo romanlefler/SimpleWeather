@@ -42,9 +42,10 @@ test("NWS parses its gridpoint forecast and station observation into Weather", (
         ],
         feelsLikeFahrenheit: 23,
         windMph: 5,
-        // The station has no gusts or wind direction, so these are the forecast's
+        // The station has no gusts, so they're the forecast's
         gustsMph: 20,
-        windDirectionDegrees: 200,
+        // The direction isn't taken from the forecast since the speed is the station's
+        windDirectionDegrees: null,
         humidityPercent: 80,
         pressureInHg: 30.000097448934543,
         uvIndex: null,
@@ -52,7 +53,7 @@ test("NWS parses its gridpoint forecast and station observation into Weather", (
         precipForecast: null,
         providerName: "NWS",
         locationName: "Test location",
-        windSpeedAndDirection: "200°, 5 mph",
+        windSpeedAndDirection: "5 mph",
         cloudCoverPercent: 95,
         conditionText: "Snowy",
         sunEventCountdownType: "Countdown"
@@ -77,6 +78,7 @@ test("NWS uses the forecast for current conditions without an observation", () =
     assert.equal(snapshot.tempFahrenheit, 41);
     assert.equal(snapshot.feelsLikeFahrenheit, 35.6);
     assert.equal(snapshot.windMph, 10);
+    assert.equal(snapshot.windDirectionDegrees, 200);
     assert.equal(snapshot.gustsMph, 20);
     assert.equal(snapshot.humidityPercent, 70);
     assert.equal(snapshot.pressureInHg, null);
