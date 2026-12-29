@@ -196,7 +196,7 @@ export class Nws implements Provider {
         const wind = new Speed(windMph);
         const windDir = new Direction(windDeg);
         const observedAt = obs ? new Date(obs.timestamp) : new Date(hour);
-        const isNight = isSunUp(lat, lon, observedAt) === false;
+        const isNight = isSunUp(lat, lon, now) === false;
         const { c: condit, i: icon } = (obs && observedCondition(obs)) ??
             forecastCondition(atHour(weathers), skyPct);
 
