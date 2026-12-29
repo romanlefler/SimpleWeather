@@ -227,8 +227,14 @@ export class Nws implements Provider {
             });
         }
 
-        const dayForecast = dailyForecast(now, temps, pops, weathers, skies,
-            dailyValues(grid.minTemperature, toFahrenheit), dailyValues(grid.maxTemperature, toFahrenheit));
+        const dayForecast = dailyForecast(now, {
+            temps,
+            pops,
+            weathers,
+            skies,
+            mins: dailyValues(grid.minTemperature, toFahrenheit),
+            maxes: dailyValues(grid.maxTemperature, toFahrenheit)
+        });
 
         return {
             condit,
@@ -268,10 +274,16 @@ interface DayTotals {
     cond : Cond;
 }
 
-function dailyForecast(now : Date, temps : Map<number, number>, pops : Map<number, number>,
-    weathers : Map<number, any[]>, skies : Map<number, number>,
-    mins : Map<number, number>, maxes : Map<number, number>) : Forecast[] {
+interface DailySeries {
+    temps : Map<number, number>;
+    pops : Map<number, number>;
+    weathers : Map<number, any[]>;
+    skies : Map<number, number>;
+    mins : Map<number, number>;
+    maxes : Map<number, number>;
+}
 
+function dailyForecast(now : Date, { temps, pops, weathers, skies, mins, maxes } : DailySeries) : Forecast[] {
     const today = localDay(now.getTime()).getTime();
     const days = new Map<number, DayTotals>();
     for(const [ t, temp ] of [ ...temps ].sort((a, b) => a[0] - b[0])) {
