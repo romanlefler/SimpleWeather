@@ -61,6 +61,7 @@ SimpleWeather may also be available through distribution package managers.
 - **ALT Linux Sisyphus**: [gnome-shell-extension-simple-weather](https://pkgs.org/download/gnome-shell-extension-simple-weather)
 - **AUR** *(Arch Linux)*: [gnome-shell-extension-simpleweather](https://aur.archlinux.org/packages/gnome-shell-extension-simpleweather)
 - **FreeBSD**: [gnome-shell-extension-simple-weather](https://www.freshports.org/deskutils/gnome-shell-extension-simple-weather/)
+- **Nix (Nixpkgs)**: [gnomeExtensions.simpleweather](https://mynixos.com/nixpkgs/package/gnomeExtensions.simpleweather)
 
 ### Manual Installation
 
