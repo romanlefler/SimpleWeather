@@ -327,7 +327,7 @@ interface LayerValue<T> {
 function layerValues<T>(layer : any, convert : (v : any, unit : string) => T | null) : LayerValue<T>[] {
     const values : LayerValue<T>[] = [ ];
     for(const { validTime, value } of layer?.values ?? [ ]) {
-        if(value === null) continue;
+        if(value == null) continue;
         const converted = convert(value, layer.uom);
         // Every value in a layer has the same unit
         if(converted === null) {
@@ -375,7 +375,7 @@ function durationHours(duration : string) : number {
 }
 
 function measure(field : any, convert : (v : number, unit : string) => number | null) : number | null {
-    if(field?.value === null || field?.value === undefined) return null;
+    if(field?.value == null) return null;
     const converted = convert(field.value, field.unitCode);
     if(converted === null) console.warn(`NWS observation has an unknown unit: ${field.unitCode}`);
     return converted;
