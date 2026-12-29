@@ -42,8 +42,8 @@ test("NWS parses its gridpoint forecast and station observation into Weather", (
         ],
         feelsLikeFahrenheit: 23,
         windMph: 5,
-        // The station has no gusts, so they're the forecast's
-        gustsMph: 20,
+        // The station has no gusts, and the forecast's would mix sources with its wind
+        gustsMph: null,
         windDirectionDegrees: null,
         humidityPercent: 80,
         pressureInHg: 30.000097448934543,
