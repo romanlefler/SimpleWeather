@@ -173,20 +173,23 @@ export class Nws implements Provider {
         const hour = Math.floor(now.getTime() / HOUR_MS) * HOUR_MS;
         const atHour = <T>(series : Map<number, T>) => series.get(hour) ?? null;
 
-        const obsTemp = obs ? measure(obs.temperature, toFahrenheit) : null;
+        const fromObs = (field : string, convert : (v : number, unit : string) => number | null) =>
+            obs ? measure(obs[field], convert) : null;
+
+        const obsTemp = fromObs("temperature", toFahrenheit);
         const tempF = obsTemp ?? atHour(temps);
         if(tempF === null) throw new Error("NWS has no current temperature.");
 
         const feelsLikeF = obsTemp !== null
-            ? measure(obs.heatIndex, toFahrenheit) ?? measure(obs.windChill, toFahrenheit) ?? obsTemp
+            ? fromObs("heatIndex", toFahrenheit) ?? fromObs("windChill", toFahrenheit) ?? obsTemp
             : atHour(feels) ?? tempF;
-        const windMph = (obs && measure(obs.windSpeed, toMph)) ?? atHour(winds) ?? 0;
-        const gustsMph = (obs && measure(obs.windGust, toMph)) ?? atHour(gustSeries);
-        const windDeg = (obs && measure(obs.windDirection, asIs)) ?? atHour(windDirs) ?? 0;
-        const humidityPct = (obs && measure(obs.relativeHumidity, asIs)) ?? atHour(humidities) ?? 0;
-        const pressureInHg = (obs && (measure(obs.seaLevelPressure, toInHg) ??
-            measure(obs.barometricPressure, toInHg))) ?? atHour(pressures);
-        const precipIn = obs ? measure(obs.precipitationLastHour, toInches) : null;
+        const windMph = fromObs("windSpeed", toMph) ?? atHour(winds) ?? 0;
+        const gustsMph = fromObs("windGust", toMph) ?? atHour(gustSeries);
+        const windDeg = fromObs("windDirection", asIs) ?? atHour(windDirs) ?? 0;
+        const humidityPct = fromObs("relativeHumidity", asIs) ?? atHour(humidities) ?? 0;
+        const pressureInHg = fromObs("seaLevelPressure", toInHg) ??
+            fromObs("barometricPressure", toInHg) ?? atHour(pressures);
+        const precipIn = fromObs("precipitationLastHour", toInches);
         const skyPct = atHour(skies);
 
         const temp = new Temp(tempF);
