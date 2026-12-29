@@ -22,7 +22,7 @@ import { Condition, Forecast, Weather, gettextCondit } from "../weather.js";
 import { getGIconName, Icons } from "../icons.js";
 import { Provider } from "./provider.js";
 import { Location } from "../location.js";
-import { NwsOutsideUsError, SERVICE_DOWN_CODES, ServiceStatusError } from "../errors.js";
+import { OutsideUsError, SERVICE_DOWN_CODES, ServiceStatusError } from "../errors.js";
 import { isSunUp, nextSunrise, nextSunset } from "../suntimes.js";
 
 const ENDPOINT = "https://api.weather.gov";
@@ -111,7 +111,7 @@ export class Nws implements Provider {
             body = await this.#fetchJson(`${ENDPOINT}/points/${lat},${lon}`);
         } catch(e) {
             if(e instanceof NwsNotFoundError && e.body?.type?.endsWith("/InvalidPoint")) {
-                throw new NwsOutsideUsError();
+                throw new OutsideUsError(NWS_NAME);
             }
             throw e;
         }

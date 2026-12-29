@@ -106,14 +106,27 @@ export class ServiceStatusError extends FriendlyError {
     }
 }
 
-export class NwsOutsideUsError extends FriendlyError {
+/**
+ * Thrown when the weather provider doesn't cover the location, so old weather shouldn't be shown.
+ */
+export abstract class UnsupportedLocationError extends FriendlyError {
+    protected readonly providerName : string;
 
-    constructor() {
-        super("%s Only Covers the US");
-        this.name = "NwsOutsideUsError";
+    constructor(providerName : string, msg? : string) {
+        super(msg ?? `${providerName} doesn't cover this location.`);
+        this.name = "UnsupportedLocationError";
+        this.providerName = providerName;
+    }
+}
+
+export class OutsideUsError extends UnsupportedLocationError {
+
+    constructor(providerName : string) {
+        super(providerName, `${providerName} only covers the US.`);
+        this.name = "OutsideUsError";
     }
 
     transl(gettext : ((s : string) => string)) : string {
-        return gettext("%s Only Covers the US").format("NWS");
+        return gettext("%s Only Covers the US").format(this.providerName);
     }
 }

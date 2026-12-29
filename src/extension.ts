@@ -44,7 +44,7 @@ import {
     getPanelIconSource,
     updatePanelWeatherIcon
 } from "./icons.js";
-import { AutoConfigFailError, FriendlyError, NwsOutsideUsError } from "./errors.js";
+import { AutoConfigFailError, FriendlyError, UnsupportedLocationError } from "./errors.js";
 import { boxOrientation } from "./clutterutils.js";
 
 const FAIL_RETRIES : number = 10;
@@ -421,7 +421,7 @@ export default class SimpleWeatherExtension extends Extension {
             });
         // Maybe this error happened because of failed fetch or going over fail count
         } else {
-            if(this.#config?.getHideErrPopup() && !(err instanceof NwsOutsideUsError)) return;
+            if(this.#config?.getHideErrPopup() && !(err instanceof UnsupportedLocationError)) return;
 
             if(!this.#indicator) this.#indicator = this.#createIndicator();
             if(this.#panelIcon) {
@@ -450,7 +450,7 @@ export default class SimpleWeatherExtension extends Extension {
         } catch(err) {
             if(config !== this.#config) return;
             // Showing the last weather would hide that the location isn't supported
-            if(err instanceof NwsOutsideUsError) this.#cachedWeather = undefined;
+            if(err instanceof UnsupportedLocationError) this.#cachedWeather = undefined;
             // Set before #handleErr so that its retries can overwrite this
             this.#awaitingNetwork = isNoInternet(err);
             if(isNoInternet(err)) {
