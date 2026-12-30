@@ -46,6 +46,7 @@ import {
 } from "./icons.js";
 import { AutoConfigFailError, FriendlyError, UnsupportedLocationError } from "./errors.js";
 import { boxOrientation } from "./clutterutils.js";
+import { hideStockWeather, restoreStockWeather } from "./stockWeather.js";
 
 const FAIL_RETRIES : number = 10;
 
@@ -309,6 +310,11 @@ export default class SimpleWeatherExtension extends Extension {
         this.#config!.onHighContrastChanged(this.#rebuildIndicator.bind(this));
         this.#config!.onHighlightDetailValuesChanged(this.#rebuildIndicator.bind(this));
         this.#config!.onShowRefreshButtonChanged(this.#rebuildIndicator.bind(this));
+        if(this.#config!.getHideStockWeather()) hideStockWeather();
+        this.#config!.onHideStockWeatherChanged(hide => {
+            if(hide) hideStockWeather();
+            else restoreStockWeather();
+        });
 
         // GNOME Settings
         this.#config!.onIs24HourClockChanged(this.#updateGui.bind(this));
@@ -357,6 +363,7 @@ export default class SimpleWeatherExtension extends Extension {
         this.#waitLayoutId = undefined;
         // Left open, a first-time setup dialog would outlive the extension
         closeDialogs();
+        restoreStockWeather();
 
         this.#panelIcon = undefined;
         this.#panelLabel = undefined;

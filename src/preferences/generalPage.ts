@@ -594,6 +594,17 @@ export class GeneralPage extends Adw.PreferencesPage {
         });
         panelGroup.add(hideErrPopupRow);
 
+        const hideStockWeatherRow = new Adw.SwitchRow({
+            title: _g("Hide GNOME Weather in Date Menu"),
+            subtitle: _g("Remove the built-in weather section shown under the calendar."),
+            active: settings.get_boolean("hide-stock-weather")
+        });
+        hideStockWeatherRow.connect("notify::active", w => {
+            settings.set_boolean("hide-stock-weather", w.active);
+            settings.apply();
+        });
+        panelGroup.add(hideStockWeatherRow);
+
         this.add(panelGroup);
 
         const iconsGroup = new Adw.PreferencesGroup({

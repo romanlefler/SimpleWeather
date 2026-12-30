@@ -617,6 +617,17 @@ export class Config {
         return this.#settings.get_boolean("hide-err-popup");
     }
 
+    getHideStockWeather() : boolean {
+        return this.#settings.get_boolean("hide-stock-weather");
+    }
+
+    onHideStockWeatherChanged(callback : (hide : boolean) => void) : void {
+        const id = this.#settings.connect("changed", (_, key) => {
+            if(key === "hide-stock-weather") callback(this.getHideStockWeather());
+        });
+        this.#addId(id);
+    }
+
     getShowRefreshButton() : boolean {
         return this.#settings.get_boolean("show-refresh-button");
     }

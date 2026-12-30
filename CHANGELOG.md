@@ -12,6 +12,7 @@
 - Separate symbolic icon toggle into two toggles: one for the panel and one for the pop-up
 - Option to show the condition icon before or after the text in the panel (thanks Maduka Jayalath)
 - Arrows option for wind direction
+- Option to hide GNOME weather's widget in the date menu
 - Preferences warn when the My Location provider can't find your location, like Geoclue on systems where it no longer works or when Location is turned off, and confirm when it works after changing providers
 
 ## Improvements
