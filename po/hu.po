@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: simpleweather\n"
 "Report-Msgid-Bugs-To: simpleweather-gnome@proton.me\n"
-"POT-Creation-Date: 2026-12-28 21:53-0600\n"
+"POT-Creation-Date: 2026-12-29 18:40-0600\n"
 "PO-Revision-Date: 2025-11-04 19:23\n"
 "Last-Translator: \n"
 "Language-Team: Hungarian\n"
@@ -21,60 +21,64 @@ msgstr ""
 msgid "Unnamed Location"
 msgstr "Névtelen helyszín"
 
-#: src/details.ts:60 src/preferences/generalPage.ts:99
+#: src/details.ts:61 src/preferences/generalPage.ts:99
 msgid "Temperature"
 msgstr "Hőmérséklet"
 
-#: src/details.ts:61
+#: src/details.ts:62
 msgid "Condition"
 msgstr "Állapot"
 
-#: src/details.ts:62
+#: src/details.ts:63
 msgid "Feels Like"
 msgstr "Hőérzet"
 
-#: src/details.ts:63
+#: src/details.ts:64
 msgid "Wind"
 msgstr "Szél"
 
-#: src/details.ts:64
+#: src/details.ts:65
 msgid "Humidity"
 msgstr "Páratartalom"
 
-#: src/details.ts:65
+#: src/details.ts:66
 msgid "Gusts"
 msgstr "Széllökés"
 
-#: src/details.ts:66
+#: src/details.ts:67
 msgid "UV High"
 msgstr "UV index"
 
-#: src/details.ts:67 src/preferences/generalPage.ts:127
+#: src/details.ts:68 src/preferences/generalPage.ts:127
 msgid "Pressure"
 msgstr "Légnyomás"
 
-#: src/details.ts:68
+#: src/details.ts:69
 msgid "Precipitation"
 msgstr "Csapadék"
 
-#: src/details.ts:69
+#: src/details.ts:70
 msgid "Sunrise"
 msgstr "Napkelte"
 
-#: src/details.ts:70
+#: src/details.ts:71
 msgid "Sunset"
 msgstr "Napnyugta"
 
-#: src/details.ts:71
+#: src/details.ts:72
 msgid "Cloud Cover"
 msgstr "Felhőtakaró"
 
-#: src/details.ts:72
+#: src/details.ts:73
 msgid "Sun Countdown"
 msgstr "Napkelte/napnyugta visszaszámlálása"
 
-#: src/details.ts:77 src/layouts/classic.ts:245
-#: src/layouts/defaultlayout.ts:352
+#: src/details.ts:74 src/preferences/generalPage.ts:169
+msgid "Air Quality"
+msgstr ""
+
+#: src/details.ts:79 src/layouts/classic.ts:234 src/layouts/compact.ts:178
+#: src/layouts/defaultlayout.ts:343
 msgid "Invalid"
 msgstr "Érvénytelen"
 
@@ -83,34 +87,34 @@ msgstr "Érvénytelen"
 msgid "%s requires an API key and host."
 msgstr "A(z) %s használatához API-kulcs és kiszolgálócím szükséges."
 
-#: src/errors.ts:69 src/preferences/generalPage.ts:411
+#: src/errors.ts:69 src/preferences/generalPage.ts:425
 msgid "Location unavailable or permission not granted."
 msgstr "A helyadatok nem érhetők el, vagy nincs hozzáférési engedély."
 
-#: src/errors.ts:103
+#: src/errors.ts:105
 #, javascript-format
 msgid "Service down (%s)"
 msgstr "A szolgáltatás nem érhető el (%s)"
 
-#: src/errors.ts:115
+#: src/errors.ts:127
 #, javascript-format
 msgid "%s Only Covers the US"
 msgstr ""
 
-#: src/extension.ts:431
+#: src/extension.ts:439
 msgid "Error!"
 msgstr ""
 
-#: src/extension.ts:457 src/preferences/generalPage.ts:828
+#: src/extension.ts:465 src/preferences/generalPage.ts:853
 #: src/preferences/search.ts:205
 msgid "No Internet"
 msgstr "Nincs internet"
 
-#: src/extension.ts:463 src/preferences/generalPage.ts:797
+#: src/extension.ts:471 src/preferences/generalPage.ts:822
 msgid "Unknown Error"
 msgstr "Ismeretlen hiba"
 
-#: src/lang.ts:145 src/layouts/defaultlayout.ts:276
+#: src/lang.ts:145 src/layouts/defaultlayout.ts:267
 msgid "Today"
 msgstr "Ma"
 
@@ -142,17 +146,17 @@ msgstr "Szombat"
 msgid "Thursday"
 msgstr "Csütörtök"
 
-#: src/layouts/defaultlayout.ts:337
+#: src/layouts/defaultlayout.ts:328
 #, javascript-format
 msgid "H: %s"
 msgstr "M: %s"
 
-#: src/layouts/defaultlayout.ts:338
+#: src/layouts/defaultlayout.ts:329
 #, javascript-format
 msgid "L: %s"
 msgstr "A: %s"
 
-#: src/location.ts:64 src/location.ts:74 src/preferences/generalPage.ts:340
+#: src/location.ts:64 src/location.ts:74 src/preferences/generalPage.ts:354
 msgid "My Location"
 msgstr "Saját pozícióm"
 
@@ -188,7 +192,7 @@ msgstr "Frissítés"
 msgid "Settings"
 msgstr "Beállítások"
 
-#: src/popup.ts:318
+#: src/popup.ts:317
 msgid "Retry"
 msgstr "Újrapróbálkozás"
 
@@ -248,99 +252,103 @@ msgstr "Hibák jelentése vagy új funkciók kérése %s."
 msgid "Credits"
 msgstr "Készítők"
 
-#: src/preferences/detailsPage.ts:113
+#: src/preferences/detailsPage.ts:139
 msgid "Details"
 msgstr "Részletek"
 
-#: src/preferences/detailsPage.ts:120
+#: src/preferences/detailsPage.ts:146
 msgid "Pop-Up"
 msgstr "Felugró"
 
-#: src/preferences/detailsPage.ts:129 src/preferences/generalPage.ts:348
+#: src/preferences/detailsPage.ts:155 src/preferences/generalPage.ts:362
 msgid "System"
 msgstr "Rendszer"
 
-#: src/preferences/detailsPage.ts:130
+#: src/preferences/detailsPage.ts:156
 msgid "Light"
 msgstr "Világos"
 
-#: src/preferences/detailsPage.ts:131
+#: src/preferences/detailsPage.ts:157
 msgid "Afterdark"
 msgstr "Sötétedés után"
 
-#: src/preferences/detailsPage.ts:132
+#: src/preferences/detailsPage.ts:158
 msgid "Immersive"
 msgstr "Magával ragadó"
 
-#: src/preferences/detailsPage.ts:135
+#: src/preferences/detailsPage.ts:161
 msgid "Theme"
 msgstr "Téma"
 
-#: src/preferences/detailsPage.ts:146
+#: src/preferences/detailsPage.ts:172
 msgid "Default"
 msgstr "Alapértelmezett"
 
-#: src/preferences/detailsPage.ts:147
+#: src/preferences/detailsPage.ts:173
 msgid "Classic"
 msgstr "Klasszikus"
 
-#: src/preferences/detailsPage.ts:150
+#: src/preferences/detailsPage.ts:174
+msgid "Compact"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:177
 msgid "Layout"
 msgstr "Elrendezés"
 
-#: src/preferences/detailsPage.ts:161
+#: src/preferences/detailsPage.ts:188
 msgid "Highlight Detail Values"
 msgstr "Adatértékek kiemelése"
 
-#: src/preferences/detailsPage.ts:176
+#: src/preferences/detailsPage.ts:203
 msgid "Featured Details"
 msgstr "Kiemelt adatok"
 
-#: src/preferences/detailsPage.ts:177
+#: src/preferences/detailsPage.ts:204
 msgid "Drag-and-drop from bottom to configure the pop-up"
 msgstr "A felugró ablak konfigurálásához húzza ide a lenti elemeket"
 
-#: src/preferences/detailsPage.ts:184
+#: src/preferences/detailsPage.ts:211
 msgid "Number of Details"
 msgstr "Megjelenített adatok száma"
 
-#: src/preferences/detailsPage.ts:332 src/preferences/generalPage.ts:480
+#: src/preferences/detailsPage.ts:357 src/preferences/generalPage.ts:494
 msgid "Panel"
 msgstr "Panel"
 
-#: src/preferences/detailsPage.ts:335
+#: src/preferences/detailsPage.ts:360
 msgid "None"
 msgstr "Üres"
 
-#: src/preferences/detailsPage.ts:347
+#: src/preferences/detailsPage.ts:372
 msgid "Panel Detail"
 msgstr "Panel kijelző"
 
-#: src/preferences/detailsPage.ts:365
+#: src/preferences/detailsPage.ts:390
 msgid "Secondary Panel Detail"
 msgstr "Másodlagos panel kijelző"
 
-#: src/preferences/detailsPage.ts:377
+#: src/preferences/detailsPage.ts:402
 msgid "Show Condition Icon"
 msgstr "Mutassa az állapot ikont"
 
-#: src/preferences/detailsPage.ts:389
+#: src/preferences/detailsPage.ts:414
 msgid "Condition Icon Position"
 msgstr ""
 
-#: src/preferences/detailsPage.ts:390
+#: src/preferences/detailsPage.ts:415
 msgid "After Text"
 msgstr ""
 
-#: src/preferences/detailsPage.ts:390
+#: src/preferences/detailsPage.ts:415
 msgid "Before Text"
 msgstr ""
 
-#: src/preferences/detailsPage.ts:401
+#: src/preferences/detailsPage.ts:426
 msgid "Show Sunrise/Sunset"
 msgstr "Napkelte/Napnyugta mutatása"
 
-#: src/preferences/detailsPage.ts:412
+#: src/preferences/detailsPage.ts:437
 msgid "Use Countdown for Sun"
 msgstr "Visszaszámlálás napkeltéig/napnyugtáig"
 
@@ -443,289 +451,305 @@ msgstr "Csapadékmennyiség"
 msgid "Distance"
 msgstr "Távolság"
 
-#: src/preferences/generalPage.ts:183
+#: src/preferences/generalPage.ts:166
+msgid "European AQI"
+msgstr ""
+
+#: src/preferences/generalPage.ts:166
+msgid "US AQI"
+msgstr ""
+
+#: src/preferences/generalPage.ts:197
 msgid "Arrows"
 msgstr ""
 
-#: src/preferences/generalPage.ts:183
+#: src/preferences/generalPage.ts:197
 msgid "Degrees"
 msgstr "Fok"
 
-#: src/preferences/generalPage.ts:183
+#: src/preferences/generalPage.ts:197
 msgid "Eight-Point Compass"
 msgstr "Nyolc-pontos iránytű"
 
-#: src/preferences/generalPage.ts:186
+#: src/preferences/generalPage.ts:200
 msgid "Direction"
 msgstr "Irány"
 
-#: src/preferences/generalPage.ts:197
+#: src/preferences/generalPage.ts:211
 msgid "Simplify Degree Label"
 msgstr "Hőmérsékletjelölés egyszerűsítése"
 
-#: src/preferences/generalPage.ts:198
+#: src/preferences/generalPage.ts:212
 msgid "Simply show \"°\" instead of \"°F\" or \"°C.\""
 msgstr "°F vagy °C megjelenítése az egyszerű \"°\" helyett."
 
-#: src/preferences/generalPage.ts:209
+#: src/preferences/generalPage.ts:223
 msgid "Weather Service"
 msgstr "Időjárás szolgáltatás"
 
-#: src/preferences/generalPage.ts:210
+#: src/preferences/generalPage.ts:224
 msgid "Configure how the weather is attained"
 msgstr "Állítsa be az időjárási adatok elérésének módját"
 
-#: src/preferences/generalPage.ts:219
+#: src/preferences/generalPage.ts:233
 #, javascript-format
 msgid "%s (USA Only)"
 msgstr ""
 
-#: src/preferences/generalPage.ts:224 src/preferences/locationsPage.ts:177
+#: src/preferences/generalPage.ts:238 src/preferences/locationsPage.ts:177
 msgid "Weather Provider"
 msgstr "Időjárás szolgáltató"
 
-#: src/preferences/generalPage.ts:233
+#: src/preferences/generalPage.ts:247
 msgid "The open-source, most privacy-friendly default."
 msgstr ""
 "Nyílt forráskódú, az adatvédelmet leginkább szem előtt tartó alapértelmezett "
 "szolgáltató."
 
-#: src/preferences/generalPage.ts:234
+#: src/preferences/generalPage.ts:248
 msgid "Requires an account with a One Call 3.0 subscription."
 msgstr "One Call 3.0-előfizetéssel rendelkező fiókot igényel."
 
-#: src/preferences/generalPage.ts:235
+#: src/preferences/generalPage.ts:249
 msgid "Recommended primarily for users in mainland China. Requires an account."
 msgstr ""
 "Elsősorban a kontinentális Kínában élő felhasználóknak ajánlott. Fiókot "
 "igényel."
 
-#: src/preferences/generalPage.ts:236
+#: src/preferences/generalPage.ts:250
 msgid "Requires an account with a One Call by Call subscription."
 msgstr ""
 
-#: src/preferences/generalPage.ts:237
+#: src/preferences/generalPage.ts:251
 msgid "Official weather data from the US National Weather Service. USA only."
 msgstr ""
 
-#: src/preferences/generalPage.ts:250 src/preferences/generalPage.ts:324
+#: src/preferences/generalPage.ts:264 src/preferences/generalPage.ts:338
 msgid "API Key"
 msgstr "API-kulcs"
 
-#: src/preferences/generalPage.ts:250 src/preferences/generalPage.ts:324
+#: src/preferences/generalPage.ts:264 src/preferences/generalPage.ts:338
 msgid "API Key (Required)"
 msgstr "API-kulcs (kötelező)"
 
-#: src/preferences/generalPage.ts:260 src/preferences/generalPage.ts:329
+#: src/preferences/generalPage.ts:274 src/preferences/generalPage.ts:343
 msgid "API Host"
 msgstr "API-kiszolgáló címe"
 
-#: src/preferences/generalPage.ts:260 src/preferences/generalPage.ts:329
+#: src/preferences/generalPage.ts:274 src/preferences/generalPage.ts:343
 msgid "API Host (Required)"
 msgstr "API-kiszolgáló címe (kötelező)"
 
-#: src/preferences/generalPage.ts:270
+#: src/preferences/generalPage.ts:284
 msgid "Validate Credentials"
 msgstr "Hitelesítési adatok ellenőrzése"
 
-#: src/preferences/generalPage.ts:274
+#: src/preferences/generalPage.ts:288
 msgid "Validate"
 msgstr "Ellenőrzés"
 
-#: src/preferences/generalPage.ts:308 src/preferences/search.ts:146
+#: src/preferences/generalPage.ts:322 src/preferences/search.ts:146
 msgid "API Credentials Warning"
 msgstr "API-hitelesítési figyelmeztetés"
 
-#: src/preferences/generalPage.ts:341
+#: src/preferences/generalPage.ts:355
 msgid "Configure how your location is found"
 msgstr "Állítsa be, hogyan találjuk meg a helyét"
 
-#: src/preferences/generalPage.ts:345 src/preferences/generalPage.ts:346
-#: src/preferences/generalPage.ts:347
+#: src/preferences/generalPage.ts:359 src/preferences/generalPage.ts:360
+#: src/preferences/generalPage.ts:361
 msgid "Online"
 msgstr "Online"
 
-#: src/preferences/generalPage.ts:349
+#: src/preferences/generalPage.ts:363
 msgid "Disable"
 msgstr "Letiltás"
 
-#: src/preferences/generalPage.ts:352
+#: src/preferences/generalPage.ts:366
 msgid "Provider"
 msgstr "Szolgáltató"
 
-#: src/preferences/generalPage.ts:390
+#: src/preferences/generalPage.ts:404
 msgid "Location is turned off in Settings"
 msgstr ""
 
-#: src/preferences/generalPage.ts:391
+#: src/preferences/generalPage.ts:405
 msgid "Turn it on in the Privacy settings, or try an Online provider instead."
 msgstr ""
 
-#: src/preferences/generalPage.ts:397
+#: src/preferences/generalPage.ts:411
 msgid "Checking My Location…"
 msgstr ""
 
-#: src/preferences/generalPage.ts:402
+#: src/preferences/generalPage.ts:416
 msgid "Found your location"
 msgstr ""
 
-#: src/preferences/generalPage.ts:407
+#: src/preferences/generalPage.ts:421
 msgid "Geoclue couldn't find your location"
 msgstr ""
 
-#: src/preferences/generalPage.ts:408 src/preferences/generalPage.ts:412
+#: src/preferences/generalPage.ts:422 src/preferences/generalPage.ts:426
 msgid "Try an Online provider instead."
 msgstr ""
 
-#: src/preferences/generalPage.ts:415
+#: src/preferences/generalPage.ts:429
 msgid "My Location didn't work"
 msgstr ""
 
-#: src/preferences/generalPage.ts:416
+#: src/preferences/generalPage.ts:430
 msgid "Check the system log for details, or try a different provider."
 msgstr ""
 
-#: src/preferences/generalPage.ts:447
+#: src/preferences/generalPage.ts:461
 msgid "Refresh Interval (Minutes)"
 msgstr "Frissítési gyakoriság (perc)"
 
-#: src/preferences/generalPage.ts:465
+#: src/preferences/generalPage.ts:479
 msgid "Accessibility"
 msgstr "Kisegítő lehetőségek"
 
-#: src/preferences/generalPage.ts:466
+#: src/preferences/generalPage.ts:480
 msgid "Configure accessibility features"
 msgstr "Kisegítő lehetőségek konfigurálása"
 
-#: src/preferences/generalPage.ts:469
+#: src/preferences/generalPage.ts:483
 msgid "High Contrast"
 msgstr "Nagy kontraszt"
 
-#: src/preferences/generalPage.ts:481
+#: src/preferences/generalPage.ts:495
 msgid "Configure the panel"
 msgstr "A panel beállítása"
 
-#: src/preferences/generalPage.ts:485
+#: src/preferences/generalPage.ts:499
 msgid "Center"
 msgstr "Középre"
 
-#: src/preferences/generalPage.ts:485
+#: src/preferences/generalPage.ts:499
 msgid "Left"
 msgstr "Balra"
 
-#: src/preferences/generalPage.ts:485
+#: src/preferences/generalPage.ts:499
 msgid "Right"
 msgstr "Jobbra"
 
-#: src/preferences/generalPage.ts:488
+#: src/preferences/generalPage.ts:502
 msgid "Side of Panel"
 msgstr "Elhelyezés a panelen"
 
-#: src/preferences/generalPage.ts:501
+#: src/preferences/generalPage.ts:515
 msgid "Order in Panel"
 msgstr "Sorrend a panelen"
 
-#: src/preferences/generalPage.ts:518
+#: src/preferences/generalPage.ts:532
 msgid "Pop-Up Offset"
 msgstr "Felugró ablak eltolása"
 
-#: src/preferences/generalPage.ts:519
+#: src/preferences/generalPage.ts:533
 msgid "Horizontal pop-up offset from 0–100."
 msgstr "A felugró ablak vízszintes eltolása 0–100 között."
 
-#: src/preferences/generalPage.ts:561
+#: src/preferences/generalPage.ts:575
 msgid "Show Refresh Button"
 msgstr "Frissítés gomb megjelenítése"
 
-#: src/preferences/generalPage.ts:572
+#: src/preferences/generalPage.ts:586
 msgid "Hide Error Popup"
 msgstr "Hibaablak elrejtése"
 
-#: src/preferences/generalPage.ts:573
+#: src/preferences/generalPage.ts:587
 msgid "If the popup just says Error, don't even show it."
 msgstr "Ne jelenjen meg a felugró ablak, ha csak hibát jelez."
 
-#: src/preferences/generalPage.ts:586
+#: src/preferences/generalPage.ts:598
+msgid "Hide GNOME Weather in Date Menu"
+msgstr ""
+
+#: src/preferences/generalPage.ts:599
+msgid "Remove the built-in weather section shown under the calendar."
+msgstr ""
+
+#: src/preferences/generalPage.ts:611
 msgid "Icons"
 msgstr ""
 
-#: src/preferences/generalPage.ts:587
+#: src/preferences/generalPage.ts:612
 msgid "Configure the weather icons"
 msgstr ""
 
-#: src/preferences/generalPage.ts:608
+#: src/preferences/generalPage.ts:633
 msgid "Icon Theme"
 msgstr ""
 
-#: src/preferences/generalPage.ts:609
+#: src/preferences/generalPage.ts:634
 msgid ""
 "Icon theme used for weather icons. *Packaged uses the icons included with "
 "the extension."
 msgstr ""
 
-#: src/preferences/generalPage.ts:610 src/preferences/generalPage.ts:657
+#: src/preferences/generalPage.ts:635 src/preferences/generalPage.ts:682
 msgid "Packaged*"
 msgstr ""
 
-#: src/preferences/generalPage.ts:610 src/preferences/generalPage.ts:657
+#: src/preferences/generalPage.ts:635 src/preferences/generalPage.ts:682
 msgid "System Default"
 msgstr ""
 
-#: src/preferences/generalPage.ts:630
+#: src/preferences/generalPage.ts:655
 msgid "Use Symbolic Icons in Pop-Up"
 msgstr ""
 
-#: src/preferences/generalPage.ts:654
+#: src/preferences/generalPage.ts:679
 msgid "Panel Icon Theme"
 msgstr ""
 
-#: src/preferences/generalPage.ts:655
+#: src/preferences/generalPage.ts:680
 msgid "Icon theme used for the weather icon in the panel."
 msgstr ""
 
-#: src/preferences/generalPage.ts:657
+#: src/preferences/generalPage.ts:682
 msgid "Same as Icon Theme"
 msgstr ""
 
-#: src/preferences/generalPage.ts:678
+#: src/preferences/generalPage.ts:703
 msgid "Use Symbolic Icons in Panel"
 msgstr "Szimbolikus ikonok használata a panelen"
 
-#: src/preferences/generalPage.ts:736
+#: src/preferences/generalPage.ts:761
 msgid "API Key Warning"
 msgstr "API-kulccsal kapcsolatos figyelmeztetés"
 
-#: src/preferences/generalPage.ts:770
+#: src/preferences/generalPage.ts:795
 msgid "Key is invalid or is not subscribed to the One Call 3.0 API."
 msgstr ""
 "A kulcs érvénytelen, vagy nem tartozik hozzá One Call 3.0 API-előfizetés."
 
-#: src/preferences/generalPage.ts:779
+#: src/preferences/generalPage.ts:804
 msgid "Key is invalid or is not subscribed to the One Call by Call plan."
 msgstr ""
 
-#: src/preferences/generalPage.ts:797
+#: src/preferences/generalPage.ts:822
 #, javascript-format
 msgid "Error when validating API Key: %s"
 msgstr "Hiba az API-kulcs ellenőrzésekor: %s"
 
-#: src/preferences/generalPage.ts:808
+#: src/preferences/generalPage.ts:833
 msgid "Host is required."
 msgstr "A kiszolgáló címének megadása kötelező."
 
-#: src/preferences/generalPage.ts:818
+#: src/preferences/generalPage.ts:843
 msgid "Key or host is invalid."
 msgstr "A kulcs vagy a kiszolgáló címe érvénytelen."
 
-#: src/preferences/generalPage.ts:823
+#: src/preferences/generalPage.ts:848
 msgid "Host is invalid."
 msgstr "A kiszolgáló címe érvénytelen."
 
-#: src/preferences/generalPage.ts:829
+#: src/preferences/generalPage.ts:854
 msgid "The API Host returned an invalid response."
 msgstr "Az API-kiszolgáló érvénytelen választ adott."
 
-#: src/preferences/generalPage.ts:830
+#: src/preferences/generalPage.ts:855
 msgid "Error when validating credentials."
 msgstr "Hiba a hitelesítési adatok ellenőrzésekor."
 
@@ -839,82 +863,82 @@ msgstr "Kihagyás"
 msgid "Open GitHub"
 msgstr "GitHub megnyitása"
 
-#: src/units.ts:134
+#: src/units.ts:135
 msgid "E"
 msgstr "K"
 
-#: src/units.ts:134
+#: src/units.ts:135
 msgid "N"
 msgstr "É"
 
-#: src/units.ts:134
+#: src/units.ts:135
 msgid "NE"
 msgstr "ÉK"
 
-#: src/units.ts:134
+#: src/units.ts:135
 msgid "NW"
 msgstr "ÉNy"
 
-#: src/units.ts:134
+#: src/units.ts:135
 msgid "S"
 msgstr "D"
 
-#: src/units.ts:134
+#: src/units.ts:135
 msgid "SE"
 msgstr "DK"
 
-#: src/units.ts:134
+#: src/units.ts:135
 msgid "SW"
 msgstr "DNy"
 
-#: src/units.ts:134
+#: src/units.ts:135
 msgid "W"
 msgstr "Ny"
 
-#: src/units.ts:343
+#: src/units.ts:345
 msgid "Now"
 msgstr "Most"
 
-#: src/units.ts:344
+#: src/units.ts:346
 #, javascript-format
 msgid "%d d"
 msgstr ""
 
-#: src/units.ts:345
+#: src/units.ts:347
 #, javascript-format
 msgid "%d h"
 msgstr "%d óra"
 
-#: src/units.ts:346
+#: src/units.ts:348
 #, javascript-format
 msgid "%d min"
 msgstr "%d perc"
 
-#: src/weather.ts:123
+#: src/weather.ts:125
 msgid "Clear"
 msgstr "Tiszta"
 
-#: src/weather.ts:123
+#: src/weather.ts:125
 msgid "Sunny"
 msgstr "Napos"
 
-#: src/weather.ts:125
+#: src/weather.ts:127
 msgid "Cloudy"
 msgstr "Felhős"
 
-#: src/weather.ts:127
+#: src/weather.ts:129
 msgid "Rainy"
 msgstr "Esős"
 
-#: src/weather.ts:129
+#: src/weather.ts:131
 msgid "Snowy"
 msgstr "Havazás"
 
-#: src/weather.ts:131
+#: src/weather.ts:133
 msgid "Stormy"
 msgstr "Zivatar"
 
-#: src/weather.ts:133
+#: src/weather.ts:135
 msgid "Windy"
 msgstr "Szeles"
 
