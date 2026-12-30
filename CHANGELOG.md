@@ -7,6 +7,7 @@
 - NWS: New NWS Provider for locations in the USA with no sign-in required
 - OPENWEATHERMAP 4.0: New OpenWeatherMap 4.0 provider, account required
 - AIR QUALITY: Air Quality detail with a new unit setting to go with it
+- COMPACT LAYOUT: A small pop-up layout showing the next five hours which looks similar to the existing notification bar's weather
 - Option to use a different icon theme for the panel than the pop-up
 - Separate symbolic icon toggle into two toggles: one for the panel and one for the pop-up
 - Option to show the condition icon before or after the text in the panel (thanks Maduka Jayalath)

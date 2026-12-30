@@ -72,6 +72,7 @@
     <enum id="org.gnome.shell.extensions.simple-weather.popup-layout">
         <value value="0" nick="default-layout" />
         <value value="1" nick="classic" />
+        <value value="2" nick="compact" />
     </enum>
     <enum id="org.gnome.shell.extensions.simple-weather.panel-icon-source">
         <value value="0" nick="match" />
@@ -203,6 +204,11 @@
         <key name="classic-details-list" type="as">
             <default>[ 'feelsLike', 'humidity', 'pressure', 'windSpeedAndDir', 'gusts' ]</default>
             <summary>Current weather details in the Classic pop-up</summary>
+        </key>
+
+        <key name="compact-details-list" type="as">
+            <default>[]</default>
+            <summary>Current weather details in the Compact pop-up</summary>
         </key>
 
         <key name="highlight-detail-values" type="b">

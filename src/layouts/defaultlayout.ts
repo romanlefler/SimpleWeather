@@ -17,7 +17,6 @@
 
 import Clutter from "gi://Clutter";
 import St from "gi://St";
-import * as Main from "resource:///org/gnome/shell/ui/main.js";
 import { Config } from "../config.js";
 import { detailName, Details, displayDetail } from "../details.js";
 import { gettext as _g } from "../gettext.js";
@@ -28,6 +27,7 @@ import { CarouselBox } from "../carouselbox.js";
 import { boxOrientation, setPointer } from "../clutterutils.js";
 import { createWeatherIcon } from "./icons.js";
 import type { PopupLayout, PopupLayoutArgs } from "./layout.js";
+import { addChildren, getTextColor } from "./shared.js";
 import { getDayOfWeekDate } from "../utils.js";
 
 interface ForecastCard {
@@ -61,10 +61,6 @@ enum ForecastMode {
     Max = 2
 }
 
-function addChildren(parent : Clutter.Actor, ...children : Clutter.Actor[]) {
-    children.forEach(child => parent.add_child(child));
-}
-
 function createForecastCard() : ForecastCard {
     const card = new St.BoxLayout({
         ...boxOrientation(Clutter.Orientation.VERTICAL),
@@ -82,11 +78,6 @@ function createForecastCard() : ForecastCard {
     const data3 = new St.Label({ text: "", x_align: Clutter.ActorAlign.CENTER });
     addChildren(card, day, icon, data1, data2, data3);
     return { card, day, icon, data1, data2, data3 };
-}
-
-function getTextColor() : `rgba(${number}, ${number}, ${number}, ${number})` {
-    const color = Main.panel.get_theme_node().get_foreground_color();
-    return `rgba(${color.red}, ${color.green}, ${color.blue}, ${color.alpha / 255})`;
 }
 
 function createDetailItem(config : Config) : CurrentInfoItem {

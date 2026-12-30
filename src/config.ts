@@ -35,7 +35,19 @@ export enum UnitPreset {
 
 export enum PopupLayout {
     Default = 0,
-    Classic = 1
+    Classic = 1,
+    Compact = 2
+}
+
+export function detailsListKey(layout : PopupLayout) : string {
+    switch(layout) {
+        case PopupLayout.Default:
+            return "details-list";
+        case PopupLayout.Classic:
+            return "classic-details-list";
+        case PopupLayout.Compact:
+            return "compact-details-list";
+    }
 }
 
 export enum SearchProvider {
@@ -448,6 +460,22 @@ export class Config {
         this.#addId(id);
     }
 
+    /**
+     * Gets the details shown by the Compact layout.
+     * Items are not sanitized and may not be in Details.
+     * @returns Between zero and the number of available detail types.
+     */
+    getCompactDetailsList() : string[] {
+        return this.getFeaturedDetailsList(PopupLayout.Compact);
+    }
+
+    onCompactDetailsListChanged(callback : () => void) : void {
+        const id = this.#settings.connect("changed", (_, key) => {
+            if(key === "compact-details-list") callback();
+        });
+        this.#addId(id);
+    }
+
     getHighlightDetailValues() : boolean {
         return this.#settings.get_boolean("highlight-detail-values");
     }
@@ -464,9 +492,7 @@ export class Config {
      * An empty list is valid; a list cannot exceed the number of detail types.
      */
     getFeaturedDetailsList(layout : PopupLayout) : string[] {
-        const key = layout === PopupLayout.Classic
-            ? "classic-details-list"
-            : "details-list";
+        const key = detailsListKey(layout);
         const details = readGTypeAS(this.#settings.get_value(key));
         if(details.length <= Object.values(Details).length) return details;
 
@@ -604,7 +630,7 @@ export class Config {
 
     getPopupLayout() : PopupLayout {
         const layout = this.#settings.get_enum("popup-layout");
-        if(layout < PopupLayout.Default || layout > PopupLayout.Classic) {
+        if(layout < PopupLayout.Default || layout > PopupLayout.Compact) {
             return PopupLayout.Default;
         }
         return layout;

@@ -25,7 +25,7 @@ import { detailName, Details, displayDetail } from "../details.js";
 import { Condition, Weather, gettextCondit } from "../weather.js";
 import { AirQuality, Direction, Percentage, Pressure, RainMeasurement, Speed, SpeedAndDir, Temp, Countdown } from "../units.js";
 import { Location } from "../location.js";
-import { Config, PopupLayout, writeGTypeAS } from "../config.js";
+import { Config, detailsListKey, PopupLayout, writeGTypeAS } from "../config.js";
 
 function fromTime(hr : number, day : Date | null = null) : Date {
     if(day === null) day = new Date();
@@ -99,6 +99,29 @@ const CLASSIC_LAYOUT_DETAILS = [
     Details.CONDITION_TEXT
 ];
 
+const COMPACT_LAYOUT_DETAILS = [
+    Details.FEELS_LIKE,
+    Details.PRECIPITATION,
+    Details.WIND_SPEED_AND_DIR,
+    Details.HUMIDITY,
+    Details.UV_INDEX,
+    Details.AIR_QUALITY,
+    Details.SUNRISE,
+    Details.SUNSET,
+    Details.SUN_EVENT_COUNTDOWN,
+    Details.GUSTS,
+    Details.PRESSURE,
+    Details.CLOUD_COVER,
+    Details.TEMP,
+    Details.CONDITION_TEXT
+];
+
+const LAYOUT_DETAILS_ORDER : Record<PopupLayout, Details[]> = {
+    [PopupLayout.Default]: DEFAULT_LAYOUT_DETAILS,
+    [PopupLayout.Classic]: CLASSIC_LAYOUT_DETAILS,
+    [PopupLayout.Compact]: COMPACT_LAYOUT_DETAILS
+};
+
 export class DetailsPage extends Adw.PreferencesPage {
 
     readonly #settings : Gio.Settings;
@@ -147,7 +170,8 @@ export class DetailsPage extends Adw.PreferencesPage {
 
         const popupLayoutModel = new Gtk.StringList({ strings: [
             _g("Default"),
-            _g("Classic")
+            _g("Classic"),
+            _g("Compact")
         ]});
         const popupLayoutRow = new Adw.ComboRow({
             title: _g("Layout"),
@@ -273,9 +297,7 @@ export class DetailsPage extends Adw.PreferencesPage {
             if(count < details.length) {
                 details.length = count;
             } else {
-                const orderedDetails = layout === PopupLayout.Classic
-                    ? CLASSIC_LAYOUT_DETAILS
-                    : DEFAULT_LAYOUT_DETAILS;
+                const orderedDetails = LAYOUT_DETAILS_ORDER[layout];
                 const previousCount = details.length;
                 details.length = count;
                 for(let i = previousCount; i < count; i++) {
@@ -439,8 +461,7 @@ export class DetailsPage extends Adw.PreferencesPage {
     }
 
     #setPopupDetails(layout : PopupLayout, details : string[]) : void {
-        const key = layout === PopupLayout.Classic ? "classic-details-list" : "details-list";
-        this.#settings.set_value(key, writeGTypeAS(details));
+        this.#settings.set_value(detailsListKey(layout), writeGTypeAS(details));
         this.#settings.apply();
     }
 

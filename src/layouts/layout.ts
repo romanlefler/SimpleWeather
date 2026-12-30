@@ -20,6 +20,7 @@ import type { Extension } from "resource:///org/gnome/shell/extensions/extension
 import { Config, PopupLayout as PopupLayoutPreset } from "../config.js";
 import { Weather } from "../weather.js";
 import { ClassicLayout } from "./classic.js";
+import { CompactLayout } from "./compact.js";
 import { DefaultLayout } from "./defaultlayout.js";
 
 export interface PopupLayout {
@@ -40,5 +41,7 @@ export function createPopupLayout(preset : PopupLayoutPreset, args : PopupLayout
             return new DefaultLayout(args);
         case PopupLayoutPreset.Classic:
             return new ClassicLayout(args);
+        case PopupLayoutPreset.Compact:
+            return new CompactLayout(args);
     }
 }

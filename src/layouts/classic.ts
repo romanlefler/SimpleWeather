@@ -17,7 +17,6 @@
 
 import Clutter from "gi://Clutter";
 import St from "gi://St";
-import * as Main from "resource:///org/gnome/shell/ui/main.js";
 import { boxOrientation } from "../clutterutils.js";
 import { detailName, Details, displayDetail } from "../details.js";
 import { gettext as _g } from "../gettext.js";
@@ -26,23 +25,13 @@ import { theme } from "../theme.js";
 import type { Forecast, Weather } from "../weather.js";
 import { createWeatherIcon } from "./icons.js";
 import type { PopupLayout, PopupLayoutArgs } from "./layout.js";
+import { addChildren, usePrimaryTextColor } from "./shared.js";
 
 interface ForecastView {
     time : St.Label;
     icon : St.Icon;
     temperature : St.Label;
     summary : St.Label;
-}
-
-function addChildren(parent : Clutter.Actor, ...children : Clutter.Actor[]) {
-    children.forEach(child => parent.add_child(child));
-}
-
-function usePrimaryTextColor(config : PopupLayoutArgs["config"], label : St.Label) {
-    if(config.getTheme() !== "") return;
-
-    const color = Main.panel.get_theme_node().get_foreground_color();
-    label.style = `color: rgba(${color.red}, ${color.green}, ${color.blue}, ${color.alpha / 255})`;
 }
 
 function createForecastView(config : PopupLayoutArgs["config"]) {
