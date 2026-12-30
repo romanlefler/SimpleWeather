@@ -21,6 +21,7 @@ Consult the [gallery](./docs/gallery.md) for more screenshots.
 - View the current conditions in the top bar
 - Hourly and weekly forecasts
 - Configurable weather details, including rain chance, humidity, wind, and more
+- Handles no Internet gracefully and caches weather
 
 ### Locations
 
