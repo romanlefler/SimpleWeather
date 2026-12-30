@@ -18,11 +18,28 @@
 import GLib from "gi://GLib";
 import { Weather } from "./weather.js";
 import { Config } from "./config.js";
-import { Direction, DirectionUnits, Pressure, RainMeasurement, RainMeasurementUnits, RainRate, Speed, Temp } from "./units.js";
+import { Direction, DirectionUnits, Pressure, RainMeasurement, RainMeasurementUnits, RainRate, Speed, Temp, TempUnits } from "./units.js";
 import { sameDate } from "./utils.js";
 import { gettext as _g } from "./gettext.js"
 
 let locales : string[] | undefined;
+
+/**
+ * Converts a system locale like "en_US.UTF-8" to a JS locale like "en-US".
+ * @returns The JS locale, or null for C and POSIX which have no JS equivalent
+ */
+function systemLocaleToJs(k : string) : string | null {
+    // C and POSIX are not valid JS locales
+    if(strcaseeq(k, "C") || strcaseeq(k, "POSIX")) return null;
+    // handle something with an @ at the end
+    k = k.split("@")[0];
+    // "en.UTF-8" is valid system locale but in JS
+    // it is not
+    k = k.split(".")[0];
+    // "en_US" is system locale but JS locale should be "en-US"
+    // or Intl will throw
+    return k.replace("_", "-");
+}
 
 /**
  * Initializes locales for use in JavaScript.
@@ -34,17 +51,8 @@ export function initLocales() : string | undefined {
     const out : string[] = [ ];
     for(let i = 0; i < gLibLocales.length; i++) {
 
-        let k = gLibLocales[i];
-        // C and POSIX are not valid JS locales
-        if(strcaseeq(k, "C") || strcaseeq(k, "POSIX")) continue;
-        // handle something with an @ at the end
-        k = k.split("@")[0];
-        // "en.UTF-8" is valid system locale but in JS
-        // it is not
-        k = k.split(".")[0];
-        // "en_US" is system locale but JS locale should be "en-US"
-        // or Intl will throw
-        k = k.replace("_", "-");
+        const k = systemLocaleToJs(gLibLocales[i]);
+        if(k === null) continue;
 
         // Since we modified it a bunch, make sure we aren't duplicating
         if(out.includes(k)) continue;
@@ -100,9 +108,20 @@ export function getCountryCode(locale : string) : string | null {
     }
 }
 
+/**
+ * Gets the country code from a system locale like "en_US.UTF-8".
+ */
+export function getSystemLocaleCountryCode(locale : string) : string | null {
+    const jsLocale = systemLocaleToJs(locale);
+    return jsLocale === null ? null : getCountryCode(jsLocale);
+}
+
 export function displayTemp(t : Temp, cfg : Config) : string {
     const tempUnit = cfg.getTempUnit();
-    return `${Math.round(t.get(tempUnit))}\u00B0`;
+    const rounded = Math.round(t.get(tempUnit));
+    if(cfg.getSimplifyDegreeLabel()) return `${rounded}\u00B0`;
+    const unitLetter = tempUnit === TempUnits.Celsius ? "C" : "F";
+    return `${rounded}\u00B0${unitLetter}`;
 }
 
 export function displayTime(d : Date, cfg : Config, showAmPm : boolean = true) : string {

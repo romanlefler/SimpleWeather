@@ -18,7 +18,7 @@
 import Clutter from "gi://Clutter";
 import Gio from "gi://Gio";
 import St from "gi://St";
-import { ExtensionMetadata } from "resource:///org/gnome/shell/extensions/extension.js";
+import type { Extension } from "resource:///org/gnome/shell/extensions/extension.js";
 import * as PopupMenu from "resource:///org/gnome/shell/ui/popupMenu.js";
 import { Config, PopupLayout as PopupLayoutPreset } from "./config.js";
 import { gettext as _g } from "./gettext.js";
@@ -26,6 +26,7 @@ import {
     PopupLayout,
     createPopupLayout
 } from "./layouts/layout.js";
+import { watchWeatherIconTheme } from "./layouts/icons.js";
 import { boxOrientation, setPointer } from "./clutterutils.js";
 import { theme, themeInitAll } from "./theme.js";
 import { Weather } from "./weather.js";
@@ -34,14 +35,15 @@ function providerUrl(providerName : string) : string | null {
     const urls : Record<string, string> = {
         "Open-Meteo": "https://open-meteo.com/",
         "OpenWeatherMap 3.0": "https://openweathermap.org/",
-        "QWeather": "https://www.qweather.com/"
+        "QWeather": "https://www.qweather.com/",
+        "NWS": "https://www.weather.gov/"
     };
     return urls[providerName] ?? null;
 }
 
 export interface PopupCtorArgs {
     config : Config;
-    metadata : ExtensionMetadata;
+    metadata : Extension["metadata"];
     openPreferences : () => void;
     menu : PopupMenu.PopupMenu;
     settings : Gio.Settings;
@@ -59,12 +61,14 @@ export class Popup {
     readonly #layoutItem : PopupMenu.PopupBaseMenuItem;
     readonly #footerItem : PopupMenu.PopupBaseMenuItem;
     readonly #menuBox : St.BoxLayout;
+    readonly #disconnectIconTheme : () => void;
 
     #layout : PopupLayout;
     #layoutPreset : PopupLayoutPreset;
     #cachedWeather? : Weather;
     #err : string | null = null;
     #providerUrl : string | null = null;
+    #destroyed : boolean = false;
 
     constructor(args : PopupCtorArgs) {
         this.#args = args;
@@ -183,6 +187,9 @@ export class Popup {
         this.#menuBox = args.menu.box;
         args.menu.addMenuItem(this.#layoutItem);
         args.menu.addMenuItem(this.#footerItem);
+        this.#disconnectIconTheme = watchWeatherIconTheme(() => {
+            if(this.#cachedWeather) this.#layout.updateGui(this.#cachedWeather);
+        });
     }
 
     get layoutPreset() : PopupLayoutPreset {
@@ -194,8 +201,11 @@ export class Popup {
      * remain mounted and retain their state.
      */
     setLayout(preset : PopupLayoutPreset) {
-        if(preset === this.#layoutPreset) return;
+        if(this.#destroyed || preset === this.#layoutPreset) return;
+        this.#replaceLayout(preset);
+    }
 
+    #replaceLayout(preset : PopupLayoutPreset) {
         this.#layoutItem.actor.remove_child(this.#layout.actor);
         this.#layout.destroy();
         this.#layoutPreset = preset;
@@ -204,14 +214,19 @@ export class Popup {
         const themeName = this.#args.config.getTheme();
         if(themeName) themeInitAll(this.#layout.actor, themeName);
         if(this.#cachedWeather) this.#layout.updateGui(this.#cachedWeather);
+        else this.#layout.setError(this.#err);
     }
 
     setError(message : string | null) {
+        if(this.#destroyed) return;
         this.#err = message;
+        if(!this.#cachedWeather) this.#layout.setError(message);
     }
 
     updateGui(weather : Weather | undefined) {
+        if(this.#destroyed) return;
         if(!weather) {
+            if(this.#cachedWeather) this.#clearWeather();
             this.#displayError();
             return;
         }
@@ -239,7 +254,9 @@ export class Popup {
         this.#setRefreshStatus(false);
     }
 
-    destroy(_menu : PopupMenu.PopupMenu) {
+    destroy() {
+        this.#destroyed = true;
+        this.#disconnectIconTheme();
         this.#layout.destroy();
         this.#layoutItem.destroy();
         this.#footerItem.destroy();
@@ -268,6 +285,8 @@ export class Popup {
     }
 
     #setRefreshStatus(fetching : boolean) {
+        // A refresh may finish after the popup is destroyed.
+        if(this.#destroyed) return;
         const opacity = fetching ? 127 : 255;
         this.#placeBtn.reactive = !fetching;
         this.#placeBtn.opacity = opacity;
@@ -281,6 +300,12 @@ export class Popup {
         this.#setRefreshStatus(true);
         this.setError(null);
         this.#args.refreshWeather().finally(() => this.#setRefreshStatus(false));
+    }
+
+    #clearWeather() {
+        this.#menuBox.remove_style_class_name(`swa-${this.#cachedWeather!.condit}`);
+        this.#cachedWeather = undefined;
+        this.#replaceLayout(this.#layoutPreset);
     }
 
     #displayError(showProviderCredit = false) {

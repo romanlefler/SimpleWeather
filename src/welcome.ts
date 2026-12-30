@@ -25,6 +25,48 @@ import { ModalDialog } from "resource:///org/gnome/shell/ui/modalDialog.js";
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { boxOrientation } from "./clutterutils.js";
 
+/** Dismisses the dialog being shown, if any. */
+let dismissShownDialog : (() => void) | null = null;
+
+/**
+ * Opens the dialog and waits for one of its buttons to be clicked.
+ * @param buttons Each button and the result for clicking it.
+ * @param dismissedResult The result if it's closed by {@link closeDialogs} instead.
+ */
+function chooseFromDialog<T>(
+    dialog : ModalDialog,
+    buttons : [ St.Button, T ][],
+    dismissedResult : T
+) : Promise<T> {
+    return new Promise<T>(resolve => {
+        let done = false;
+        const finish = (result : T) => {
+            if(done) return;
+            done = true;
+            if(dismissShownDialog === dismiss) dismissShownDialog = null;
+            // Unlike destroying it, closing ends the dialog's modal grab
+            dialog.close();
+            resolve(result);
+        };
+        const dismiss = () => finish(dismissedResult);
+
+        for(const [ button, result ] of buttons) {
+            button.connect("clicked", () => finish(result));
+        }
+        dismissShownDialog?.();
+        dismissShownDialog = dismiss;
+        dialog.open();
+    });
+}
+
+/**
+ * Closes the dialog being shown, like when the extension is disabled
+ * during first-time setup.
+ */
+export function closeDialogs() : void {
+    dismissShownDialog?.();
+}
+
 function paragraph(text : string, ...formatArgs : string[]) : St.Label {
     const label = new St.Label({
         text: text.format(...formatArgs),
@@ -118,18 +160,11 @@ class WelcomeDialog extends ModalDialog {
         this.#okay = okay;
     }
 
+    /**
+     * @returns True if the user clicked OK, false if they clicked Abort or it was dismissed.
+     */
     choose() : Promise<boolean> {
-        return new Promise<boolean>((resolve, reject) => {
-            this.#abort.connect("clicked", () => {
-                this.close();
-                resolve(false);
-            });
-            this.#okay.connect("clicked", () => {
-                this.close();
-                resolve(true);
-            });
-            this.open();
-        });
+        return chooseFromDialog(this, [ [ this.#abort, false ], [ this.#okay, true ] ], false);
     }
 }
 
@@ -200,18 +235,16 @@ class ManualConfigDialog extends ModalDialog {
         this.#okay = okay;
     }
 
-    choose() : Promise<void> {
-        return new Promise<void>((resolve) => {
-            this.#okay.connect("clicked", () => {
-                this.close();
-                resolve();
-            });
-            this.open();
-        });
+    /**
+     * @returns True if the user clicked OK, false if it was dismissed.
+     */
+    choose() : Promise<boolean> {
+        return chooseFromDialog(this, [ [ this.#okay, true ] ], false);
     }
 }
 
 export async function showManualConfig(openPrefs : () => void) : Promise<void> {
     const dialog = new ManualConfigDialog();
-    return dialog.choose().then(() => openPrefs());
+    // Preferences shouldn't open by itself when the dialog is dismissed
+    if(await dialog.choose()) openPrefs();
 }

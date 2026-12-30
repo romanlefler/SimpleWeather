@@ -71,6 +71,18 @@ export class NoLocServiceError extends FriendlyError {
 
 }
 
+/**
+ * Thrown when Geoclue doesn't find a location in time.
+ */
+export class LocationTimeoutError extends NoLocServiceError {
+
+    constructor(msg? : string) {
+        super(msg);
+        this.name = "LocationTimeoutError";
+    }
+
+}
+
 export class AutoConfigFailError extends Error {
     constructor(msg? : string) {
         super(msg ?? "Automatic configuration failed.");
@@ -78,16 +90,40 @@ export class AutoConfigFailError extends Error {
     }
 }
 
+export const SERVICE_DOWN_CODES : readonly number[] = Object.freeze([ 408, 500, 502, 503, 504 ]);
+
 export class ServiceStatusError extends FriendlyError {
     #code : number;
 
     constructor(code : number) {
-        super("Got ${code} (Service is temporarily down.)");
+        super(`Got ${code} (Service is temporarily down.)`);
         this.#code = code;
         this.name = "Provider502Error";
     }
 
     transl(gettext : ((s : string) => string)) : string {
         return gettext("Service down (%s)").format(this.#code.toString());
+    }
+}
+
+export abstract class UnsupportedLocationError extends FriendlyError {
+    protected readonly providerName : string;
+
+    constructor(providerName : string, msg? : string) {
+        super(msg ?? `${providerName} doesn't cover this location.`);
+        this.name = "UnsupportedLocationError";
+        this.providerName = providerName;
+    }
+}
+
+export class OutsideUsError extends UnsupportedLocationError {
+
+    constructor(providerName : string) {
+        super(providerName, `${providerName} only covers the US.`);
+        this.name = "OutsideUsError";
+    }
+
+    transl(gettext : ((s : string) => string)) : string {
+        return gettext("%s Only Covers the US").format(this.providerName);
     }
 }

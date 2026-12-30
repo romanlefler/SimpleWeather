@@ -17,7 +17,7 @@
 
 import { IDetails } from "./details.js";
 import { Location } from "./location.js";
-import { Direction, Percentage, Pressure, RainMeasurement, RainRate, Speed, SpeedAndDir, Temp, GettextKey, Countdown } from "./units.js";
+import { AirQuality, Direction, Percentage, Pressure, RainMeasurement, RainRate, Speed, SpeedAndDir, Temp, GettextKey, Countdown } from "./units.js";
 
 export interface Weather extends IDetails {
 
@@ -43,19 +43,21 @@ export interface Weather extends IDetails {
 
     feelsLike : Temp;
 
-    wind : Speed;
+    wind : Speed | null;
 
-    gusts : Speed;
+    gusts : Speed | null;
 
-    windDir : Direction,
+    windDir : Direction | null,
 
-    humidity: Percentage;
+    humidity: Percentage | null;
 
-    pressure : Pressure;
+    pressure : Pressure | null;
 
-    uvIndex : number;
+    uvIndex : number | null;
 
-    precipitation : RainMeasurement;
+    airQuality : AirQuality | null;
+
+    precipitation : RainMeasurement | null;
 
     precipForecast? : PrecipitationForecast;
 
@@ -63,9 +65,9 @@ export interface Weather extends IDetails {
 
     loc : Location;
 
-    windSpeedAndDir : SpeedAndDir;
+    windSpeedAndDir : SpeedAndDir | null;
 
-    cloudCover : Percentage;
+    cloudCover : Percentage | null;
 
     conditionText : GettextKey;
 

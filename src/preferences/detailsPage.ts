@@ -23,9 +23,9 @@ import Adw from "gi://Adw";
 import { gettext as _g } from "../gettext.js";
 import { detailName, Details, displayDetail } from "../details.js";
 import { Condition, Weather, gettextCondit } from "../weather.js";
-import { Direction, Percentage, Pressure, RainMeasurement, Speed, SpeedAndDir, Temp, Countdown } from "../units.js";
+import { AirQuality, Direction, Percentage, Pressure, RainMeasurement, Speed, SpeedAndDir, Temp, Countdown } from "../units.js";
 import { Location } from "../location.js";
-import { Config, PopupLayout, writeGTypeAS } from "../config.js";
+import { Config, detailsListKey, PopupLayout, writeGTypeAS } from "../config.js";
 
 function fromTime(hr : number, day : Date | null = null) : Date {
     if(day === null) day = new Date();
@@ -55,6 +55,7 @@ const MOCK_WEATHER : Weather = {
     humidity: new Percentage(87),
     pressure: new Pressure(24),
     uvIndex: 7,
+    airQuality: new AirQuality({ pm2_5: 8 }),
     precipitation: new RainMeasurement(0.0),
     providerName: "Open-Meteo",
     loc: Location.newCoords("Dallas", 32.7792, -96.8089),
@@ -77,6 +78,7 @@ const DEFAULT_LAYOUT_DETAILS = [
     Details.SUNSET,
     Details.CLOUD_COVER,
     Details.SUN_EVENT_COUNTDOWN,
+    Details.AIR_QUALITY,
     Details.CONDITION_TEXT
 ];
 
@@ -92,9 +94,33 @@ const CLASSIC_LAYOUT_DETAILS = [
     Details.SUNSET,
     Details.CLOUD_COVER,
     Details.SUN_EVENT_COUNTDOWN,
+    Details.AIR_QUALITY,
     Details.TEMP,
     Details.CONDITION_TEXT
 ];
+
+const COMPACT_LAYOUT_DETAILS = [
+    Details.FEELS_LIKE,
+    Details.PRECIPITATION,
+    Details.WIND_SPEED_AND_DIR,
+    Details.HUMIDITY,
+    Details.UV_INDEX,
+    Details.AIR_QUALITY,
+    Details.SUNRISE,
+    Details.SUNSET,
+    Details.SUN_EVENT_COUNTDOWN,
+    Details.GUSTS,
+    Details.PRESSURE,
+    Details.CLOUD_COVER,
+    Details.TEMP,
+    Details.CONDITION_TEXT
+];
+
+const LAYOUT_DETAILS_ORDER : Record<PopupLayout, Details[]> = {
+    [PopupLayout.Default]: DEFAULT_LAYOUT_DETAILS,
+    [PopupLayout.Classic]: CLASSIC_LAYOUT_DETAILS,
+    [PopupLayout.Compact]: COMPACT_LAYOUT_DETAILS
+};
 
 export class DetailsPage extends Adw.PreferencesPage {
 
@@ -104,7 +130,7 @@ export class DetailsPage extends Adw.PreferencesPage {
     #clickedWidget? : Gtk.Widget;
 
     static {
-        GObject.registerClass(this);
+        GObject.registerClass({ GTypeName: "SimpleWeatherDetailsPage" }, this);
     }
 
     constructor(settings : Gio.Settings) {
@@ -144,7 +170,8 @@ export class DetailsPage extends Adw.PreferencesPage {
 
         const popupLayoutModel = new Gtk.StringList({ strings: [
             _g("Default"),
-            _g("Classic")
+            _g("Classic"),
+            _g("Compact")
         ]});
         const popupLayoutRow = new Adw.ComboRow({
             title: _g("Layout"),
@@ -215,8 +242,8 @@ export class DetailsPage extends Adw.PreferencesPage {
             dropTarget.connect("drop", (_s, value, _x, _y) => {
                 // The types here for value are wrong, it is just a JS string
                 if(typeof value !== "string") throw new Error("Drop received unknown type.");
-                if(!Object.values(Details).includes(value)) return false;
-                const deet = value as Details;
+                const deet = Object.values(Details).find(detail => detail === value);
+                if(deet === undefined) return false;
                 this.#setDetail(selLabel, i, deet);
                 return true;
             });
@@ -270,9 +297,7 @@ export class DetailsPage extends Adw.PreferencesPage {
             if(count < details.length) {
                 details.length = count;
             } else {
-                const orderedDetails = layout === PopupLayout.Classic
-                    ? CLASSIC_LAYOUT_DETAILS
-                    : DEFAULT_LAYOUT_DETAILS;
+                const orderedDetails = LAYOUT_DETAILS_ORDER[layout];
                 const previousCount = details.length;
                 details.length = count;
                 for(let i = previousCount; i < count; i++) {
@@ -380,8 +405,22 @@ export class DetailsPage extends Adw.PreferencesPage {
         showIconRow.connect("notify::active", () => {
             settings.set_boolean("show-panel-icon", showIconRow.active);
             settings.apply();
+            iconPositionRow.sensitive = showIconRow.active;
         });
         panelGroup.add(showIconRow);
+
+        // Order matches PanelIconPosition
+        const iconPositionRow = new Adw.ComboRow({
+            title: _g("Condition Icon Position"),
+            model: Gtk.StringList.new([ _g("After Text"), _g("Before Text") ]),
+            selected: settings.get_enum("panel-icon-position"),
+            sensitive: settings.get_boolean("show-panel-icon")
+        });
+        iconPositionRow.connect("notify::selected", (w : Adw.ComboRow) => {
+            settings.set_enum("panel-icon-position", w.selected);
+            settings.apply();
+        });
+        panelGroup.add(iconPositionRow);
 
         const showSunTimeRow = new Adw.SwitchRow({
             title: _g("Show Sunrise/Sunset"),
@@ -422,8 +461,7 @@ export class DetailsPage extends Adw.PreferencesPage {
     }
 
     #setPopupDetails(layout : PopupLayout, details : string[]) : void {
-        const key = layout === PopupLayout.Classic ? "classic-details-list" : "details-list";
-        this.#settings.set_value(key, writeGTypeAS(details));
+        this.#settings.set_value(detailsListKey(layout), writeGTypeAS(details));
         this.#settings.apply();
     }
 

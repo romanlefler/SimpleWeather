@@ -1,36 +1,19 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import test from "node:test";
-import { runInNewContext } from "node:vm";
-import ts from "typescript";
+import { loadClutterUtils } from "./load-clutterutils.ts";
 
 type Widget = {
     connect(signal: string, callback: () => void): void;
     set_cursor_type?(cursor: number): void;
 };
 
-const source = readFileSync(new URL("../dist/build/clutterutils.js", import.meta.url), "utf8");
-const { outputText } = ts.transpileModule(source, {
-    compilerOptions: { module: ts.ModuleKind.CommonJS }
-});
-
-function loadSetPointer(Clutter: unknown, Meta: unknown, display: unknown) {
-    const gi: Record<string, unknown> = {
+async function loadSetPointer(Clutter: unknown, Meta: unknown, display: unknown) {
+    const { setPointer } = await loadClutterUtils({
         "gi://Clutter": Clutter,
         "gi://Meta": Meta,
         "gi://St": {}
-    };
-    const exports: { setPointer?: (widget: Widget) => void } = {};
-    runInNewContext(outputText, {
-        exports,
-        global: { display },
-        require(specifier: string) {
-            assert.ok(specifier in gi, `Unexpected import: ${specifier}`);
-            return { default: gi[specifier] };
-        }
-    });
-    assert.equal(typeof exports.setPointer, "function");
-    return exports.setPointer!;
+    }, display) as { setPointer: (widget: Widget) => void };
+    return setPointer;
 }
 
 // Cursor values from upstream Mutter src/meta/meta-enums.h for each version:
@@ -44,10 +27,10 @@ for(const [ version, Cursor, pointer ] of [
     [ 48, { DEFAULT: 2, POINTER: 5 }, 5 ],
     [ 49, { DEFAULT: 2, POINTER: 5 }, 5 ]
 ] as const) {
-    test(`pointer cursor enters and resets on GNOME ${version}`, () => {
+    test(`pointer cursor enters and resets on GNOME ${version}`, async () => {
         const cursors: number[] = [];
         const handlers = new Map<string, () => void>();
-        const setPointer = loadSetPointer({}, { Cursor }, {
+        const setPointer = await loadSetPointer({}, { Cursor }, {
             set_cursor(cursor: number) { cursors.push(cursor); }
         });
         setPointer({
@@ -64,9 +47,9 @@ for(const [ version, Cursor, pointer ] of [
     });
 }
 
-test("GNOME 50+ uses the actor pointer cursor without display event handlers", () => {
+test("GNOME 50+ uses the actor pointer cursor without display event handlers", async () => {
     const cursors: number[] = [];
-    const setPointer = loadSetPointer({ CursorType: { POINTER: 5 } }, {}, {
+    const setPointer = await loadSetPointer({ CursorType: { POINTER: 5 } }, {}, {
         set_cursor() { assert.fail("Actor cursors should not set the display cursor"); }
     });
     setPointer({

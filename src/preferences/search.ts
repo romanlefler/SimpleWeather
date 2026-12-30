@@ -209,7 +209,8 @@ function showNoInternetDialog(parent : Gtk.Window) {
 
 function setupListFactory(addBtn : Gtk.Button) : Gtk.SignalListItemFactory {
     const f = new Gtk.SignalListItemFactory();
-    f.connect("setup", (_, item : Gtk.ListItem) => {
+    f.connect("setup", (_, object) => {
+        const item = object as Gtk.ListItem;
         const label = new Gtk.Label({
             margin_top: 5,
             margin_bottom: 5
@@ -225,7 +226,8 @@ function setupListFactory(addBtn : Gtk.Button) : Gtk.SignalListItemFactory {
         });
         label.add_controller(dblClick);
     });
-    f.connect("bind", (_, item : Gtk.ListItem) => {
+    f.connect("bind", (_, object) => {
+        const item = object as Gtk.ListItem;
         const label = item.get_child() as Gtk.Label;
         const val = item.get_item() as GObject.Value;
         label.set_label(val.get_string()!);

@@ -15,25 +15,30 @@
     along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-import GLib from "gi://GLib";
 import Gio from "gi://Gio";
 import { UnitPreset, writeGTypeAS, SearchProvider } from "./config.js";
 import { getMyLocation, MyLocResult } from "./myLocation.js";
 import { Location } from "./location.js";
 import { gettext as _g } from "./gettext.js"
-import { getLocales, getCountryCode } from "./lang.js"
+import { getLocales, getCountryCode, getSystemLocaleCountryCode } from "./lang.js"
 import { AutoConfigFailError } from "./errors.js"
 
-// Denmark, Finland, Sweden, Norway, Iceland, Faroe Islands, Greenland
-const NORDIC : string[] = [ "DK", "FI", "SE", "NO", "IS", "FO", "GL" ];
-
-// If we have to just guess a city based off of locale here's gonna be our defaults
-const US_COORDS : MyLocResult = { lat: 40.7834, lon: -73.9662, city: "New York", country: "US" };
-const UK_COORDS : MyLocResult = { lat: 51.51279, lon: -0.09184, city: "London", country: "UK" };
-const NORDIC_COORDS : MyLocResult = { lat: 59.3326, lon: 18.0649, city: "Stockholm", country: "Sverige" };
-const METRIC_COORDS : MyLocResult = { lat: 52.52001, lon: 13.40495, city: "Berlin", country: "Deutschland" };
-// Beijing, China:
-const CHINA_COORDS: MyLocResult = { lat: 39.9042, lon: 116.4074, city: "\u5317\u4eac", country: "\u4e2d\u56fd" };
+// United States, Puerto Rico, Guam, U.S. Virgin Islands, American Samoa,
+// Northern Mariana Islands, U.S. Minor Outlying Islands, Palau, Micronesia,
+// Marshall Islands, Liberia, Bahamas, Belize, Cayman Islands
+const US_UNITS : string[] = [
+    "US", "PR", "GU", "VI", "AS", "MP", "UM", "PW", "FM", "MH", "LR", "BS", "BZ", "KY"
+];
+// Countries whose weather services give wind in m/s:
+// Denmark, Finland, Sweden, Norway, Iceland, Faroe Islands, Greenland, Åland,
+// Svalbard and Jan Mayen, Estonia, Latvia, Lithuania, Russia, Belarus, Ukraine,
+// Moldova, Kazakhstan, Uzbekistan, Azerbaijan, Czechia, Slovakia, Serbia,
+// Japan, South Korea
+const NORDIC : string[] = [
+    "DK", "FI", "SE", "NO", "IS", "FO", "GL", "AX", "SJ",
+    "EE", "LV", "LT", "RU", "BY", "UA", "MD", "KZ", "UZ", "AZ",
+    "CZ", "SK", "RS", "JP", "KR"
+];
 
 async function readFileAsync(path : string) : Promise<string | null> {
 
@@ -58,6 +63,14 @@ async function readFileAsync(path : string) : Promise<string | null> {
 }
 
 /**
+ * SMBIOS chassis types for computers that stay in one place.
+ * 3 Desktop, 4 Low Profile Desktop, 5 Pizza Box, 6 Mini Tower, 7 Tower,
+ * 13 All in One, 15 Space-saving, 16 Lunch Box, 24 Sealed-case PC,
+ * 35 Mini PC, 36 Stick PC
+ */
+const DESKTOP_CHASSIS_TYPES = [ 3, 4, 5, 6, 7, 13, 15, 16, 24, 35, 36 ];
+
+/**
  * Tests if this computer is a desktop.
  * @returns True if a desktop, otherwise false if not or unknown.
  */
@@ -66,8 +79,42 @@ async function isDesktop() : Promise<boolean> {
     // Return false if file read failed
     if(!str) return false;
 
-    // Chassis 3 = desktop
-    return str === "3\n";
+    return DESKTOP_CHASSIS_TYPES.includes(parseInt(str, 10));
+}
+
+function normalizeCountryCode(cc : string | null) : string | null {
+    if(!cc) return null;
+    cc = cc.toUpperCase();
+    return cc === "UK" ? "GB" : cc;
+}
+
+/**
+ * Gets the country of the Formats region in GNOME Settings.
+ * @returns The country code, or null if the user never set a region
+ */
+function getFormatsCountryCode() : string | null {
+    const schema = Gio.SettingsSchemaSource.get_default()?.lookup("org.gnome.system.locale", true);
+    if(!schema?.has_key("region")) return null;
+    const region = new Gio.Settings({ settings_schema: schema }).get_string("region");
+    return region ? normalizeCountryCode(getSystemLocaleCountryCode(region)) : null;
+}
+
+/**
+ * Gets the country of the first system locale that has one, like en_US.
+ */
+function getLocaleCountryCode() : string | null {
+    for(const l of getLocales() ?? [ ]) {
+        const cc = getCountryCode(l);
+        if(cc) return normalizeCountryCode(cc);
+    }
+    return null;
+}
+
+function getUnitPreset(cc : string | null) : UnitPreset {
+    if(cc && US_UNITS.includes(cc)) return UnitPreset.US;
+    if(cc === "GB") return UnitPreset.UK;
+    if(cc && NORDIC.includes(cc)) return UnitPreset.Nordic;
+    return UnitPreset.Metric;
 }
 
 /**
@@ -77,50 +124,31 @@ async function isDesktop() : Promise<boolean> {
 export async function setFirstTimeConfig(settings : Gio.Settings) {
 
     let myLoc : MyLocResult | null = null;
-    let cc : string | null = null;
     try {
         myLoc = await getMyLocation();
-        cc = myLoc.country;
-        if(cc === "UK") cc = "GB";
     } catch(e) {
-        console.log("SimpleWeather caught get my location error in autoconfig.");
-        // Otherwise let's guess country based on locale
-        // Basically we hope we see a locale like en_US and extract the country code
-        const locales = getLocales();
-        if(!locales) throw new AutoConfigFailError();
-        for(let l of locales) {
-            cc = getCountryCode(l);
-            if(cc) break;
-        }
-        if(!cc) throw new AutoConfigFailError();
+        console.log(`SimpleWeather caught get my location error in autoconfig: ${e}`);
     }
+    // Some providers succeed but don't know the country
+    const ipCc = normalizeCountryCode(myLoc?.country ?? null);
+    const formatsCc = getFormatsCountryCode();
+    const localeCc = getLocaleCountryCode();
 
-    if(cc === "US") {
-        settings.set_enum("unit-preset", UnitPreset.US);
-        if(!myLoc) myLoc = US_COORDS;
-    }
-    else if(cc === "GB") {
-        settings.set_enum("unit-preset", UnitPreset.UK);
-        if(!myLoc) myLoc = UK_COORDS;
-    }
-    else if(cc && NORDIC.includes(cc)) {
-        settings.set_enum("unit-preset", UnitPreset.Nordic);
-        if(!myLoc) myLoc = NORDIC_COORDS;
-    }
-    else if(cc === "CN") {
+    // The Formats region is set on purpose so it's the best sign of which units
+    // the user wants, but the IP is the best sign of where the computer is
+    const unitsCc = formatsCc ?? ipCc ?? localeCc;
+    const whereCc = ipCc ?? localeCc ?? formatsCc;
+    if(!myLoc && !whereCc) throw new AutoConfigFailError();
+
+    settings.set_enum("unit-preset", getUnitPreset(unitsCc));
+    if(whereCc === "CN") {
         // Nominatim/OpenStreetMap are blocked by China's GFW
         // Note that Hong Kong and Taiwan are not subject to the GFW
-        settings.set_enum("unit-preset", UnitPreset.Metric);
         settings.set_enum("search-provider", SearchProvider.OpenMeteo);
-        if(!myLoc) myLoc = CHINA_COORDS;
     }
-    else {
-        settings.set_enum("unit-preset", UnitPreset.Metric);
-        if(!myLoc) myLoc = METRIC_COORDS;
-    }
-
-    // If it isn't a laptop then set your location once and never query the server again
-    if(await isDesktop()) {
+    // If it isn't a laptop then set your location once and never query the server again,
+    // but if the location couldn't be found leave it on My Location so it tries again later
+    if(myLoc && await isDesktop()) {
         const loc = Location.newCoords(myLoc.city ?? _g("Unnamed Location"), myLoc.lat, myLoc.lon);
         const strArr = [ loc.toString() ];
         settings.set_value("locations", writeGTypeAS(strArr));

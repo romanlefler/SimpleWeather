@@ -1,0 +1,984 @@
+# Croatian translations for simple-weather@romanlefler package.
+# Copyright (C) 2026 AnduinOS Croatian translation contributors.
+# This file is distributed under the same license as the simple-weather@romanlefler package.
+# Croatian translations by AnduinOS translation contributors.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: simple-weather@romanlefler 12\n"
+"Report-Msgid-Bugs-To: simpleweather-gnome@proton.me\n"
+"POT-Creation-Date: 2026-12-29 18:40-0600\n"
+"PO-Revision-Date: 2026-11-21 19:42+0100\n"
+"Last-Translator: AnduinOS Croatian translation contributors\n"
+"Language-Team: Croatian\n"
+"Language: hr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: src/autoConfig.ts:152
+msgid "Unnamed Location"
+msgstr "Neimenovana lokacija"
+
+#: src/details.ts:61 src/preferences/generalPage.ts:99
+msgid "Temperature"
+msgstr "Temperatura"
+
+#: src/details.ts:62
+msgid "Condition"
+msgstr "Vremenske prilike"
+
+#: src/details.ts:63
+msgid "Feels Like"
+msgstr "Osjećaj temperature"
+
+#: src/details.ts:64
+msgid "Wind"
+msgstr "Vjetar"
+
+#: src/details.ts:65
+msgid "Humidity"
+msgstr "Vlažnost"
+
+#: src/details.ts:66
+msgid "Gusts"
+msgstr "Udari vjetra"
+
+#: src/details.ts:67
+msgid "UV High"
+msgstr "UV indeks"
+
+#: src/details.ts:68 src/preferences/generalPage.ts:127
+msgid "Pressure"
+msgstr "Tlak"
+
+#: src/details.ts:69
+msgid "Precipitation"
+msgstr "Oborine"
+
+#: src/details.ts:70
+msgid "Sunrise"
+msgstr "Izlazak sunca"
+
+#: src/details.ts:71
+msgid "Sunset"
+msgstr "Zalazak sunca"
+
+#: src/details.ts:72
+msgid "Cloud Cover"
+msgstr "Naoblaka"
+
+#: src/details.ts:73
+msgid "Sun Countdown"
+msgstr "Odbrojavanje do izlaska/zalaska sunca"
+
+#: src/details.ts:74 src/preferences/generalPage.ts:169
+msgid "Air Quality"
+msgstr ""
+
+#: src/details.ts:79 src/layouts/classic.ts:234 src/layouts/compact.ts:178
+#: src/layouts/defaultlayout.ts:343
+msgid "Invalid"
+msgstr "Neispravno"
+
+#: src/errors.ts:57
+#, javascript-format
+msgid "%s requires an API key and host."
+msgstr "%s zahtijeva API ključ i poslužitelj."
+
+#: src/errors.ts:69 src/preferences/generalPage.ts:425
+msgid "Location unavailable or permission not granted."
+msgstr "Lokacija nije dostupna ili nije odobren pristup."
+
+#: src/errors.ts:105
+#, javascript-format
+msgid "Service down (%s)"
+msgstr "Usluga nije dostupna (%s)"
+
+#: src/errors.ts:127
+#, javascript-format
+msgid "%s Only Covers the US"
+msgstr ""
+
+#: src/extension.ts:439
+msgid "Error!"
+msgstr ""
+
+#: src/extension.ts:465 src/preferences/generalPage.ts:853
+#: src/preferences/search.ts:205
+msgid "No Internet"
+msgstr "Nema internetske veze"
+
+#: src/extension.ts:471 src/preferences/generalPage.ts:822
+msgid "Unknown Error"
+msgstr "Nepoznata pogreška"
+
+#: src/lang.ts:145 src/layouts/defaultlayout.ts:267
+msgid "Today"
+msgstr "Danas"
+
+#: src/lang.ts:148
+msgid "Monday"
+msgstr "ponedjeljak"
+
+#: src/lang.ts:148
+msgid "Sunday"
+msgstr "nedjelja"
+
+#: src/lang.ts:148
+msgid "Tuesday"
+msgstr "utorak"
+
+#: src/lang.ts:148
+msgid "Wednesday"
+msgstr "srijeda"
+
+#: src/lang.ts:149
+msgid "Friday"
+msgstr "petak"
+
+#: src/lang.ts:149
+msgid "Saturday"
+msgstr "subota"
+
+#: src/lang.ts:149
+msgid "Thursday"
+msgstr "četvrtak"
+
+#: src/layouts/defaultlayout.ts:328
+#, javascript-format
+msgid "H: %s"
+msgstr "Maks.: %s"
+
+#: src/layouts/defaultlayout.ts:329
+#, javascript-format
+msgid "L: %s"
+msgstr "Min.: %s"
+
+#: src/location.ts:64 src/location.ts:74 src/preferences/generalPage.ts:354
+msgid "My Location"
+msgstr "Moja lokacija"
+
+#: src/location.ts:93
+#, javascript-format
+msgid "%f°N"
+msgstr "%f°N"
+
+#: src/location.ts:93
+#, javascript-format
+msgid "%f°S"
+msgstr "%f°S"
+
+#: src/location.ts:94
+#, javascript-format
+msgid "%f°E"
+msgstr "%f°E"
+
+#: src/location.ts:94
+#, javascript-format
+msgid "%f°W"
+msgstr "%f°W"
+
+#: src/popup.ts:84
+msgid "Weather Data"
+msgstr "Podaci o vremenu"
+
+#: src/popup.ts:135
+msgid "Refresh"
+msgstr "Osvježi"
+
+#: src/popup.ts:171 src/preferences/aboutPage.ts:90
+msgid "Settings"
+msgstr "Postavke"
+
+#: src/popup.ts:317
+msgid "Retry"
+msgstr "Pokušaj ponovno"
+
+#: src/preferences/aboutPage.ts:48
+msgid "About"
+msgstr "O ekstenziji"
+
+#: src/preferences/aboutPage.ts:59
+msgid "GitHub Repository"
+msgstr "GitHub repozitorij"
+
+#: src/preferences/aboutPage.ts:61
+msgid "Support Me"
+msgstr "Podržite me"
+
+#: src/preferences/aboutPage.ts:70
+msgid "SimpleWeather Version"
+msgstr "Verzija Simple Weathera"
+
+#: src/preferences/aboutPage.ts:73
+msgid "Unknown"
+msgstr "Nepoznato"
+
+#: src/preferences/aboutPage.ts:81
+msgid "Git Hash"
+msgstr "Git hash"
+
+#: src/preferences/aboutPage.ts:93
+msgid "Copy"
+msgstr "Kopiraj"
+
+#: src/preferences/aboutPage.ts:118
+msgid "Copied settings JSON to clipboard."
+msgstr "JSON postavki kopiran je u međuspremnik."
+
+#: src/preferences/aboutPage.ts:132
+#, javascript-format
+msgid "Contributions and translations are welcome! Read how on %s."
+msgstr "Doprinosi i prijevodi su dobrodošli! Saznajte kako na %s."
+
+#: src/preferences/aboutPage.ts:135
+#, javascript-format
+msgid "If you like this extension, consider starring it on %s."
+msgstr "Ako vam se sviđa ova ekstenzija, označite je zvjezdicom na %s."
+
+#: src/preferences/aboutPage.ts:138
+msgid "here"
+msgstr "ovdje"
+
+#: src/preferences/aboutPage.ts:140
+#, javascript-format
+msgid "Report bugs or request new features %s."
+msgstr "Prijavite pogreške ili predložite nove značajke %s."
+
+#: src/preferences/aboutPage.ts:144 src/preferences/aboutPage.ts:154
+msgid "Credits"
+msgstr "Zasluge"
+
+#: src/preferences/detailsPage.ts:139
+msgid "Details"
+msgstr "Pojedinosti"
+
+#: src/preferences/detailsPage.ts:146
+msgid "Pop-Up"
+msgstr "Skočni prozor"
+
+#: src/preferences/detailsPage.ts:155 src/preferences/generalPage.ts:362
+msgid "System"
+msgstr "Sustav"
+
+#: src/preferences/detailsPage.ts:156
+msgid "Light"
+msgstr "Svijetla"
+
+#: src/preferences/detailsPage.ts:157
+msgid "Afterdark"
+msgstr "Nakon mraka"
+
+#: src/preferences/detailsPage.ts:158
+msgid "Immersive"
+msgstr "Imerzivna"
+
+#: src/preferences/detailsPage.ts:161
+msgid "Theme"
+msgstr "Tema"
+
+#: src/preferences/detailsPage.ts:172
+msgid "Default"
+msgstr "Zadani"
+
+#: src/preferences/detailsPage.ts:173
+msgid "Classic"
+msgstr "Klasični"
+
+#: src/preferences/detailsPage.ts:174
+msgid "Compact"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:177
+msgid "Layout"
+msgstr "Raspored"
+
+#: src/preferences/detailsPage.ts:188
+msgid "Highlight Detail Values"
+msgstr "Istakni vrijednosti pojedinosti"
+
+#: src/preferences/detailsPage.ts:203
+msgid "Featured Details"
+msgstr "Odabrane pojedinosti"
+
+#: src/preferences/detailsPage.ts:204
+msgid "Drag-and-drop from bottom to configure the pop-up"
+msgstr "Povucite stavke s dna da biste prilagodili skočni prozor"
+
+#: src/preferences/detailsPage.ts:211
+msgid "Number of Details"
+msgstr "Broj pojedinosti"
+
+#: src/preferences/detailsPage.ts:357 src/preferences/generalPage.ts:494
+msgid "Panel"
+msgstr "Traka"
+
+#: src/preferences/detailsPage.ts:360
+msgid "None"
+msgstr "Ništa"
+
+#: src/preferences/detailsPage.ts:372
+msgid "Panel Detail"
+msgstr "Pojedinost na traci"
+
+#: src/preferences/detailsPage.ts:390
+msgid "Secondary Panel Detail"
+msgstr "Druga pojedinost na traci"
+
+#: src/preferences/detailsPage.ts:402
+msgid "Show Condition Icon"
+msgstr "Prikaži ikonu vremenske prilike"
+
+#: src/preferences/detailsPage.ts:414
+msgid "Condition Icon Position"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:415
+msgid "After Text"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:415
+msgid "Before Text"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:426
+msgid "Show Sunrise/Sunset"
+msgstr "Prikaži izlazak/zalazak sunca"
+
+#: src/preferences/detailsPage.ts:437
+msgid "Use Countdown for Sun"
+msgstr "Prikaži odbrojavanje do izlaska/zalaska sunca"
+
+#: src/preferences/editLocation.ts:33
+#, javascript-format
+msgid "Edit %s"
+msgstr "Uredi %s"
+
+#: src/preferences/editLocation.ts:33
+msgid "New Location"
+msgstr "Nova lokacija"
+
+#: src/preferences/editLocation.ts:41
+msgid "Name"
+msgstr "Naziv"
+
+#: src/preferences/editLocation.ts:69
+#, javascript-format
+msgid "%s (e.g. \"%s\")"
+msgstr "%s (npr. „%s”)"
+
+#: src/preferences/editLocation.ts:69
+msgid "Coordinates"
+msgstr "Koordinate"
+
+#: src/preferences/editLocation.ts:93
+msgid "Save"
+msgstr "Spremi"
+
+#: src/preferences/editLocation.ts:101
+#, javascript-format
+msgid "View in %s"
+msgstr "Prikaži u aplikaciji %s"
+
+#: src/preferences/editLocation.ts:102
+msgid "Open in Browser"
+msgstr "Otvori u pregledniku"
+
+#: src/preferences/editLocation.ts:105
+msgid "Open"
+msgstr "Otvori"
+
+#: src/preferences/editLocation.ts:137
+msgid "Name is required."
+msgstr "Naziv je obavezan."
+
+#: src/preferences/editLocation.ts:142
+msgid "Invalid coordinates entry."
+msgstr "Unesene koordinate nisu valjane."
+
+#: src/preferences/generalPage.ts:72 src/preferences/locationsPage.ts:177
+msgid "General"
+msgstr "Općenito"
+
+#: src/preferences/generalPage.ts:78 src/preferences/generalPage.ts:88
+msgid "Units"
+msgstr "Jedinice"
+
+#: src/preferences/generalPage.ts:79
+msgid "Configure units of measurement"
+msgstr "Postavite mjerne jedinice"
+
+#: src/preferences/generalPage.ts:83
+msgid "Custom"
+msgstr "Prilagođene"
+
+#: src/preferences/generalPage.ts:83
+msgid "Metric"
+msgstr "Metričke"
+
+#: src/preferences/generalPage.ts:83
+msgid "Metric (m/s)"
+msgstr "Nordijske"
+
+#: src/preferences/generalPage.ts:83
+msgid "UK"
+msgstr "Britanske"
+
+#: src/preferences/generalPage.ts:83
+msgid "US"
+msgstr "Američke"
+
+#: src/preferences/generalPage.ts:96
+msgid "Fahrenheit"
+msgstr "Fahrenheit"
+
+#: src/preferences/generalPage.ts:97
+msgid "Celsius"
+msgstr "Celzij"
+
+#: src/preferences/generalPage.ts:113
+msgid "Speed"
+msgstr "Brzina"
+
+#: src/preferences/generalPage.ts:141
+msgid "Rain Measurement"
+msgstr "Količina oborina"
+
+#: src/preferences/generalPage.ts:155
+msgid "Distance"
+msgstr "Udaljenost"
+
+#: src/preferences/generalPage.ts:166
+msgid "European AQI"
+msgstr ""
+
+#: src/preferences/generalPage.ts:166
+msgid "US AQI"
+msgstr ""
+
+#: src/preferences/generalPage.ts:197
+msgid "Arrows"
+msgstr ""
+
+#: src/preferences/generalPage.ts:197
+msgid "Degrees"
+msgstr "Stupnjevi"
+
+#: src/preferences/generalPage.ts:197
+msgid "Eight-Point Compass"
+msgstr "Osmerosmjerna kompasna ruža"
+
+#: src/preferences/generalPage.ts:200
+msgid "Direction"
+msgstr "Smjer"
+
+#: src/preferences/generalPage.ts:211
+msgid "Simplify Degree Label"
+msgstr "Pojednostavi oznaku stupnjeva"
+
+#: src/preferences/generalPage.ts:212
+msgid "Simply show \"°\" instead of \"°F\" or \"°C.\""
+msgstr "Prikaži °F ili °C umjesto samog znaka °."
+
+#: src/preferences/generalPage.ts:223
+msgid "Weather Service"
+msgstr "Usluga vremenske prognoze"
+
+#: src/preferences/generalPage.ts:224
+msgid "Configure how the weather is attained"
+msgstr "Podesite način dohvaćanja vremenske prognoze"
+
+#: src/preferences/generalPage.ts:233
+#, javascript-format
+msgid "%s (USA Only)"
+msgstr ""
+
+#: src/preferences/generalPage.ts:238 src/preferences/locationsPage.ts:177
+msgid "Weather Provider"
+msgstr "Pružatelj vremenske prognoze"
+
+#: src/preferences/generalPage.ts:247
+msgid "The open-source, most privacy-friendly default."
+msgstr "Zadana otvorena usluga koja najbolje štiti privatnost."
+
+#: src/preferences/generalPage.ts:248
+msgid "Requires an account with a One Call 3.0 subscription."
+msgstr "Potreban je račun s pretplatom na One Call 3.0."
+
+#: src/preferences/generalPage.ts:249
+msgid "Recommended primarily for users in mainland China. Requires an account."
+msgstr ""
+"Preporučuje se prvenstveno korisnicima u kontinentalnoj Kini. Potreban je "
+"račun."
+
+#: src/preferences/generalPage.ts:250
+msgid "Requires an account with a One Call by Call subscription."
+msgstr ""
+
+#: src/preferences/generalPage.ts:251
+msgid "Official weather data from the US National Weather Service. USA only."
+msgstr ""
+
+#: src/preferences/generalPage.ts:264 src/preferences/generalPage.ts:338
+msgid "API Key"
+msgstr "API ključ"
+
+#: src/preferences/generalPage.ts:264 src/preferences/generalPage.ts:338
+msgid "API Key (Required)"
+msgstr "API ključ (obavezan)"
+
+#: src/preferences/generalPage.ts:274 src/preferences/generalPage.ts:343
+msgid "API Host"
+msgstr "API poslužitelj"
+
+#: src/preferences/generalPage.ts:274 src/preferences/generalPage.ts:343
+msgid "API Host (Required)"
+msgstr "API poslužitelj (obavezan)"
+
+#: src/preferences/generalPage.ts:284
+msgid "Validate Credentials"
+msgstr "Provjera vjerodajnica"
+
+#: src/preferences/generalPage.ts:288
+msgid "Validate"
+msgstr "Provjeri"
+
+#: src/preferences/generalPage.ts:322 src/preferences/search.ts:146
+msgid "API Credentials Warning"
+msgstr "Upozorenje o API vjerodajnicama"
+
+#: src/preferences/generalPage.ts:355
+msgid "Configure how your location is found"
+msgstr "Podesite način određivanja lokacije"
+
+#: src/preferences/generalPage.ts:359 src/preferences/generalPage.ts:360
+#: src/preferences/generalPage.ts:361
+msgid "Online"
+msgstr "Na mreži"
+
+#: src/preferences/generalPage.ts:363
+msgid "Disable"
+msgstr "Onemogući"
+
+#: src/preferences/generalPage.ts:366
+msgid "Provider"
+msgstr "Pružatelj usluge"
+
+#: src/preferences/generalPage.ts:404
+msgid "Location is turned off in Settings"
+msgstr ""
+
+#: src/preferences/generalPage.ts:405
+msgid "Turn it on in the Privacy settings, or try an Online provider instead."
+msgstr ""
+
+#: src/preferences/generalPage.ts:411
+msgid "Checking My Location…"
+msgstr ""
+
+#: src/preferences/generalPage.ts:416
+msgid "Found your location"
+msgstr ""
+
+#: src/preferences/generalPage.ts:421
+msgid "Geoclue couldn't find your location"
+msgstr ""
+
+#: src/preferences/generalPage.ts:422 src/preferences/generalPage.ts:426
+msgid "Try an Online provider instead."
+msgstr ""
+
+#: src/preferences/generalPage.ts:429
+msgid "My Location didn't work"
+msgstr ""
+
+#: src/preferences/generalPage.ts:430
+msgid "Check the system log for details, or try a different provider."
+msgstr ""
+
+#: src/preferences/generalPage.ts:461
+msgid "Refresh Interval (Minutes)"
+msgstr "Razmak između osvježavanja (u minutama)"
+
+#: src/preferences/generalPage.ts:479
+msgid "Accessibility"
+msgstr "Pristupačnost"
+
+#: src/preferences/generalPage.ts:480
+msgid "Configure accessibility features"
+msgstr "Podesite značajke pristupačnosti"
+
+#: src/preferences/generalPage.ts:483
+msgid "High Contrast"
+msgstr "Visoki kontrast"
+
+#: src/preferences/generalPage.ts:495
+msgid "Configure the panel"
+msgstr "Podesite traku"
+
+#: src/preferences/generalPage.ts:499
+msgid "Center"
+msgstr "Sredina"
+
+#: src/preferences/generalPage.ts:499
+msgid "Left"
+msgstr "Lijevo"
+
+#: src/preferences/generalPage.ts:499
+msgid "Right"
+msgstr "Desno"
+
+#: src/preferences/generalPage.ts:502
+msgid "Side of Panel"
+msgstr "Strana trake"
+
+#: src/preferences/generalPage.ts:515
+msgid "Order in Panel"
+msgstr "Redoslijed na traci"
+
+#: src/preferences/generalPage.ts:532
+msgid "Pop-Up Offset"
+msgstr "Pomak skočnog prozora"
+
+#: src/preferences/generalPage.ts:533
+msgid "Horizontal pop-up offset from 0–100."
+msgstr "Vodoravni pomak skočnog prozora od 0 do 100."
+
+#: src/preferences/generalPage.ts:575
+msgid "Show Refresh Button"
+msgstr "Prikaži gumb za osvježavanje"
+
+#: src/preferences/generalPage.ts:586
+msgid "Hide Error Popup"
+msgstr "Sakrij skočni prozor s pogreškom"
+
+#: src/preferences/generalPage.ts:587
+msgid "If the popup just says Error, don't even show it."
+msgstr "Ako skočni prozor prikazuje samo pogrešku, nemojte ga prikazivati."
+
+#: src/preferences/generalPage.ts:598
+msgid "Hide GNOME Weather in Date Menu"
+msgstr ""
+
+#: src/preferences/generalPage.ts:599
+msgid "Remove the built-in weather section shown under the calendar."
+msgstr ""
+
+#: src/preferences/generalPage.ts:611
+msgid "Icons"
+msgstr ""
+
+#: src/preferences/generalPage.ts:612
+msgid "Configure the weather icons"
+msgstr ""
+
+#: src/preferences/generalPage.ts:633
+msgid "Icon Theme"
+msgstr ""
+
+#: src/preferences/generalPage.ts:634
+msgid ""
+"Icon theme used for weather icons. *Packaged uses the icons included with "
+"the extension."
+msgstr ""
+
+#: src/preferences/generalPage.ts:635 src/preferences/generalPage.ts:682
+msgid "Packaged*"
+msgstr ""
+
+#: src/preferences/generalPage.ts:635 src/preferences/generalPage.ts:682
+msgid "System Default"
+msgstr ""
+
+#: src/preferences/generalPage.ts:655
+msgid "Use Symbolic Icons in Pop-Up"
+msgstr ""
+
+#: src/preferences/generalPage.ts:679
+msgid "Panel Icon Theme"
+msgstr ""
+
+#: src/preferences/generalPage.ts:680
+msgid "Icon theme used for the weather icon in the panel."
+msgstr ""
+
+#: src/preferences/generalPage.ts:682
+msgid "Same as Icon Theme"
+msgstr ""
+
+#: src/preferences/generalPage.ts:703
+msgid "Use Symbolic Icons in Panel"
+msgstr "Koristi simboličke ikone na traci"
+
+#: src/preferences/generalPage.ts:761
+msgid "API Key Warning"
+msgstr "Upozorenje o API ključu"
+
+#: src/preferences/generalPage.ts:795
+msgid "Key is invalid or is not subscribed to the One Call 3.0 API."
+msgstr "Ključ nije valjan ili nema pretplatu na API One Call 3.0."
+
+#: src/preferences/generalPage.ts:804
+msgid "Key is invalid or is not subscribed to the One Call by Call plan."
+msgstr ""
+
+#: src/preferences/generalPage.ts:822
+#, javascript-format
+msgid "Error when validating API Key: %s"
+msgstr "Pogreška pri provjeri API ključa: %s"
+
+#: src/preferences/generalPage.ts:833
+msgid "Host is required."
+msgstr "Poslužitelj je obavezan."
+
+#: src/preferences/generalPage.ts:843
+msgid "Key or host is invalid."
+msgstr "Ključ ili poslužitelj nisu valjani."
+
+#: src/preferences/generalPage.ts:848
+msgid "Host is invalid."
+msgstr "Poslužitelj nije valjan."
+
+#: src/preferences/generalPage.ts:854
+msgid "The API Host returned an invalid response."
+msgstr "API poslužitelj vratio je nevaljan odgovor."
+
+#: src/preferences/generalPage.ts:855
+msgid "Error when validating credentials."
+msgstr "Pogreška pri provjeri vjerodajnica."
+
+#: src/preferences/locationsPage.ts:57 src/preferences/locationsPage.ts:80
+msgid "Locations"
+msgstr "Lokacije"
+
+#: src/preferences/locationsPage.ts:70 src/preferences/search.ts:96
+msgid "Add"
+msgstr "Dodaj"
+
+#: src/preferences/locationsPage.ts:97
+msgid "Move Up"
+msgstr "Pomakni gore"
+
+#: src/preferences/locationsPage.ts:112
+msgid "Move Down"
+msgstr "Pomakni dolje"
+
+#: src/preferences/locationsPage.ts:134
+msgid "Add Here"
+msgstr "Dodaj ovdje"
+
+#: src/preferences/locationsPage.ts:146
+msgid "Add By Coords"
+msgstr "Dodaj prema koordinatama"
+
+#: src/preferences/locationsPage.ts:162
+msgid "Location Search"
+msgstr "Pretraživanje lokacija"
+
+#: src/preferences/locationsPage.ts:168
+msgid "Search Provider"
+msgstr "Pružatelj usluge pretraživanja"
+
+#: src/preferences/locationsPage.ts:176
+#, javascript-format
+msgid ""
+"QWeather requires you to input your credentials in the %s section in %s."
+msgstr "Za QWeather morate unijeti vjerodajnice u odjeljak %s u postavkama %s."
+
+#: src/preferences/locationsPage.ts:246
+#, javascript-format
+msgid "Are you sure you want delete %s?"
+msgstr "Želite li zaista izbrisati lokaciju %s?"
+
+#: src/preferences/locationsPage.ts:247
+msgid "Cancel"
+msgstr "Odustani"
+
+#: src/preferences/locationsPage.ts:247
+msgid "Delete"
+msgstr "Izbriši"
+
+#: src/preferences/locationsPage.ts:288
+#, javascript-format
+msgid "Internal Error: %s"
+msgstr "Unutarnja pogreška: %s"
+
+#: src/preferences/locationsPage.ts:289
+msgid "Internal Error"
+msgstr "Unutarnja pogreška"
+
+#: src/preferences/locationsPage.ts:314
+msgid "Something else edited the locations."
+msgstr "Popis lokacija promijenjen je u drugom prozoru."
+
+#: src/preferences/search.ts:66
+msgid "Search Location"
+msgstr "Pretraži lokaciju"
+
+#: src/preferences/search.ts:75
+msgid "City, Neighborhood, etc."
+msgstr "Grad, četvrt i sl."
+
+#: src/preferences/search.ts:80
+msgid "Search"
+msgstr "Pretraži"
+
+#: src/preferences/search.ts:261 src/preferences/search.ts:313
+#: src/preferences/search.ts:364
+msgid "No results."
+msgstr "Nema rezultata."
+
+#: src/preferences/search.ts:271 src/preferences/search.ts:374
+msgid "No copyright information available."
+msgstr "Nema dostupnih podataka o autorskim pravima."
+
+#: src/prefs.ts:74
+#, javascript-format
+msgid ""
+"SimpleWeather doesn't know how to handle your locale.\n"
+"\tError - %s\n"
+"Please consider submitting a bug report on GitHub."
+msgstr ""
+"SimpleWeather ne zna obraditi vaše jezične postavke.\n"
+"\tPogreška – %s\n"
+"Razmislite o prijavi pogreške na GitHubu."
+
+#: src/prefs.ts:77
+msgid "Don't Show Again"
+msgstr "Ne prikazuj ponovno"
+
+#: src/prefs.ts:77
+msgid "Ignore"
+msgstr "Zanemari"
+
+#: src/prefs.ts:77
+msgid "Open GitHub"
+msgstr "Otvori GitHub"
+
+#: src/units.ts:135
+msgid "E"
+msgstr "I"
+
+#: src/units.ts:135
+msgid "N"
+msgstr "S"
+
+#: src/units.ts:135
+msgid "NE"
+msgstr "SI"
+
+#: src/units.ts:135
+msgid "NW"
+msgstr "SZ"
+
+#: src/units.ts:135
+msgid "S"
+msgstr "J"
+
+#: src/units.ts:135
+msgid "SE"
+msgstr "JI"
+
+#: src/units.ts:135
+msgid "SW"
+msgstr "JZ"
+
+#: src/units.ts:135
+msgid "W"
+msgstr "Z"
+
+#: src/units.ts:345
+msgid "Now"
+msgstr "Sada"
+
+#: src/units.ts:346
+#, javascript-format
+msgid "%d d"
+msgstr ""
+
+#: src/units.ts:347
+#, javascript-format
+msgid "%d h"
+msgstr "%d h"
+
+#: src/units.ts:348
+#, javascript-format
+msgid "%d min"
+msgstr "%d min"
+
+#: src/weather.ts:125
+msgid "Clear"
+msgstr "Vedro"
+
+#: src/weather.ts:125
+msgid "Sunny"
+msgstr "Sunčano"
+
+#: src/weather.ts:127
+msgid "Cloudy"
+msgstr "Oblačno"
+
+#: src/weather.ts:129
+msgid "Rainy"
+msgstr "Kišovito"
+
+#: src/weather.ts:131
+msgid "Snowy"
+msgstr "Snježno"
+
+#: src/weather.ts:133
+msgid "Stormy"
+msgstr "Olujno"
+
+#: src/weather.ts:135
+msgid "Windy"
+msgstr "Vjetrovito"
+
+#: src/welcome.ts:96
+#, javascript-format
+msgid "Welcome to %s"
+msgstr "Dobro došli u %s"
+
+#: src/welcome.ts:117
+#, javascript-format
+msgid ""
+"%s occasionally connects to the selected weather service. By default, it "
+"will use the Internet to connect to:\n"
+"  •  %s, an %s service for weather\n"
+"  •  %s, optional for resolving the current location\n"
+"  •  %s, for searching locations by name\n"
+"\n"
+msgstr ""
+"%s povremeno se povezuje s odabranom uslugom vremenske prognoze. Prema "
+"zadanim postavkama upotrebljava internet za povezivanje s:\n"
+"  •  %s, uslugom %s za vremensku prognozu\n"
+"  •  %s, neobaveznom uslugom za određivanje trenutačne lokacije\n"
+"  •  %s, uslugom za pretraživanje lokacija prema nazivu\n"
+"\n"
+
+#: src/welcome.ts:126
+#, javascript-format
+msgid "Thank you for installing %s!"
+msgstr "Hvala što ste instalirali %s!"
+
+#: src/welcome.ts:142
+msgid "Abort"
+msgstr "Prekini"
+
+#: src/welcome.ts:187
+msgid "Manual Configuration"
+msgstr "Ručno podešavanje"
+
+#: src/welcome.ts:207
+msgid "Failed to detect location."
+msgstr "Određivanje lokacije nije uspjelo."
+
+#: src/welcome.ts:210
+msgid "Please configure your location and units manually."
+msgstr "Ručno podesite lokaciju i mjerne jedinice."
+
+#~ msgid "Always Use Packaged Icons"
+#~ msgstr "Uvijek koristi priložene ikone"

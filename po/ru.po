@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: simpleweather\n"
 "Report-Msgid-Bugs-To: simpleweather-gnome@proton.me\n"
-"POT-Creation-Date: 2026-08-13 00:08-0500\n"
+"POT-Creation-Date: 2026-12-29 18:40-0600\n"
 "PO-Revision-Date: 2025-07-23 22:06\n"
 "Last-Translator: \n"
 "Language-Team: Russian\n"
@@ -19,127 +19,146 @@ msgstr ""
 "X-Crowdin-File: simple-weather@romanlefler.com.pot\n"
 "X-Crowdin-File-ID: 2\n"
 
-#: src/autoConfig.ts:115
+#: src/autoConfig.ts:152
 msgid "Unnamed Location"
 msgstr "Неизвестное местоположение"
 
-#: src/details.ts:60 src/preferences/generalPage.ts:70
+#: src/details.ts:61 src/preferences/generalPage.ts:99
 msgid "Temperature"
 msgstr "Температура"
 
-#: src/details.ts:61
+#: src/details.ts:62
 msgid "Condition"
 msgstr "Условия"
 
-#: src/details.ts:62
+#: src/details.ts:63
 msgid "Feels Like"
 msgstr "Ощущается как"
 
-#: src/details.ts:63
+#: src/details.ts:64
 msgid "Wind"
 msgstr "Ветер"
 
-#: src/details.ts:64
+#: src/details.ts:65
 msgid "Humidity"
 msgstr "Влажность"
 
-#: src/details.ts:65
+#: src/details.ts:66
 msgid "Gusts"
 msgstr "Порывы ветра"
 
-#: src/details.ts:66
+#: src/details.ts:67
 msgid "UV High"
 msgstr "УФ-индекс"
 
-#: src/details.ts:67 src/preferences/generalPage.ts:98
+#: src/details.ts:68 src/preferences/generalPage.ts:127
 msgid "Pressure"
 msgstr "Давление"
 
-#: src/details.ts:68
+#: src/details.ts:69
 msgid "Precipitation"
 msgstr "Осадки"
 
-#: src/details.ts:69
+#: src/details.ts:70
 msgid "Sunrise"
 msgstr "Восход"
 
-#: src/details.ts:70
+#: src/details.ts:71
 msgid "Sunset"
 msgstr "Закат"
 
-#: src/details.ts:71
+#: src/details.ts:72
 msgid "Cloud Cover"
 msgstr "Облачность"
 
-#: src/details.ts:72
+#: src/details.ts:73
 msgid "Sun Countdown"
 msgstr "До восхода/заката"
 
-#: src/details.ts:77 src/layouts/classic.ts:217
-#: src/layouts/defaultlayout.ts:317
+#: src/details.ts:74 src/preferences/generalPage.ts:169
+msgid "Air Quality"
+msgstr ""
+
+#: src/details.ts:79 src/layouts/classic.ts:234 src/layouts/compact.ts:178
+#: src/layouts/defaultlayout.ts:343
 msgid "Invalid"
 msgstr "Недействительно"
 
 #: src/errors.ts:57
+#, javascript-format
+msgid "%s requires an API key and host."
+msgstr ""
+
+#: src/errors.ts:69 src/preferences/generalPage.ts:425
 msgid "Location unavailable or permission not granted."
 msgstr "Местоположение недоступно или разрешение не предоставлено."
 
-#: src/errors.ts:79
+#: src/errors.ts:105
 #, javascript-format
 msgid "Service down (%s)"
 msgstr "Сервис недоступен (%s)"
 
-#: src/extension.ts:368 src/preferences/search.ts:164
+#: src/errors.ts:127
+#, javascript-format
+msgid "%s Only Covers the US"
+msgstr ""
+
+#: src/extension.ts:439
+msgid "Error!"
+msgstr ""
+
+#: src/extension.ts:465 src/preferences/generalPage.ts:853
+#: src/preferences/search.ts:205
 msgid "No Internet"
 msgstr "Нет подключения"
 
-#: src/extension.ts:374 src/preferences/generalPage.ts:441
+#: src/extension.ts:471 src/preferences/generalPage.ts:822
 msgid "Unknown Error"
 msgstr "Неизвестная ошибка"
 
-#: src/lang.ts:126 src/layouts/defaultlayout.ts:246
+#: src/lang.ts:145 src/layouts/defaultlayout.ts:267
 msgid "Today"
 msgstr "Сегодня"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Monday"
 msgstr "Понедельник"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Sunday"
 msgstr "Воскресенье"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Tuesday"
 msgstr "Вторник"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Wednesday"
 msgstr "Среда"
 
-#: src/lang.ts:130
+#: src/lang.ts:149
 msgid "Friday"
 msgstr "Пятница"
 
-#: src/lang.ts:130
+#: src/lang.ts:149
 msgid "Saturday"
 msgstr "Суббота"
 
-#: src/lang.ts:130
+#: src/lang.ts:149
 msgid "Thursday"
 msgstr "Четверг"
 
-#: src/layouts/defaultlayout.ts:302
+#: src/layouts/defaultlayout.ts:328
 #, javascript-format
 msgid "H: %s"
 msgstr "Макс: %s"
 
-#: src/layouts/defaultlayout.ts:303
+#: src/layouts/defaultlayout.ts:329
 #, javascript-format
 msgid "L: %s"
 msgstr "Мин: %s"
 
-#: src/location.ts:64 src/location.ts:74 src/preferences/generalPage.ts:211
+#: src/location.ts:64 src/location.ts:74 src/preferences/generalPage.ts:354
 msgid "My Location"
 msgstr "Текущее местоположение"
 
@@ -163,19 +182,19 @@ msgstr "%f°В"
 msgid "%f°W"
 msgstr "%f°З"
 
-#: src/popup.ts:34
+#: src/popup.ts:84
 msgid "Weather Data"
 msgstr "Погодные данные"
 
-#: src/popup.ts:92
+#: src/popup.ts:135
 msgid "Refresh"
 msgstr "Обновить"
 
-#: src/popup.ts:128 src/preferences/aboutPage.ts:90
+#: src/popup.ts:171 src/preferences/aboutPage.ts:90
 msgid "Settings"
 msgstr "Настройки"
 
-#: src/popup.ts:247
+#: src/popup.ts:317
 msgid "Retry"
 msgstr "Повторить"
 
@@ -207,114 +226,130 @@ msgstr "Git-хеш"
 msgid "Copy"
 msgstr "Копировать"
 
-#: src/preferences/aboutPage.ts:116
+#: src/preferences/aboutPage.ts:118
 msgid "Copied settings JSON to clipboard."
 msgstr "Настройки в формате JSON скопированы в буфер обмена."
 
-#: src/preferences/aboutPage.ts:130
+#: src/preferences/aboutPage.ts:132
 #, javascript-format
 msgid "Contributions and translations are welcome! Read how on %s."
 msgstr "Пожертвования и помощь в переводе приветствуются! Подробнее на %s."
 
-#: src/preferences/aboutPage.ts:133
+#: src/preferences/aboutPage.ts:135
 #, javascript-format
 msgid "If you like this extension, consider starring it on %s."
 msgstr "Если вам нравится это расширение, поставьте ему звездочку на %s."
 
-#: src/preferences/aboutPage.ts:136
+#: src/preferences/aboutPage.ts:138
 msgid "here"
 msgstr "здесь"
 
-#: src/preferences/aboutPage.ts:138
+#: src/preferences/aboutPage.ts:140
 #, javascript-format
 msgid "Report bugs or request new features %s."
 msgstr "Сообщить об ошибках или предложить новые функции можно %s."
 
-#: src/preferences/aboutPage.ts:142 src/preferences/aboutPage.ts:152
+#: src/preferences/aboutPage.ts:144 src/preferences/aboutPage.ts:154
 msgid "Credits"
 msgstr "Благодарности"
 
-#: src/preferences/detailsPage.ts:113
+#: src/preferences/detailsPage.ts:139
 msgid "Details"
 msgstr "Вид"
 
-#: src/preferences/detailsPage.ts:120
+#: src/preferences/detailsPage.ts:146
 msgid "Pop-Up"
 msgstr "Всплывающее окно"
 
-#: src/preferences/detailsPage.ts:129 src/preferences/generalPage.ts:218
+#: src/preferences/detailsPage.ts:155 src/preferences/generalPage.ts:362
 msgid "System"
 msgstr "Система"
 
-#: src/preferences/detailsPage.ts:130
+#: src/preferences/detailsPage.ts:156
 msgid "Light"
 msgstr "Светлая"
 
-#: src/preferences/detailsPage.ts:131
+#: src/preferences/detailsPage.ts:157
 msgid "Afterdark"
 msgstr "Темная"
 
-#: src/preferences/detailsPage.ts:132
+#: src/preferences/detailsPage.ts:158
 msgid "Immersive"
 msgstr "Иммерсивная"
 
-#: src/preferences/detailsPage.ts:135
+#: src/preferences/detailsPage.ts:161
 msgid "Theme"
 msgstr "Тема"
 
-#: src/preferences/detailsPage.ts:146
+#: src/preferences/detailsPage.ts:172
 msgid "Default"
 msgstr "По умолчанию"
 
-#: src/preferences/detailsPage.ts:147
+#: src/preferences/detailsPage.ts:173
 msgid "Classic"
 msgstr "Классическое"
 
-#: src/preferences/detailsPage.ts:150
+#: src/preferences/detailsPage.ts:174
+msgid "Compact"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:177
 msgid "Layout"
 msgstr "Оформление"
 
-#: src/preferences/detailsPage.ts:161
+#: src/preferences/detailsPage.ts:188
 msgid "Highlight Detail Values"
 msgstr "Выделять значения"
 
-#: src/preferences/detailsPage.ts:176
+#: src/preferences/detailsPage.ts:203
 msgid "Featured Details"
 msgstr "Отображаемые элементы"
 
-#: src/preferences/detailsPage.ts:177
+#: src/preferences/detailsPage.ts:204
 msgid "Drag-and-drop from bottom to configure the pop-up"
 msgstr "Перетащите элементы из списка ниже, чтобы настроить всплывающее окно"
 
-#: src/preferences/detailsPage.ts:184
+#: src/preferences/detailsPage.ts:211
 msgid "Number of Details"
 msgstr "Количество элементов"
 
-#: src/preferences/detailsPage.ts:332 src/preferences/generalPage.ts:267
+#: src/preferences/detailsPage.ts:357 src/preferences/generalPage.ts:494
 msgid "Panel"
 msgstr "Панель"
 
-#: src/preferences/detailsPage.ts:335
+#: src/preferences/detailsPage.ts:360
 msgid "None"
 msgstr "Нет"
 
-#: src/preferences/detailsPage.ts:347
+#: src/preferences/detailsPage.ts:372
 msgid "Panel Detail"
 msgstr "Информация на панели"
 
-#: src/preferences/detailsPage.ts:365
+#: src/preferences/detailsPage.ts:390
 msgid "Secondary Panel Detail"
 msgstr "Дополнительная информация на панели"
 
-#: src/preferences/detailsPage.ts:377
+#: src/preferences/detailsPage.ts:402
 msgid "Show Condition Icon"
 msgstr "Показывать значок погоды"
 
-#: src/preferences/detailsPage.ts:387
+#: src/preferences/detailsPage.ts:414
+msgid "Condition Icon Position"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:415
+msgid "After Text"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:415
+msgid "Before Text"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:426
 msgid "Show Sunrise/Sunset"
 msgstr "Показывать восход/закат"
 
-#: src/preferences/detailsPage.ts:398
+#: src/preferences/detailsPage.ts:437
 msgid "Use Countdown for Sun"
 msgstr "Использовать обратный отсчет до восхода/заката"
 
@@ -365,193 +400,361 @@ msgstr "Требуется указать название."
 msgid "Invalid coordinates entry."
 msgstr "Недопустимые координаты."
 
-#: src/preferences/generalPage.ts:43
+#: src/preferences/generalPage.ts:72 src/preferences/locationsPage.ts:177
 msgid "General"
 msgstr "Основные"
 
-#: src/preferences/generalPage.ts:49 src/preferences/generalPage.ts:59
+#: src/preferences/generalPage.ts:78 src/preferences/generalPage.ts:88
 msgid "Units"
 msgstr "Единицы измерения"
 
-#: src/preferences/generalPage.ts:50
+#: src/preferences/generalPage.ts:79
 msgid "Configure units of measurement"
 msgstr "Настроить единицы измерения"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:83
 msgid "Custom"
 msgstr "Пользовательские"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:83
 msgid "Metric"
 msgstr "Метрические"
 
-#: src/preferences/generalPage.ts:54
-msgid "Nordic"
+#: src/preferences/generalPage.ts:83
+msgid "Metric (m/s)"
 msgstr "Скандинавские"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:83
 msgid "UK"
 msgstr "Британские"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:83
 msgid "US"
 msgstr "Американские"
 
-#: src/preferences/generalPage.ts:67
+#: src/preferences/generalPage.ts:96
 msgid "Fahrenheit"
 msgstr "Фаренгейт"
 
-#: src/preferences/generalPage.ts:68
+#: src/preferences/generalPage.ts:97
 msgid "Celsius"
 msgstr "Цельсий"
 
-#: src/preferences/generalPage.ts:84
+#: src/preferences/generalPage.ts:113
 msgid "Speed"
 msgstr "Скорость"
 
-#: src/preferences/generalPage.ts:112
+#: src/preferences/generalPage.ts:141
 msgid "Rain Measurement"
 msgstr "Осадки"
 
-#: src/preferences/generalPage.ts:126
+#: src/preferences/generalPage.ts:155
 msgid "Distance"
 msgstr "Расстояние"
 
-#: src/preferences/generalPage.ts:154
+#: src/preferences/generalPage.ts:166
+msgid "European AQI"
+msgstr ""
+
+#: src/preferences/generalPage.ts:166
+msgid "US AQI"
+msgstr ""
+
+#: src/preferences/generalPage.ts:197
+msgid "Arrows"
+msgstr ""
+
+#: src/preferences/generalPage.ts:197
 msgid "Degrees"
 msgstr "Градусы"
 
-#: src/preferences/generalPage.ts:154
+#: src/preferences/generalPage.ts:197
 msgid "Eight-Point Compass"
 msgstr "8-румбовый компас"
 
-#: src/preferences/generalPage.ts:157
+#: src/preferences/generalPage.ts:200
 msgid "Direction"
 msgstr "Направление"
 
-#: src/preferences/generalPage.ts:169
+#: src/preferences/generalPage.ts:211
+msgid "Simplify Degree Label"
+msgstr ""
+
+#: src/preferences/generalPage.ts:212
+msgid "Simply show \"°\" instead of \"°F\" or \"°C.\""
+msgstr ""
+
+#: src/preferences/generalPage.ts:223
 msgid "Weather Service"
 msgstr "Служба погоды"
 
-#: src/preferences/generalPage.ts:170
+#: src/preferences/generalPage.ts:224
 msgid "Configure how the weather is attained"
 msgstr "Настроить способ получения данных о погоде"
 
-#: src/preferences/generalPage.ts:179
+#: src/preferences/generalPage.ts:233
+#, javascript-format
+msgid "%s (USA Only)"
+msgstr ""
+
+#: src/preferences/generalPage.ts:238 src/preferences/locationsPage.ts:177
 msgid "Weather Provider"
 msgstr "Источник погодных данных"
 
-#: src/preferences/generalPage.ts:190 src/preferences/generalPage.ts:199
+#: src/preferences/generalPage.ts:247
+msgid "The open-source, most privacy-friendly default."
+msgstr ""
+
+#: src/preferences/generalPage.ts:248
+msgid "Requires an account with a One Call 3.0 subscription."
+msgstr ""
+
+#: src/preferences/generalPage.ts:249
+msgid "Recommended primarily for users in mainland China. Requires an account."
+msgstr ""
+
+#: src/preferences/generalPage.ts:250
+msgid "Requires an account with a One Call by Call subscription."
+msgstr ""
+
+#: src/preferences/generalPage.ts:251
+msgid "Official weather data from the US National Weather Service. USA only."
+msgstr ""
+
+#: src/preferences/generalPage.ts:264 src/preferences/generalPage.ts:338
 msgid "API Key"
 msgstr "API-ключ"
 
-#: src/preferences/generalPage.ts:190 src/preferences/generalPage.ts:199
+#: src/preferences/generalPage.ts:264 src/preferences/generalPage.ts:338
 msgid "API Key (Required)"
 msgstr "API-ключ (обязательно)"
 
-#: src/preferences/generalPage.ts:212
+#: src/preferences/generalPage.ts:274 src/preferences/generalPage.ts:343
+msgid "API Host"
+msgstr ""
+
+#: src/preferences/generalPage.ts:274 src/preferences/generalPage.ts:343
+msgid "API Host (Required)"
+msgstr ""
+
+#: src/preferences/generalPage.ts:284
+msgid "Validate Credentials"
+msgstr ""
+
+#: src/preferences/generalPage.ts:288
+msgid "Validate"
+msgstr ""
+
+#: src/preferences/generalPage.ts:322 src/preferences/search.ts:146
+msgid "API Credentials Warning"
+msgstr ""
+
+#: src/preferences/generalPage.ts:355
 msgid "Configure how your location is found"
 msgstr "Настроить способ определения местоположения"
 
-#: src/preferences/generalPage.ts:216 src/preferences/generalPage.ts:217
+#: src/preferences/generalPage.ts:359 src/preferences/generalPage.ts:360
+#: src/preferences/generalPage.ts:361
 msgid "Online"
 msgstr "Онлайн"
 
-#: src/preferences/generalPage.ts:219
+#: src/preferences/generalPage.ts:363
 msgid "Disable"
 msgstr "Отключено"
 
-#: src/preferences/generalPage.ts:222
+#: src/preferences/generalPage.ts:366
 msgid "Provider"
 msgstr "Источник"
 
-#: src/preferences/generalPage.ts:234
+#: src/preferences/generalPage.ts:404
+msgid "Location is turned off in Settings"
+msgstr ""
+
+#: src/preferences/generalPage.ts:405
+msgid "Turn it on in the Privacy settings, or try an Online provider instead."
+msgstr ""
+
+#: src/preferences/generalPage.ts:411
+msgid "Checking My Location…"
+msgstr ""
+
+#: src/preferences/generalPage.ts:416
+msgid "Found your location"
+msgstr ""
+
+#: src/preferences/generalPage.ts:421
+msgid "Geoclue couldn't find your location"
+msgstr ""
+
+#: src/preferences/generalPage.ts:422 src/preferences/generalPage.ts:426
+msgid "Try an Online provider instead."
+msgstr ""
+
+#: src/preferences/generalPage.ts:429
+msgid "My Location didn't work"
+msgstr ""
+
+#: src/preferences/generalPage.ts:430
+msgid "Check the system log for details, or try a different provider."
+msgstr ""
+
+#: src/preferences/generalPage.ts:461
 msgid "Refresh Interval (Minutes)"
 msgstr "Частота обновления (минуты)"
 
-#: src/preferences/generalPage.ts:252
+#: src/preferences/generalPage.ts:479
 msgid "Accessibility"
 msgstr "Специальные возможности"
 
-#: src/preferences/generalPage.ts:253
+#: src/preferences/generalPage.ts:480
 msgid "Configure accessibility features"
 msgstr "Настроить функции специальных возможностей"
 
-#: src/preferences/generalPage.ts:256
+#: src/preferences/generalPage.ts:483
 msgid "High Contrast"
 msgstr "Высокая контрастность"
 
-#: src/preferences/generalPage.ts:268
+#: src/preferences/generalPage.ts:495
 msgid "Configure the panel"
 msgstr "Настроить отображение на панели"
 
-#: src/preferences/generalPage.ts:272
+#: src/preferences/generalPage.ts:499
 msgid "Center"
 msgstr "По центру"
 
-#: src/preferences/generalPage.ts:272
+#: src/preferences/generalPage.ts:499
 msgid "Left"
 msgstr "Слева"
 
-#: src/preferences/generalPage.ts:272
+#: src/preferences/generalPage.ts:499
 msgid "Right"
 msgstr "Справа"
 
-#: src/preferences/generalPage.ts:275
+#: src/preferences/generalPage.ts:502
 msgid "Side of Panel"
 msgstr "Расположение на панели"
 
-#: src/preferences/generalPage.ts:288
+#: src/preferences/generalPage.ts:515
 msgid "Order in Panel"
 msgstr "Порядок на панели"
 
-#: src/preferences/generalPage.ts:305
+#: src/preferences/generalPage.ts:532
 msgid "Pop-Up Offset"
 msgstr "Смещение всплывающего окна"
 
-#: src/preferences/generalPage.ts:306
+#: src/preferences/generalPage.ts:533
 msgid "Horizontal pop-up offset from 0–100."
 msgstr "Горизонтальное смещение всплывающего окна от 0 до 100."
 
-#: src/preferences/generalPage.ts:346
-msgid "Use Symbolic Icons in Panel"
-msgstr "Использовать символические значки на панели"
-
-#: src/preferences/generalPage.ts:356
-msgid "Always Use Packaged Icons"
-msgstr "Всегда использовать встроенные значки"
-
-#: src/preferences/generalPage.ts:367
+#: src/preferences/generalPage.ts:575
 msgid "Show Refresh Button"
 msgstr "Показывать кнопку \"Обновить\""
 
-#: src/preferences/generalPage.ts:378
+#: src/preferences/generalPage.ts:586
 msgid "Hide Error Popup"
 msgstr "Скрывать всплывающее окно с ошибкой"
 
-#: src/preferences/generalPage.ts:379
+#: src/preferences/generalPage.ts:587
 msgid "If the popup just says Error, don't even show it."
 msgstr ""
 "Не показывать всплывающее окно, если оно содержит только сообщение об ошибке"
 
-#: src/preferences/generalPage.ts:414
+#: src/preferences/generalPage.ts:598
+msgid "Hide GNOME Weather in Date Menu"
+msgstr ""
+
+#: src/preferences/generalPage.ts:599
+msgid "Remove the built-in weather section shown under the calendar."
+msgstr ""
+
+#: src/preferences/generalPage.ts:611
+msgid "Icons"
+msgstr ""
+
+#: src/preferences/generalPage.ts:612
+msgid "Configure the weather icons"
+msgstr ""
+
+#: src/preferences/generalPage.ts:633
+msgid "Icon Theme"
+msgstr ""
+
+#: src/preferences/generalPage.ts:634
+msgid ""
+"Icon theme used for weather icons. *Packaged uses the icons included with "
+"the extension."
+msgstr ""
+
+#: src/preferences/generalPage.ts:635 src/preferences/generalPage.ts:682
+msgid "Packaged*"
+msgstr ""
+
+#: src/preferences/generalPage.ts:635 src/preferences/generalPage.ts:682
+msgid "System Default"
+msgstr ""
+
+#: src/preferences/generalPage.ts:655
+msgid "Use Symbolic Icons in Pop-Up"
+msgstr ""
+
+#: src/preferences/generalPage.ts:679
+msgid "Panel Icon Theme"
+msgstr ""
+
+#: src/preferences/generalPage.ts:680
+msgid "Icon theme used for the weather icon in the panel."
+msgstr ""
+
+#: src/preferences/generalPage.ts:682
+msgid "Same as Icon Theme"
+msgstr ""
+
+#: src/preferences/generalPage.ts:703
+msgid "Use Symbolic Icons in Panel"
+msgstr "Использовать символические значки на панели"
+
+#: src/preferences/generalPage.ts:761
 msgid "API Key Warning"
 msgstr "Ошибка API-ключа"
 
-#: src/preferences/generalPage.ts:437
+#: src/preferences/generalPage.ts:795
 msgid "Key is invalid or is not subscribed to the One Call 3.0 API."
 msgstr "Ключ недействителен или не подключен к API One Call 3.0."
 
-#: src/preferences/generalPage.ts:441
+#: src/preferences/generalPage.ts:804
+msgid "Key is invalid or is not subscribed to the One Call by Call plan."
+msgstr ""
+
+#: src/preferences/generalPage.ts:822
 #, javascript-format
 msgid "Error when validating API Key: %s"
 msgstr "Ошибка при проверке API-ключа: %s"
+
+#: src/preferences/generalPage.ts:833
+msgid "Host is required."
+msgstr ""
+
+#: src/preferences/generalPage.ts:843
+msgid "Key or host is invalid."
+msgstr ""
+
+#: src/preferences/generalPage.ts:848
+msgid "Host is invalid."
+msgstr ""
+
+#: src/preferences/generalPage.ts:854
+msgid "The API Host returned an invalid response."
+msgstr ""
+
+#: src/preferences/generalPage.ts:855
+msgid "Error when validating credentials."
+msgstr ""
 
 #: src/preferences/locationsPage.ts:57 src/preferences/locationsPage.ts:80
 msgid "Locations"
 msgstr "Местоположения"
 
-#: src/preferences/locationsPage.ts:70 src/preferences/search.ts:80
+#: src/preferences/locationsPage.ts:70 src/preferences/search.ts:96
 msgid "Add"
 msgstr "Добавить"
 
@@ -571,49 +774,64 @@ msgstr "Добавить текущее"
 msgid "Add By Coords"
 msgstr "Добавить по координатам"
 
-#: src/preferences/locationsPage.ts:214
+#: src/preferences/locationsPage.ts:162
+msgid "Location Search"
+msgstr ""
+
+#: src/preferences/locationsPage.ts:168
+msgid "Search Provider"
+msgstr ""
+
+#: src/preferences/locationsPage.ts:176
+#, javascript-format
+msgid ""
+"QWeather requires you to input your credentials in the %s section in %s."
+msgstr ""
+
+#: src/preferences/locationsPage.ts:246
 #, javascript-format
 msgid "Are you sure you want delete %s?"
 msgstr "Вы уверены, что хотите удалить %s?"
 
-#: src/preferences/locationsPage.ts:215
+#: src/preferences/locationsPage.ts:247
 msgid "Cancel"
 msgstr "Отмена"
 
-#: src/preferences/locationsPage.ts:215
+#: src/preferences/locationsPage.ts:247
 msgid "Delete"
 msgstr "Удалить"
 
-#: src/preferences/locationsPage.ts:256
+#: src/preferences/locationsPage.ts:288
 #, javascript-format
 msgid "Internal Error: %s"
 msgstr "Внутренняя ошибка: %s"
 
-#: src/preferences/locationsPage.ts:257
+#: src/preferences/locationsPage.ts:289
 msgid "Internal Error"
 msgstr "Внутренняя ошибка"
 
-#: src/preferences/locationsPage.ts:282
+#: src/preferences/locationsPage.ts:314
 msgid "Something else edited the locations."
 msgstr "Местоположения были изменены другой программой."
 
-#: src/preferences/search.ts:50
+#: src/preferences/search.ts:66
 msgid "Search Location"
 msgstr "Поиск местоположения"
 
-#: src/preferences/search.ts:59
+#: src/preferences/search.ts:75
 msgid "City, Neighborhood, etc."
 msgstr "Город, район и т.д."
 
-#: src/preferences/search.ts:64
+#: src/preferences/search.ts:80
 msgid "Search"
 msgstr "Найти"
 
-#: src/preferences/search.ts:212
+#: src/preferences/search.ts:261 src/preferences/search.ts:313
+#: src/preferences/search.ts:364
 msgid "No results."
 msgstr "Ничего не найдено."
 
-#: src/preferences/search.ts:217
+#: src/preferences/search.ts:271 src/preferences/search.ts:374
 msgid "No copyright information available."
 msgstr "Информация об авторских правах отсутствует."
 
@@ -640,86 +858,91 @@ msgstr "Пропустить"
 msgid "Open GitHub"
 msgstr "Открыть GitHub"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "E"
 msgstr "В"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "N"
 msgstr "С"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "NE"
 msgstr "СВ"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "NW"
 msgstr "СЗ"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "S"
 msgstr "Ю"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "SE"
 msgstr "ЮВ"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "SW"
 msgstr "ЮЗ"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "W"
 msgstr "З"
 
-#: src/units.ts:302
+#: src/units.ts:345
 msgid "Now"
 msgstr "Сейчас"
 
-#: src/units.ts:303
+#: src/units.ts:346
+#, javascript-format
+msgid "%d d"
+msgstr ""
+
+#: src/units.ts:347
 #, javascript-format
 msgid "%d h"
 msgstr "%d ч"
 
-#: src/units.ts:304
+#: src/units.ts:348
 #, javascript-format
 msgid "%d min"
 msgstr "%d мин"
 
-#: src/weather.ts:109
+#: src/weather.ts:125
 msgid "Clear"
 msgstr "Ясно"
 
-#: src/weather.ts:109
+#: src/weather.ts:125
 msgid "Sunny"
 msgstr "Солнечно"
 
-#: src/weather.ts:111
+#: src/weather.ts:127
 msgid "Cloudy"
 msgstr "Облачно"
 
-#: src/weather.ts:113
+#: src/weather.ts:129
 msgid "Rainy"
 msgstr "Дождь"
 
-#: src/weather.ts:115
+#: src/weather.ts:131
 msgid "Snowy"
 msgstr "Снег"
 
-#: src/weather.ts:117
+#: src/weather.ts:133
 msgid "Stormy"
 msgstr "Гроза"
 
-#: src/weather.ts:119
+#: src/weather.ts:135
 msgid "Windy"
 msgstr "Ветрено"
 
-#: src/welcome.ts:53
+#: src/welcome.ts:96
 #, javascript-format
 msgid "Welcome to %s"
 msgstr "Добро пожаловать в %s"
 
-#: src/welcome.ts:74
+#: src/welcome.ts:117
 #, javascript-format
 msgid ""
 "%s occasionally connects to the selected weather service. By default, it "
@@ -736,26 +959,29 @@ msgstr ""
 "  •  %s — для поиска местоположений по названию\n"
 "\n"
 
-#: src/welcome.ts:83
+#: src/welcome.ts:126
 #, javascript-format
 msgid "Thank you for installing %s!"
 msgstr "Спасибо за установку %s!"
 
-#: src/welcome.ts:99
+#: src/welcome.ts:142
 msgid "Abort"
 msgstr "Прервать"
 
-#: src/welcome.ts:151
+#: src/welcome.ts:187
 msgid "Manual Configuration"
 msgstr "Ручная настройка"
 
-#: src/welcome.ts:171
+#: src/welcome.ts:207
 msgid "Failed to detect location."
 msgstr "Не удалось определить местоположение."
 
-#: src/welcome.ts:174
+#: src/welcome.ts:210
 msgid "Please configure your location and units manually."
 msgstr "Пожалуйста, укажите местоположение и единицы измерения вручную."
+
+#~ msgid "Always Use Packaged Icons"
+#~ msgstr "Всегда использовать встроенные значки"
 
 #~ msgid "Configure the panel and pop-up"
 #~ msgstr "Настроить отображение на панели и всплывающее окно"

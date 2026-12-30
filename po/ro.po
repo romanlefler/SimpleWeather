@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: simpleweather\n"
 "Report-Msgid-Bugs-To: simpleweather-gnome@proton.me\n"
-"POT-Creation-Date: 2026-08-13 00:08-0500\n"
+"POT-Creation-Date: 2026-12-29 18:40-0600\n"
 "PO-Revision-Date: 2025-07-23 22:06\n"
 "Last-Translator: Igor Sorocean\n"
 "Language-Team: Romanian\n"
@@ -18,127 +18,146 @@ msgstr ""
 "X-Crowdin-File: simple-weather@romanlefler.com.pot\n"
 "X-Crowdin-File-ID: 2\n"
 
-#: src/autoConfig.ts:115
+#: src/autoConfig.ts:152
 msgid "Unnamed Location"
 msgstr ""
 
-#: src/details.ts:60 src/preferences/generalPage.ts:70
+#: src/details.ts:61 src/preferences/generalPage.ts:99
 msgid "Temperature"
 msgstr "Temperatura"
 
-#: src/details.ts:61
+#: src/details.ts:62
 msgid "Condition"
 msgstr "Condiții"
 
-#: src/details.ts:62
+#: src/details.ts:63
 msgid "Feels Like"
 msgstr "Se simte ca"
 
-#: src/details.ts:63
+#: src/details.ts:64
 msgid "Wind"
 msgstr "Vânt"
 
-#: src/details.ts:64
+#: src/details.ts:65
 msgid "Humidity"
 msgstr "Umiditate"
 
-#: src/details.ts:65
+#: src/details.ts:66
 msgid "Gusts"
 msgstr "Rafale"
 
-#: src/details.ts:66
+#: src/details.ts:67
 msgid "UV High"
 msgstr "UV ridicat"
 
-#: src/details.ts:67 src/preferences/generalPage.ts:98
+#: src/details.ts:68 src/preferences/generalPage.ts:127
 msgid "Pressure"
 msgstr "Presiune"
 
-#: src/details.ts:68
+#: src/details.ts:69
 msgid "Precipitation"
 msgstr "Precipitaţii"
 
-#: src/details.ts:69
+#: src/details.ts:70
 msgid "Sunrise"
 msgstr "Răsărit"
 
-#: src/details.ts:70
+#: src/details.ts:71
 msgid "Sunset"
 msgstr "Apus"
 
-#: src/details.ts:71
+#: src/details.ts:72
 msgid "Cloud Cover"
 msgstr "Nori"
 
-#: src/details.ts:72
+#: src/details.ts:73
 msgid "Sun Countdown"
 msgstr "Numărătoare inversă"
 
-#: src/details.ts:77 src/layouts/classic.ts:217
-#: src/layouts/defaultlayout.ts:317
+#: src/details.ts:74 src/preferences/generalPage.ts:169
+msgid "Air Quality"
+msgstr ""
+
+#: src/details.ts:79 src/layouts/classic.ts:234 src/layouts/compact.ts:178
+#: src/layouts/defaultlayout.ts:343
 msgid "Invalid"
 msgstr "Nevalid"
 
 #: src/errors.ts:57
+#, javascript-format
+msgid "%s requires an API key and host."
+msgstr ""
+
+#: src/errors.ts:69 src/preferences/generalPage.ts:425
 msgid "Location unavailable or permission not granted."
 msgstr ""
 
-#: src/errors.ts:79
+#: src/errors.ts:105
 #, javascript-format
 msgid "Service down (%s)"
 msgstr ""
 
-#: src/extension.ts:368 src/preferences/search.ts:164
+#: src/errors.ts:127
+#, javascript-format
+msgid "%s Only Covers the US"
+msgstr ""
+
+#: src/extension.ts:439
+msgid "Error!"
+msgstr ""
+
+#: src/extension.ts:465 src/preferences/generalPage.ts:853
+#: src/preferences/search.ts:205
 msgid "No Internet"
 msgstr "Fără Internet"
 
-#: src/extension.ts:374 src/preferences/generalPage.ts:441
+#: src/extension.ts:471 src/preferences/generalPage.ts:822
 msgid "Unknown Error"
 msgstr ""
 
-#: src/lang.ts:126 src/layouts/defaultlayout.ts:246
+#: src/lang.ts:145 src/layouts/defaultlayout.ts:267
 msgid "Today"
 msgstr "Astăzi"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Monday"
 msgstr "Luni"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Sunday"
 msgstr "Duminică"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Tuesday"
 msgstr "Marţi"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Wednesday"
 msgstr "Miercuri"
 
-#: src/lang.ts:130
+#: src/lang.ts:149
 msgid "Friday"
 msgstr "Vineri"
 
-#: src/lang.ts:130
+#: src/lang.ts:149
 msgid "Saturday"
 msgstr "Sâmbătă"
 
-#: src/lang.ts:130
+#: src/lang.ts:149
 msgid "Thursday"
 msgstr "Joi"
 
-#: src/layouts/defaultlayout.ts:302
+#: src/layouts/defaultlayout.ts:328
 #, javascript-format
 msgid "H: %s"
 msgstr "H: %s"
 
-#: src/layouts/defaultlayout.ts:303
+#: src/layouts/defaultlayout.ts:329
 #, javascript-format
 msgid "L: %s"
 msgstr "L: %s"
 
-#: src/location.ts:64 src/location.ts:74 src/preferences/generalPage.ts:211
+#: src/location.ts:64 src/location.ts:74 src/preferences/generalPage.ts:354
 msgid "My Location"
 msgstr "Locația mea"
 
@@ -162,19 +181,19 @@ msgstr "%f°E"
 msgid "%f°W"
 msgstr "%f°V"
 
-#: src/popup.ts:34
+#: src/popup.ts:84
 msgid "Weather Data"
 msgstr "Date meteo"
 
-#: src/popup.ts:92
+#: src/popup.ts:135
 msgid "Refresh"
 msgstr ""
 
-#: src/popup.ts:128 src/preferences/aboutPage.ts:90
+#: src/popup.ts:171 src/preferences/aboutPage.ts:90
 msgid "Settings"
 msgstr "Setări"
 
-#: src/popup.ts:247
+#: src/popup.ts:317
 msgid "Retry"
 msgstr ""
 
@@ -206,116 +225,132 @@ msgstr ""
 msgid "Copy"
 msgstr "Copiază"
 
-#: src/preferences/aboutPage.ts:116
+#: src/preferences/aboutPage.ts:118
 msgid "Copied settings JSON to clipboard."
 msgstr "Setările JSON copiate în clipboard."
 
-#: src/preferences/aboutPage.ts:130
+#: src/preferences/aboutPage.ts:132
 #, javascript-format
 msgid "Contributions and translations are welcome! Read how on %s."
 msgstr ""
 "Contribuțiile și traducerile sunt binevenite! Citește cum s-o faci pe %s."
 
-#: src/preferences/aboutPage.ts:133
+#: src/preferences/aboutPage.ts:135
 #, javascript-format
 msgid "If you like this extension, consider starring it on %s."
 msgstr "Dacă îți place această extensie, adaugă o stea pe %s."
 
-#: src/preferences/aboutPage.ts:136
+#: src/preferences/aboutPage.ts:138
 msgid "here"
 msgstr "aici"
 
-#: src/preferences/aboutPage.ts:138
+#: src/preferences/aboutPage.ts:140
 #, javascript-format
 msgid "Report bugs or request new features %s."
 msgstr "Raportează erori sau solicită noi caracteristici %s."
 
-#: src/preferences/aboutPage.ts:142 src/preferences/aboutPage.ts:152
+#: src/preferences/aboutPage.ts:144 src/preferences/aboutPage.ts:154
 msgid "Credits"
 msgstr "Mulțumiri"
 
-#: src/preferences/detailsPage.ts:113
+#: src/preferences/detailsPage.ts:139
 msgid "Details"
 msgstr "Detalii"
 
-#: src/preferences/detailsPage.ts:120
+#: src/preferences/detailsPage.ts:146
 msgid "Pop-Up"
 msgstr "Pop-Up"
 
-#: src/preferences/detailsPage.ts:129 src/preferences/generalPage.ts:218
+#: src/preferences/detailsPage.ts:155 src/preferences/generalPage.ts:362
 msgid "System"
 msgstr "Sistem"
 
-#: src/preferences/detailsPage.ts:130
+#: src/preferences/detailsPage.ts:156
 msgid "Light"
 msgstr "Luminoasă"
 
-#: src/preferences/detailsPage.ts:131
+#: src/preferences/detailsPage.ts:157
 msgid "Afterdark"
 msgstr "întunecată"
 
-#: src/preferences/detailsPage.ts:132
+#: src/preferences/detailsPage.ts:158
 msgid "Immersive"
 msgstr "Imersivă"
 
-#: src/preferences/detailsPage.ts:135
+#: src/preferences/detailsPage.ts:161
 msgid "Theme"
 msgstr "Tema"
 
-#: src/preferences/detailsPage.ts:146
+#: src/preferences/detailsPage.ts:172
 msgid "Default"
 msgstr ""
 
-#: src/preferences/detailsPage.ts:147
+#: src/preferences/detailsPage.ts:173
 msgid "Classic"
 msgstr ""
 
-#: src/preferences/detailsPage.ts:150
-msgid "Layout"
-msgstr ""
-
-#: src/preferences/detailsPage.ts:161
-msgid "Highlight Detail Values"
-msgstr ""
-
-#: src/preferences/detailsPage.ts:176
-msgid "Featured Details"
+#: src/preferences/detailsPage.ts:174
+msgid "Compact"
 msgstr ""
 
 #: src/preferences/detailsPage.ts:177
+msgid "Layout"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:188
+msgid "Highlight Detail Values"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:203
+msgid "Featured Details"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:204
 msgid "Drag-and-drop from bottom to configure the pop-up"
 msgstr ""
 "Trage-și-plasează din partea de jos pentru a configura fereastra pop-up"
 
-#: src/preferences/detailsPage.ts:184
+#: src/preferences/detailsPage.ts:211
 msgid "Number of Details"
 msgstr ""
 
-#: src/preferences/detailsPage.ts:332 src/preferences/generalPage.ts:267
+#: src/preferences/detailsPage.ts:357 src/preferences/generalPage.ts:494
 msgid "Panel"
 msgstr "Panou"
 
-#: src/preferences/detailsPage.ts:335
+#: src/preferences/detailsPage.ts:360
 msgid "None"
 msgstr "Niciunul"
 
-#: src/preferences/detailsPage.ts:347
+#: src/preferences/detailsPage.ts:372
 msgid "Panel Detail"
 msgstr "Detalii panou"
 
-#: src/preferences/detailsPage.ts:365
+#: src/preferences/detailsPage.ts:390
 msgid "Secondary Panel Detail"
 msgstr "Detalii panou secundar"
 
-#: src/preferences/detailsPage.ts:377
+#: src/preferences/detailsPage.ts:402
 msgid "Show Condition Icon"
 msgstr "Arată pictograma stării"
 
-#: src/preferences/detailsPage.ts:387
+#: src/preferences/detailsPage.ts:414
+msgid "Condition Icon Position"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:415
+msgid "After Text"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:415
+msgid "Before Text"
+msgstr ""
+
+#: src/preferences/detailsPage.ts:426
 msgid "Show Sunrise/Sunset"
 msgstr "Arată Răsărit/Apus"
 
-#: src/preferences/detailsPage.ts:398
+#: src/preferences/detailsPage.ts:437
 msgid "Use Countdown for Sun"
 msgstr "Folosește numărătoarea inversă pentru Soare"
 
@@ -366,192 +401,360 @@ msgstr "Numele este necesar."
 msgid "Invalid coordinates entry."
 msgstr "Coordonate greșite."
 
-#: src/preferences/generalPage.ts:43
+#: src/preferences/generalPage.ts:72 src/preferences/locationsPage.ts:177
 msgid "General"
 msgstr "Generalități"
 
-#: src/preferences/generalPage.ts:49 src/preferences/generalPage.ts:59
+#: src/preferences/generalPage.ts:78 src/preferences/generalPage.ts:88
 msgid "Units"
 msgstr "Unități"
 
-#: src/preferences/generalPage.ts:50
+#: src/preferences/generalPage.ts:79
 msgid "Configure units of measurement"
 msgstr "Configurează unităţile de măsură"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:83
 msgid "Custom"
 msgstr "Personalizat"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:83
 msgid "Metric"
 msgstr "Metrice"
 
-#: src/preferences/generalPage.ts:54
-msgid "Nordic"
+#: src/preferences/generalPage.ts:83
+msgid "Metric (m/s)"
 msgstr ""
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:83
 msgid "UK"
 msgstr "UK"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:83
 msgid "US"
 msgstr "SUA"
 
-#: src/preferences/generalPage.ts:67
+#: src/preferences/generalPage.ts:96
 msgid "Fahrenheit"
 msgstr "Fahrenheit"
 
-#: src/preferences/generalPage.ts:68
+#: src/preferences/generalPage.ts:97
 msgid "Celsius"
 msgstr "Celsius"
 
-#: src/preferences/generalPage.ts:84
+#: src/preferences/generalPage.ts:113
 msgid "Speed"
 msgstr "Viteză"
 
-#: src/preferences/generalPage.ts:112
+#: src/preferences/generalPage.ts:141
 msgid "Rain Measurement"
 msgstr "Măsurare precipitații"
 
-#: src/preferences/generalPage.ts:126
+#: src/preferences/generalPage.ts:155
 msgid "Distance"
 msgstr "Distanță"
 
-#: src/preferences/generalPage.ts:154
+#: src/preferences/generalPage.ts:166
+msgid "European AQI"
+msgstr ""
+
+#: src/preferences/generalPage.ts:166
+msgid "US AQI"
+msgstr ""
+
+#: src/preferences/generalPage.ts:197
+msgid "Arrows"
+msgstr ""
+
+#: src/preferences/generalPage.ts:197
 msgid "Degrees"
 msgstr "Grafice"
 
-#: src/preferences/generalPage.ts:154
+#: src/preferences/generalPage.ts:197
 msgid "Eight-Point Compass"
 msgstr "Busolă de opt puncte"
 
-#: src/preferences/generalPage.ts:157
+#: src/preferences/generalPage.ts:200
 msgid "Direction"
 msgstr "Direcție"
 
-#: src/preferences/generalPage.ts:169
-msgid "Weather Service"
-msgstr "Serviciu meteo"
-
-#: src/preferences/generalPage.ts:170
-msgid "Configure how the weather is attained"
-msgstr "Configurează modul în care se obține vremea"
-
-#: src/preferences/generalPage.ts:179
-msgid "Weather Provider"
-msgstr "Furnizor date meteo"
-
-#: src/preferences/generalPage.ts:190 src/preferences/generalPage.ts:199
-msgid "API Key"
-msgstr ""
-
-#: src/preferences/generalPage.ts:190 src/preferences/generalPage.ts:199
-msgid "API Key (Required)"
+#: src/preferences/generalPage.ts:211
+msgid "Simplify Degree Label"
 msgstr ""
 
 #: src/preferences/generalPage.ts:212
+msgid "Simply show \"°\" instead of \"°F\" or \"°C.\""
+msgstr ""
+
+#: src/preferences/generalPage.ts:223
+msgid "Weather Service"
+msgstr "Serviciu meteo"
+
+#: src/preferences/generalPage.ts:224
+msgid "Configure how the weather is attained"
+msgstr "Configurează modul în care se obține vremea"
+
+#: src/preferences/generalPage.ts:233
+#, javascript-format
+msgid "%s (USA Only)"
+msgstr ""
+
+#: src/preferences/generalPage.ts:238 src/preferences/locationsPage.ts:177
+msgid "Weather Provider"
+msgstr "Furnizor date meteo"
+
+#: src/preferences/generalPage.ts:247
+msgid "The open-source, most privacy-friendly default."
+msgstr ""
+
+#: src/preferences/generalPage.ts:248
+msgid "Requires an account with a One Call 3.0 subscription."
+msgstr ""
+
+#: src/preferences/generalPage.ts:249
+msgid "Recommended primarily for users in mainland China. Requires an account."
+msgstr ""
+
+#: src/preferences/generalPage.ts:250
+msgid "Requires an account with a One Call by Call subscription."
+msgstr ""
+
+#: src/preferences/generalPage.ts:251
+msgid "Official weather data from the US National Weather Service. USA only."
+msgstr ""
+
+#: src/preferences/generalPage.ts:264 src/preferences/generalPage.ts:338
+msgid "API Key"
+msgstr ""
+
+#: src/preferences/generalPage.ts:264 src/preferences/generalPage.ts:338
+msgid "API Key (Required)"
+msgstr ""
+
+#: src/preferences/generalPage.ts:274 src/preferences/generalPage.ts:343
+msgid "API Host"
+msgstr ""
+
+#: src/preferences/generalPage.ts:274 src/preferences/generalPage.ts:343
+msgid "API Host (Required)"
+msgstr ""
+
+#: src/preferences/generalPage.ts:284
+msgid "Validate Credentials"
+msgstr ""
+
+#: src/preferences/generalPage.ts:288
+msgid "Validate"
+msgstr ""
+
+#: src/preferences/generalPage.ts:322 src/preferences/search.ts:146
+msgid "API Credentials Warning"
+msgstr ""
+
+#: src/preferences/generalPage.ts:355
 msgid "Configure how your location is found"
 msgstr "Configurează modul în care este găsită locația"
 
-#: src/preferences/generalPage.ts:216 src/preferences/generalPage.ts:217
+#: src/preferences/generalPage.ts:359 src/preferences/generalPage.ts:360
+#: src/preferences/generalPage.ts:361
 msgid "Online"
 msgstr "On-line"
 
-#: src/preferences/generalPage.ts:219
+#: src/preferences/generalPage.ts:363
 msgid "Disable"
 msgstr "Dezactivează"
 
-#: src/preferences/generalPage.ts:222
+#: src/preferences/generalPage.ts:366
 msgid "Provider"
 msgstr "Furnizor"
 
-#: src/preferences/generalPage.ts:234
+#: src/preferences/generalPage.ts:404
+msgid "Location is turned off in Settings"
+msgstr ""
+
+#: src/preferences/generalPage.ts:405
+msgid "Turn it on in the Privacy settings, or try an Online provider instead."
+msgstr ""
+
+#: src/preferences/generalPage.ts:411
+msgid "Checking My Location…"
+msgstr ""
+
+#: src/preferences/generalPage.ts:416
+msgid "Found your location"
+msgstr ""
+
+#: src/preferences/generalPage.ts:421
+msgid "Geoclue couldn't find your location"
+msgstr ""
+
+#: src/preferences/generalPage.ts:422 src/preferences/generalPage.ts:426
+msgid "Try an Online provider instead."
+msgstr ""
+
+#: src/preferences/generalPage.ts:429
+msgid "My Location didn't work"
+msgstr ""
+
+#: src/preferences/generalPage.ts:430
+msgid "Check the system log for details, or try a different provider."
+msgstr ""
+
+#: src/preferences/generalPage.ts:461
 msgid "Refresh Interval (Minutes)"
 msgstr "Interval reîmprospătare (minute)"
 
-#: src/preferences/generalPage.ts:252
+#: src/preferences/generalPage.ts:479
 msgid "Accessibility"
 msgstr "Accesibilitate"
 
-#: src/preferences/generalPage.ts:253
+#: src/preferences/generalPage.ts:480
 msgid "Configure accessibility features"
 msgstr "Configuraează funcțiile de accesibilitate"
 
-#: src/preferences/generalPage.ts:256
+#: src/preferences/generalPage.ts:483
 msgid "High Contrast"
 msgstr "Contrast ridicat"
 
-#: src/preferences/generalPage.ts:268
+#: src/preferences/generalPage.ts:495
 msgid "Configure the panel"
 msgstr ""
 
-#: src/preferences/generalPage.ts:272
+#: src/preferences/generalPage.ts:499
 msgid "Center"
 msgstr "Centru"
 
-#: src/preferences/generalPage.ts:272
+#: src/preferences/generalPage.ts:499
 msgid "Left"
 msgstr "Stânga"
 
-#: src/preferences/generalPage.ts:272
+#: src/preferences/generalPage.ts:499
 msgid "Right"
 msgstr "Dreapta"
 
-#: src/preferences/generalPage.ts:275
+#: src/preferences/generalPage.ts:502
 msgid "Side of Panel"
 msgstr "Aranjarea panoului"
 
-#: src/preferences/generalPage.ts:288
+#: src/preferences/generalPage.ts:515
 msgid "Order in Panel"
 msgstr "Ordine în panou"
 
-#: src/preferences/generalPage.ts:305
+#: src/preferences/generalPage.ts:532
 msgid "Pop-Up Offset"
 msgstr ""
 
-#: src/preferences/generalPage.ts:306
+#: src/preferences/generalPage.ts:533
 msgid "Horizontal pop-up offset from 0–100."
 msgstr ""
 
-#: src/preferences/generalPage.ts:346
-msgid "Use Symbolic Icons in Panel"
-msgstr "Folosește pictograme simbolice în panou"
-
-#: src/preferences/generalPage.ts:356
-msgid "Always Use Packaged Icons"
-msgstr "Utilizează întotdeauna pictograme împachetate"
-
-#: src/preferences/generalPage.ts:367
+#: src/preferences/generalPage.ts:575
 msgid "Show Refresh Button"
 msgstr ""
 
-#: src/preferences/generalPage.ts:378
+#: src/preferences/generalPage.ts:586
 msgid "Hide Error Popup"
 msgstr ""
 
-#: src/preferences/generalPage.ts:379
+#: src/preferences/generalPage.ts:587
 msgid "If the popup just says Error, don't even show it."
 msgstr ""
 
-#: src/preferences/generalPage.ts:414
+#: src/preferences/generalPage.ts:598
+msgid "Hide GNOME Weather in Date Menu"
+msgstr ""
+
+#: src/preferences/generalPage.ts:599
+msgid "Remove the built-in weather section shown under the calendar."
+msgstr ""
+
+#: src/preferences/generalPage.ts:611
+msgid "Icons"
+msgstr ""
+
+#: src/preferences/generalPage.ts:612
+msgid "Configure the weather icons"
+msgstr ""
+
+#: src/preferences/generalPage.ts:633
+msgid "Icon Theme"
+msgstr ""
+
+#: src/preferences/generalPage.ts:634
+msgid ""
+"Icon theme used for weather icons. *Packaged uses the icons included with "
+"the extension."
+msgstr ""
+
+#: src/preferences/generalPage.ts:635 src/preferences/generalPage.ts:682
+msgid "Packaged*"
+msgstr ""
+
+#: src/preferences/generalPage.ts:635 src/preferences/generalPage.ts:682
+msgid "System Default"
+msgstr ""
+
+#: src/preferences/generalPage.ts:655
+msgid "Use Symbolic Icons in Pop-Up"
+msgstr ""
+
+#: src/preferences/generalPage.ts:679
+msgid "Panel Icon Theme"
+msgstr ""
+
+#: src/preferences/generalPage.ts:680
+msgid "Icon theme used for the weather icon in the panel."
+msgstr ""
+
+#: src/preferences/generalPage.ts:682
+msgid "Same as Icon Theme"
+msgstr ""
+
+#: src/preferences/generalPage.ts:703
+msgid "Use Symbolic Icons in Panel"
+msgstr "Folosește pictograme simbolice în panou"
+
+#: src/preferences/generalPage.ts:761
 msgid "API Key Warning"
 msgstr ""
 
-#: src/preferences/generalPage.ts:437
+#: src/preferences/generalPage.ts:795
 msgid "Key is invalid or is not subscribed to the One Call 3.0 API."
 msgstr ""
 
-#: src/preferences/generalPage.ts:441
+#: src/preferences/generalPage.ts:804
+msgid "Key is invalid or is not subscribed to the One Call by Call plan."
+msgstr ""
+
+#: src/preferences/generalPage.ts:822
 #, javascript-format
 msgid "Error when validating API Key: %s"
+msgstr ""
+
+#: src/preferences/generalPage.ts:833
+msgid "Host is required."
+msgstr ""
+
+#: src/preferences/generalPage.ts:843
+msgid "Key or host is invalid."
+msgstr ""
+
+#: src/preferences/generalPage.ts:848
+msgid "Host is invalid."
+msgstr ""
+
+#: src/preferences/generalPage.ts:854
+msgid "The API Host returned an invalid response."
+msgstr ""
+
+#: src/preferences/generalPage.ts:855
+msgid "Error when validating credentials."
 msgstr ""
 
 #: src/preferences/locationsPage.ts:57 src/preferences/locationsPage.ts:80
 msgid "Locations"
 msgstr "Locații"
 
-#: src/preferences/locationsPage.ts:70 src/preferences/search.ts:80
+#: src/preferences/locationsPage.ts:70 src/preferences/search.ts:96
 msgid "Add"
 msgstr "Adaugă"
 
@@ -571,49 +774,64 @@ msgstr "Adaugă aici"
 msgid "Add By Coords"
 msgstr ""
 
-#: src/preferences/locationsPage.ts:214
+#: src/preferences/locationsPage.ts:162
+msgid "Location Search"
+msgstr ""
+
+#: src/preferences/locationsPage.ts:168
+msgid "Search Provider"
+msgstr ""
+
+#: src/preferences/locationsPage.ts:176
+#, javascript-format
+msgid ""
+"QWeather requires you to input your credentials in the %s section in %s."
+msgstr ""
+
+#: src/preferences/locationsPage.ts:246
 #, javascript-format
 msgid "Are you sure you want delete %s?"
 msgstr "Ești sigur că dorești să ştergi %s?"
 
-#: src/preferences/locationsPage.ts:215
+#: src/preferences/locationsPage.ts:247
 msgid "Cancel"
 msgstr "Anulează"
 
-#: src/preferences/locationsPage.ts:215
+#: src/preferences/locationsPage.ts:247
 msgid "Delete"
 msgstr "Șterge"
 
-#: src/preferences/locationsPage.ts:256
+#: src/preferences/locationsPage.ts:288
 #, javascript-format
 msgid "Internal Error: %s"
 msgstr "Eroare internă: %s"
 
-#: src/preferences/locationsPage.ts:257
+#: src/preferences/locationsPage.ts:289
 msgid "Internal Error"
 msgstr "Eroare internă"
 
-#: src/preferences/locationsPage.ts:282
+#: src/preferences/locationsPage.ts:314
 msgid "Something else edited the locations."
 msgstr "Altceva a editat locațiile."
 
-#: src/preferences/search.ts:50
+#: src/preferences/search.ts:66
 msgid "Search Location"
 msgstr "Căutare locație"
 
-#: src/preferences/search.ts:59
+#: src/preferences/search.ts:75
 msgid "City, Neighborhood, etc."
 msgstr "Oraș, Vecinătate etc."
 
-#: src/preferences/search.ts:64
+#: src/preferences/search.ts:80
 msgid "Search"
 msgstr "Caută"
 
-#: src/preferences/search.ts:212
+#: src/preferences/search.ts:261 src/preferences/search.ts:313
+#: src/preferences/search.ts:364
 msgid "No results."
 msgstr "Niciun rezultat."
 
-#: src/preferences/search.ts:217
+#: src/preferences/search.ts:271 src/preferences/search.ts:374
 msgid "No copyright information available."
 msgstr "Nu sunt disponibile informații privind drepturile de autor."
 
@@ -640,86 +858,91 @@ msgstr "Ignoră"
 msgid "Open GitHub"
 msgstr "Deschide GitHub"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "E"
 msgstr "E"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "N"
 msgstr "N"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "NE"
 msgstr "NE"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "NW"
 msgstr "NV"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "S"
 msgstr "S"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "SE"
 msgstr "SE"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "SW"
 msgstr "SV"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "W"
 msgstr "V"
 
-#: src/units.ts:302
+#: src/units.ts:345
 msgid "Now"
 msgstr "Acum"
 
-#: src/units.ts:303
+#: src/units.ts:346
+#, javascript-format
+msgid "%d d"
+msgstr ""
+
+#: src/units.ts:347
 #, javascript-format
 msgid "%d h"
 msgstr "%d h"
 
-#: src/units.ts:304
+#: src/units.ts:348
 #, javascript-format
 msgid "%d min"
 msgstr "%d min"
 
-#: src/weather.ts:109
+#: src/weather.ts:125
 msgid "Clear"
 msgstr "Senin"
 
-#: src/weather.ts:109
+#: src/weather.ts:125
 msgid "Sunny"
 msgstr "Însorit"
 
-#: src/weather.ts:111
+#: src/weather.ts:127
 msgid "Cloudy"
 msgstr "Înnorat"
 
-#: src/weather.ts:113
+#: src/weather.ts:129
 msgid "Rainy"
 msgstr "Ploaie"
 
-#: src/weather.ts:115
+#: src/weather.ts:131
 msgid "Snowy"
 msgstr "Zăpadă"
 
-#: src/weather.ts:117
+#: src/weather.ts:133
 msgid "Stormy"
 msgstr "Furtună"
 
-#: src/weather.ts:119
+#: src/weather.ts:135
 msgid "Windy"
 msgstr "Vânt"
 
-#: src/welcome.ts:53
+#: src/welcome.ts:96
 #, javascript-format
 msgid "Welcome to %s"
 msgstr "Bun venit la %s"
 
-#: src/welcome.ts:74
+#: src/welcome.ts:117
 #, javascript-format
 msgid ""
 "%s occasionally connects to the selected weather service. By default, it "
@@ -736,26 +959,29 @@ msgstr ""
 "  •  %s, pentru căutarea locațiilor după nume\n"
 "\n"
 
-#: src/welcome.ts:83
+#: src/welcome.ts:126
 #, javascript-format
 msgid "Thank you for installing %s!"
 msgstr "Îți mulțumim că ai instalat %s!"
 
-#: src/welcome.ts:99
+#: src/welcome.ts:142
 msgid "Abort"
 msgstr "Renunță"
 
-#: src/welcome.ts:151
+#: src/welcome.ts:187
 msgid "Manual Configuration"
 msgstr ""
 
-#: src/welcome.ts:171
+#: src/welcome.ts:207
 msgid "Failed to detect location."
 msgstr ""
 
-#: src/welcome.ts:174
+#: src/welcome.ts:210
 msgid "Please configure your location and units manually."
 msgstr ""
+
+#~ msgid "Always Use Packaged Icons"
+#~ msgstr "Utilizează întotdeauna pictograme împachetate"
 
 #~ msgid "Configure the panel and pop-up"
 #~ msgstr "Configurează panoul şi fereastra pop-up"

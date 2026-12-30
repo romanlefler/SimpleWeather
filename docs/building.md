@@ -1,6 +1,10 @@
 
 # Building
 
+Use Node.js 24 LTS. The build also needs Make, gettext, and `glib-compile-schemas`.
+After cloning, run `npm install` to install the dependencies from the lockfile.
+Running `npm test` also requires GJS.
+
 ## Testing
 
 Running a test in GNOME 49+ requires the mutter development package to be intalled. [See below for directions on common distros.](#mutter-dev-package)

@@ -16,21 +16,23 @@
 */
 
 import Clutter from "gi://Clutter";
-import { ExtensionMetadata } from "resource:///org/gnome/shell/extensions/extension.js";
+import type { Extension } from "resource:///org/gnome/shell/extensions/extension.js";
 import { Config, PopupLayout as PopupLayoutPreset } from "../config.js";
 import { Weather } from "../weather.js";
 import { ClassicLayout } from "./classic.js";
+import { CompactLayout } from "./compact.js";
 import { DefaultLayout } from "./defaultlayout.js";
 
 export interface PopupLayout {
     readonly actor : Clutter.Actor;
+    setError(message : string | null) : void;
     updateGui(weather : Weather) : void;
     destroy() : void;
 }
 
 export interface PopupLayoutArgs {
     config : Config;
-    metadata : ExtensionMetadata;
+    metadata : Extension["metadata"];
 }
 
 export function createPopupLayout(preset : PopupLayoutPreset, args : PopupLayoutArgs) : PopupLayout {
@@ -39,5 +41,7 @@ export function createPopupLayout(preset : PopupLayoutPreset, args : PopupLayout
             return new DefaultLayout(args);
         case PopupLayoutPreset.Classic:
             return new ClassicLayout(args);
+        case PopupLayoutPreset.Compact:
+            return new CompactLayout(args);
     }
 }

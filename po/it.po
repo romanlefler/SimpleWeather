@@ -2,9 +2,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: simpleweather\n"
 "Report-Msgid-Bugs-To: simpleweather-gnome@proton.me\n"
-"POT-Creation-Date: 2026-08-13 00:08-0500\n"
+"POT-Creation-Date: 2026-12-29 18:40-0600\n"
 "PO-Revision-Date: 2025-07-23 22:06\n"
-"Last-Translator: Davide Murtas\n"
+"Last-Translator: Roman Lefler\n"
 "Language-Team: Italian\n"
 "Language: it_IT\n"
 "MIME-Version: 1.0\n"
@@ -17,127 +17,146 @@ msgstr ""
 "X-Crowdin-File: simple-weather@romanlefler.com.pot\n"
 "X-Crowdin-File-ID: 2\n"
 
-#: src/autoConfig.ts:115
+#: src/autoConfig.ts:152
 msgid "Unnamed Location"
-msgstr ""
+msgstr "Località senza nome"
 
-#: src/details.ts:60 src/preferences/generalPage.ts:70
+#: src/details.ts:61 src/preferences/generalPage.ts:99
 msgid "Temperature"
 msgstr "Temperatura"
 
-#: src/details.ts:61
-msgid "Condition"
-msgstr "Condizione"
-
 #: src/details.ts:62
+msgid "Condition"
+msgstr "Condizioni meteo"
+
+#: src/details.ts:63
 msgid "Feels Like"
 msgstr "Percepita"
 
-#: src/details.ts:63
+#: src/details.ts:64
 msgid "Wind"
 msgstr "Vento"
 
-#: src/details.ts:64
+#: src/details.ts:65
 msgid "Humidity"
 msgstr "Umidità"
 
-#: src/details.ts:65
+#: src/details.ts:66
 msgid "Gusts"
 msgstr "Raffiche"
 
-#: src/details.ts:66
+#: src/details.ts:67
 msgid "UV High"
-msgstr "Indice UV"
+msgstr "UV max"
 
-#: src/details.ts:67 src/preferences/generalPage.ts:98
+#: src/details.ts:68 src/preferences/generalPage.ts:127
 msgid "Pressure"
 msgstr "Pressione"
 
-#: src/details.ts:68
+#: src/details.ts:69
 msgid "Precipitation"
 msgstr "Precipitazioni"
 
-#: src/details.ts:69
+#: src/details.ts:70
 msgid "Sunrise"
 msgstr "Alba"
 
-#: src/details.ts:70
+#: src/details.ts:71
 msgid "Sunset"
 msgstr "Tramonto"
 
-#: src/details.ts:71
+#: src/details.ts:72
 msgid "Cloud Cover"
 msgstr "Copertura nuvolosa"
 
-#: src/details.ts:72
+#: src/details.ts:73
 msgid "Sun Countdown"
-msgstr ""
+msgstr "Countdown alba/tramonto"
 
-#: src/details.ts:77 src/layouts/classic.ts:217
-#: src/layouts/defaultlayout.ts:317
+#: src/details.ts:74 src/preferences/generalPage.ts:169
+msgid "Air Quality"
+msgstr "Qualità dell'aria"
+
+#: src/details.ts:79 src/layouts/classic.ts:234 src/layouts/compact.ts:178
+#: src/layouts/defaultlayout.ts:343
 msgid "Invalid"
 msgstr "Non valido"
 
 #: src/errors.ts:57
-msgid "Location unavailable or permission not granted."
-msgstr ""
+#, javascript-format
+msgid "%s requires an API key and host."
+msgstr "%s richiede una chiave API e un host."
 
-#: src/errors.ts:79
+#: src/errors.ts:69 src/preferences/generalPage.ts:425
+msgid "Location unavailable or permission not granted."
+msgstr "Posizione non disponibile o autorizzazione non concessa."
+
+#: src/errors.ts:105
 #, javascript-format
 msgid "Service down (%s)"
-msgstr ""
+msgstr "Servizio non disponibile (%s)"
 
-#: src/extension.ts:368 src/preferences/search.ts:164
+#: src/errors.ts:127
+#, javascript-format
+msgid "%s Only Covers the US"
+msgstr "%s copre solo gli USA"
+
+#: src/extension.ts:439
+msgid "Error!"
+msgstr "Errore!"
+
+#: src/extension.ts:465 src/preferences/generalPage.ts:853
+#: src/preferences/search.ts:205
 msgid "No Internet"
-msgstr "Nessuna connessione ad Internet"
+msgstr "Nessuna connessione a Internet"
 
-#: src/extension.ts:374 src/preferences/generalPage.ts:441
+#: src/extension.ts:471 src/preferences/generalPage.ts:822
 msgid "Unknown Error"
-msgstr ""
+msgstr "Errore sconosciuto"
 
-#: src/lang.ts:126 src/layouts/defaultlayout.ts:246
+#: src/lang.ts:145 src/layouts/defaultlayout.ts:267
 msgid "Today"
 msgstr "Oggi"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Monday"
 msgstr "Lunedì"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Sunday"
 msgstr "Domenica"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Tuesday"
 msgstr "Martedì"
 
-#: src/lang.ts:129
+#: src/lang.ts:148
 msgid "Wednesday"
 msgstr "Mercoledì"
 
-#: src/lang.ts:130
+#: src/lang.ts:149
 msgid "Friday"
 msgstr "Venerdì"
 
-#: src/lang.ts:130
+#: src/lang.ts:149
 msgid "Saturday"
 msgstr "Sabato"
 
-#: src/lang.ts:130
+#: src/lang.ts:149
 msgid "Thursday"
 msgstr "Giovedì"
 
-#: src/layouts/defaultlayout.ts:302
+#: src/layouts/defaultlayout.ts:328
 #, javascript-format
 msgid "H: %s"
 msgstr "Max: %s"
 
-#: src/layouts/defaultlayout.ts:303
+#: src/layouts/defaultlayout.ts:329
 #, javascript-format
 msgid "L: %s"
 msgstr "Min: %s"
 
-#: src/location.ts:64 src/location.ts:74 src/preferences/generalPage.ts:211
+#: src/location.ts:64 src/location.ts:74 src/preferences/generalPage.ts:354
 msgid "My Location"
 msgstr "La mia posizione"
 
@@ -161,25 +180,25 @@ msgstr "%f°E"
 msgid "%f°W"
 msgstr "%f°O"
 
-#: src/popup.ts:34
+#: src/popup.ts:84
 msgid "Weather Data"
 msgstr "Dati meteo"
 
-#: src/popup.ts:92
+#: src/popup.ts:135
 msgid "Refresh"
-msgstr ""
+msgstr "Aggiorna"
 
-#: src/popup.ts:128 src/preferences/aboutPage.ts:90
+#: src/popup.ts:171 src/preferences/aboutPage.ts:90
 msgid "Settings"
 msgstr "Impostazioni"
 
-#: src/popup.ts:247
+#: src/popup.ts:317
 msgid "Retry"
-msgstr ""
+msgstr "Riprova"
 
 #: src/preferences/aboutPage.ts:48
 msgid "About"
-msgstr "Informazioni"
+msgstr "Info"
 
 #: src/preferences/aboutPage.ts:59
 msgid "GitHub Repository"
@@ -187,7 +206,7 @@ msgstr "Repository GitHub"
 
 #: src/preferences/aboutPage.ts:61
 msgid "Support Me"
-msgstr "Supportami"
+msgstr "Sostienimi"
 
 #: src/preferences/aboutPage.ts:70
 msgid "SimpleWeather Version"
@@ -199,122 +218,138 @@ msgstr "Sconosciuto"
 
 #: src/preferences/aboutPage.ts:81
 msgid "Git Hash"
-msgstr ""
+msgstr "Hash Git"
 
 #: src/preferences/aboutPage.ts:93
 msgid "Copy"
 msgstr "Copia"
 
-#: src/preferences/aboutPage.ts:116
+#: src/preferences/aboutPage.ts:118
 msgid "Copied settings JSON to clipboard."
 msgstr "JSON delle impostazioni copiato negli appunti."
 
-#: src/preferences/aboutPage.ts:130
+#: src/preferences/aboutPage.ts:132
 #, javascript-format
 msgid "Contributions and translations are welcome! Read how on %s."
 msgstr "Contributi e traduzioni sono benvenuti! Leggi come su %s."
 
-#: src/preferences/aboutPage.ts:133
+#: src/preferences/aboutPage.ts:135
 #, javascript-format
 msgid "If you like this extension, consider starring it on %s."
 msgstr "Se ti piace questa estensione, valuta di darle una stella su %s."
 
-#: src/preferences/aboutPage.ts:136
+#: src/preferences/aboutPage.ts:138
 msgid "here"
 msgstr "qui"
 
-#: src/preferences/aboutPage.ts:138
+#: src/preferences/aboutPage.ts:140
 #, javascript-format
 msgid "Report bugs or request new features %s."
 msgstr "Segnala bug o richiedi nuove funzioni %s."
 
-#: src/preferences/aboutPage.ts:142 src/preferences/aboutPage.ts:152
+#: src/preferences/aboutPage.ts:144 src/preferences/aboutPage.ts:154
 msgid "Credits"
 msgstr "Riconoscimenti"
 
-#: src/preferences/detailsPage.ts:113
+#: src/preferences/detailsPage.ts:139
 msgid "Details"
 msgstr "Dettagli"
 
-#: src/preferences/detailsPage.ts:120
+#: src/preferences/detailsPage.ts:146
 msgid "Pop-Up"
-msgstr "Pop-Up"
+msgstr "Pop-up"
 
-#: src/preferences/detailsPage.ts:129 src/preferences/generalPage.ts:218
+#: src/preferences/detailsPage.ts:155 src/preferences/generalPage.ts:362
 msgid "System"
 msgstr "Sistema"
 
-#: src/preferences/detailsPage.ts:130
+#: src/preferences/detailsPage.ts:156
 msgid "Light"
 msgstr "Chiaro"
 
-#: src/preferences/detailsPage.ts:131
+#: src/preferences/detailsPage.ts:157
 msgid "Afterdark"
 msgstr "Afterdark"
 
-#: src/preferences/detailsPage.ts:132
+#: src/preferences/detailsPage.ts:158
 msgid "Immersive"
 msgstr "Immersivo"
 
-#: src/preferences/detailsPage.ts:135
+#: src/preferences/detailsPage.ts:161
 msgid "Theme"
 msgstr "Tema"
 
-#: src/preferences/detailsPage.ts:146
+#: src/preferences/detailsPage.ts:172
 msgid "Default"
-msgstr ""
+msgstr "Predefinito"
 
-#: src/preferences/detailsPage.ts:147
+#: src/preferences/detailsPage.ts:173
 msgid "Classic"
-msgstr ""
+msgstr "Classico"
 
-#: src/preferences/detailsPage.ts:150
-msgid "Layout"
-msgstr ""
-
-#: src/preferences/detailsPage.ts:161
-msgid "Highlight Detail Values"
-msgstr ""
-
-#: src/preferences/detailsPage.ts:176
-msgid "Featured Details"
-msgstr ""
+#: src/preferences/detailsPage.ts:174
+msgid "Compact"
+msgstr "Compatto"
 
 #: src/preferences/detailsPage.ts:177
+msgid "Layout"
+msgstr "Layout"
+
+#: src/preferences/detailsPage.ts:188
+msgid "Highlight Detail Values"
+msgstr "Evidenzia i valori dei dettagli"
+
+#: src/preferences/detailsPage.ts:203
+msgid "Featured Details"
+msgstr "Dettagli in evidenza"
+
+#: src/preferences/detailsPage.ts:204
 msgid "Drag-and-drop from bottom to configure the pop-up"
 msgstr "Trascina e rilascia dal basso per configurare il pop-up"
 
-#: src/preferences/detailsPage.ts:184
+#: src/preferences/detailsPage.ts:211
 msgid "Number of Details"
-msgstr ""
+msgstr "Numero di dettagli"
 
-#: src/preferences/detailsPage.ts:332 src/preferences/generalPage.ts:267
+#: src/preferences/detailsPage.ts:357 src/preferences/generalPage.ts:494
 msgid "Panel"
 msgstr "Pannello"
 
-#: src/preferences/detailsPage.ts:335
+#: src/preferences/detailsPage.ts:360
 msgid "None"
 msgstr "Nessuno"
 
-#: src/preferences/detailsPage.ts:347
+#: src/preferences/detailsPage.ts:372
 msgid "Panel Detail"
 msgstr "Dettaglio del pannello"
 
-#: src/preferences/detailsPage.ts:365
+#: src/preferences/detailsPage.ts:390
 msgid "Secondary Panel Detail"
 msgstr "Dettaglio secondario del pannello"
 
-#: src/preferences/detailsPage.ts:377
+#: src/preferences/detailsPage.ts:402
 msgid "Show Condition Icon"
-msgstr "Mostra icona delle condizioni"
+msgstr "Mostra l'icona meteo"
 
-#: src/preferences/detailsPage.ts:387
+#: src/preferences/detailsPage.ts:414
+msgid "Condition Icon Position"
+msgstr "Posizione dell'icona meteo"
+
+#: src/preferences/detailsPage.ts:415
+msgid "After Text"
+msgstr "Dopo il testo"
+
+#: src/preferences/detailsPage.ts:415
+msgid "Before Text"
+msgstr "Prima del testo"
+
+#: src/preferences/detailsPage.ts:426
 msgid "Show Sunrise/Sunset"
 msgstr "Mostra alba/tramonto"
 
-#: src/preferences/detailsPage.ts:398
+#: src/preferences/detailsPage.ts:437
 msgid "Use Countdown for Sun"
-msgstr ""
+msgstr "Mostra il tempo rimanente all'alba o al tramonto"
 
 #: src/preferences/editLocation.ts:33
 #, javascript-format
@@ -332,7 +367,7 @@ msgstr "Nome"
 #: src/preferences/editLocation.ts:69
 #, javascript-format
 msgid "%s (e.g. \"%s\")"
-msgstr ""
+msgstr "%s (es. \"%s\")"
 
 #: src/preferences/editLocation.ts:69
 msgid "Coordinates"
@@ -345,210 +380,391 @@ msgstr "Salva"
 #: src/preferences/editLocation.ts:101
 #, javascript-format
 msgid "View in %s"
-msgstr ""
+msgstr "Visualizza in %s"
 
 #: src/preferences/editLocation.ts:102
 msgid "Open in Browser"
-msgstr ""
+msgstr "Apri nel browser"
 
 #: src/preferences/editLocation.ts:105
 msgid "Open"
-msgstr ""
+msgstr "Apri"
 
 #: src/preferences/editLocation.ts:137
 msgid "Name is required."
-msgstr "È richiesto un nome."
+msgstr "Il nome è obbligatorio."
 
 #: src/preferences/editLocation.ts:142
 msgid "Invalid coordinates entry."
-msgstr "Voce coordinate non valida."
+msgstr "Coordinate non valide."
 
-#: src/preferences/generalPage.ts:43
+#: src/preferences/generalPage.ts:72 src/preferences/locationsPage.ts:177
 msgid "General"
 msgstr "Generale"
 
-#: src/preferences/generalPage.ts:49 src/preferences/generalPage.ts:59
+#: src/preferences/generalPage.ts:78 src/preferences/generalPage.ts:88
 msgid "Units"
 msgstr "Unità"
 
-#: src/preferences/generalPage.ts:50
+#: src/preferences/generalPage.ts:79
 msgid "Configure units of measurement"
-msgstr "Configura unità di misura"
+msgstr "Configura le unità di misura"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:83
 msgid "Custom"
-msgstr "Personalizzato"
+msgstr "Personalizzate"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:83
 msgid "Metric"
 msgstr "Metriche"
 
-#: src/preferences/generalPage.ts:54
-msgid "Nordic"
-msgstr ""
+#: src/preferences/generalPage.ts:83
+msgid "Metric (m/s)"
+msgstr "Metriche (m/s)"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:83
 msgid "UK"
-msgstr "Imperiali"
+msgstr "Britanniche"
 
-#: src/preferences/generalPage.ts:54
+#: src/preferences/generalPage.ts:83
 msgid "US"
-msgstr "US"
+msgstr "Statunitensi"
 
-#: src/preferences/generalPage.ts:67
+#: src/preferences/generalPage.ts:96
 msgid "Fahrenheit"
 msgstr "Fahrenheit"
 
-#: src/preferences/generalPage.ts:68
+#: src/preferences/generalPage.ts:97
 msgid "Celsius"
 msgstr "Celsius"
 
-#: src/preferences/generalPage.ts:84
+#: src/preferences/generalPage.ts:113
 msgid "Speed"
 msgstr "Velocità"
 
-#: src/preferences/generalPage.ts:112
+#: src/preferences/generalPage.ts:141
 msgid "Rain Measurement"
 msgstr "Misura della pioggia"
 
-#: src/preferences/generalPage.ts:126
+#: src/preferences/generalPage.ts:155
 msgid "Distance"
 msgstr "Distanza"
 
-#: src/preferences/generalPage.ts:154
+#: src/preferences/generalPage.ts:166
+msgid "European AQI"
+msgstr "AQI europeo"
+
+#: src/preferences/generalPage.ts:166
+msgid "US AQI"
+msgstr "AQI USA"
+
+#: src/preferences/generalPage.ts:197
+msgid "Arrows"
+msgstr "Frecce"
+
+#: src/preferences/generalPage.ts:197
 msgid "Degrees"
 msgstr "Gradi"
 
-#: src/preferences/generalPage.ts:154
+#: src/preferences/generalPage.ts:197
 msgid "Eight-Point Compass"
-msgstr "Bussola a otto punti"
+msgstr "Rosa dei venti"
 
-#: src/preferences/generalPage.ts:157
+#: src/preferences/generalPage.ts:200
 msgid "Direction"
 msgstr "Direzione"
 
-#: src/preferences/generalPage.ts:169
+#: src/preferences/generalPage.ts:211
+msgid "Simplify Degree Label"
+msgstr "Semplifica il simbolo dei gradi"
+
+#: src/preferences/generalPage.ts:212
+msgid "Simply show \"°\" instead of \"°F\" or \"°C.\""
+msgstr "Mostra solo il simbolo dei gradi, omettendo C e F."
+
+#: src/preferences/generalPage.ts:223
 msgid "Weather Service"
 msgstr "Servizio meteo"
 
-#: src/preferences/generalPage.ts:170
+#: src/preferences/generalPage.ts:224
 msgid "Configure how the weather is attained"
 msgstr "Configura il fornitore del meteo"
 
-#: src/preferences/generalPage.ts:179
+#: src/preferences/generalPage.ts:233
+#, javascript-format
+msgid "%s (USA Only)"
+msgstr "%s (solo USA)"
+
+#: src/preferences/generalPage.ts:238 src/preferences/locationsPage.ts:177
 msgid "Weather Provider"
 msgstr "Fornitore meteo"
 
-#: src/preferences/generalPage.ts:190 src/preferences/generalPage.ts:199
+#: src/preferences/generalPage.ts:247
+msgid "The open-source, most privacy-friendly default."
+msgstr ""
+"Il servizio predefinito: open source e la scelta migliore per la privacy."
+
+#: src/preferences/generalPage.ts:248
+msgid "Requires an account with a One Call 3.0 subscription."
+msgstr "Richiede un account con un abbonamento a One Call 3.0."
+
+#: src/preferences/generalPage.ts:249
+msgid "Recommended primarily for users in mainland China. Requires an account."
+msgstr ""
+"Consigliato soprattutto agli utenti della Cina continentale. Richiede un "
+"account."
+
+#: src/preferences/generalPage.ts:250
+msgid "Requires an account with a One Call by Call subscription."
+msgstr "Richiede un account con un abbonamento a One Call by Call."
+
+#: src/preferences/generalPage.ts:251
+msgid "Official weather data from the US National Weather Service. USA only."
+msgstr "Dati meteorologici ufficiali per gli Stati Uniti. Solo USA."
+
+#: src/preferences/generalPage.ts:264 src/preferences/generalPage.ts:338
 msgid "API Key"
-msgstr ""
+msgstr "Chiave API"
 
-#: src/preferences/generalPage.ts:190 src/preferences/generalPage.ts:199
+#: src/preferences/generalPage.ts:264 src/preferences/generalPage.ts:338
 msgid "API Key (Required)"
-msgstr ""
+msgstr "Chiave API (obbligatoria)"
 
-#: src/preferences/generalPage.ts:212
+#: src/preferences/generalPage.ts:274 src/preferences/generalPage.ts:343
+msgid "API Host"
+msgstr "Host API"
+
+#: src/preferences/generalPage.ts:274 src/preferences/generalPage.ts:343
+msgid "API Host (Required)"
+msgstr "Host API (obbligatorio)"
+
+#: src/preferences/generalPage.ts:284
+msgid "Validate Credentials"
+msgstr "Verifica credenziali"
+
+#: src/preferences/generalPage.ts:288
+msgid "Validate"
+msgstr "Verifica"
+
+#: src/preferences/generalPage.ts:322 src/preferences/search.ts:146
+msgid "API Credentials Warning"
+msgstr "Avviso sulle credenziali API"
+
+#: src/preferences/generalPage.ts:355
 msgid "Configure how your location is found"
-msgstr "Configura come è trovata la tua posizione"
+msgstr "Configura il rilevamento della posizione"
 
-#: src/preferences/generalPage.ts:216 src/preferences/generalPage.ts:217
+#: src/preferences/generalPage.ts:359 src/preferences/generalPage.ts:360
+#: src/preferences/generalPage.ts:361
 msgid "Online"
 msgstr "Online"
 
-#: src/preferences/generalPage.ts:219
+#: src/preferences/generalPage.ts:363
 msgid "Disable"
-msgstr "Disabilita"
+msgstr "Disattivato"
 
-#: src/preferences/generalPage.ts:222
+#: src/preferences/generalPage.ts:366
 msgid "Provider"
 msgstr "Fornitore"
 
-#: src/preferences/generalPage.ts:234
+#: src/preferences/generalPage.ts:404
+msgid "Location is turned off in Settings"
+msgstr "La geolocalizzazione è disattivata nelle impostazioni"
+
+#: src/preferences/generalPage.ts:405
+msgid "Turn it on in the Privacy settings, or try an Online provider instead."
+msgstr ""
+"Attiva la geolocalizzazione nelle impostazioni della privacy oppure prova un "
+"servizio online."
+
+#: src/preferences/generalPage.ts:411
+msgid "Checking My Location…"
+msgstr "Rilevamento della posizione…"
+
+#: src/preferences/generalPage.ts:416
+msgid "Found your location"
+msgstr "Posizione rilevata"
+
+#: src/preferences/generalPage.ts:421
+msgid "Geoclue couldn't find your location"
+msgstr "GeoClue non è riuscito a rilevare la posizione"
+
+#: src/preferences/generalPage.ts:422 src/preferences/generalPage.ts:426
+msgid "Try an Online provider instead."
+msgstr "Prova un servizio online."
+
+#: src/preferences/generalPage.ts:429
+msgid "My Location didn't work"
+msgstr "Impossibile rilevare la posizione"
+
+#: src/preferences/generalPage.ts:430
+msgid "Check the system log for details, or try a different provider."
+msgstr ""
+"Consulta il registro di sistema per maggiori dettagli oppure prova un altro "
+"fornitore."
+
+#: src/preferences/generalPage.ts:461
 msgid "Refresh Interval (Minutes)"
 msgstr "Intervallo di aggiornamento (minuti)"
 
-#: src/preferences/generalPage.ts:252
+#: src/preferences/generalPage.ts:479
 msgid "Accessibility"
 msgstr "Accessibilità"
 
-#: src/preferences/generalPage.ts:253
+#: src/preferences/generalPage.ts:480
 msgid "Configure accessibility features"
 msgstr "Configura le funzioni di accessibilità"
 
-#: src/preferences/generalPage.ts:256
+#: src/preferences/generalPage.ts:483
 msgid "High Contrast"
 msgstr "Alto contrasto"
 
-#: src/preferences/generalPage.ts:268
+#: src/preferences/generalPage.ts:495
 msgid "Configure the panel"
-msgstr ""
+msgstr "Configura il pannello"
 
-#: src/preferences/generalPage.ts:272
+#: src/preferences/generalPage.ts:499
 msgid "Center"
 msgstr "Centro"
 
-#: src/preferences/generalPage.ts:272
+#: src/preferences/generalPage.ts:499
 msgid "Left"
 msgstr "Sinistra"
 
-#: src/preferences/generalPage.ts:272
+#: src/preferences/generalPage.ts:499
 msgid "Right"
 msgstr "Destra"
 
-#: src/preferences/generalPage.ts:275
+#: src/preferences/generalPage.ts:502
 msgid "Side of Panel"
 msgstr "Posizione sul pannello"
 
-#: src/preferences/generalPage.ts:288
+#: src/preferences/generalPage.ts:515
 msgid "Order in Panel"
 msgstr "Ordine nel pannello"
 
-#: src/preferences/generalPage.ts:305
+#: src/preferences/generalPage.ts:532
 msgid "Pop-Up Offset"
-msgstr ""
+msgstr "Spostamento del pop-up"
 
-#: src/preferences/generalPage.ts:306
+#: src/preferences/generalPage.ts:533
 msgid "Horizontal pop-up offset from 0–100."
-msgstr ""
+msgstr "Spostamento orizzontale del pop-up da 0 a 100."
 
-#: src/preferences/generalPage.ts:346
-msgid "Use Symbolic Icons in Panel"
-msgstr ""
-
-#: src/preferences/generalPage.ts:356
-msgid "Always Use Packaged Icons"
-msgstr ""
-
-#: src/preferences/generalPage.ts:367
+#: src/preferences/generalPage.ts:575
 msgid "Show Refresh Button"
-msgstr ""
+msgstr "Mostra il pulsante di aggiornamento"
 
-#: src/preferences/generalPage.ts:378
+#: src/preferences/generalPage.ts:586
 msgid "Hide Error Popup"
-msgstr ""
+msgstr "Nascondi il pop-up di errore"
 
-#: src/preferences/generalPage.ts:379
+#: src/preferences/generalPage.ts:587
 msgid "If the popup just says Error, don't even show it."
-msgstr ""
+msgstr "Nascondi il pop-up se mostra solo un messaggio di errore."
 
-#: src/preferences/generalPage.ts:414
+#: src/preferences/generalPage.ts:598
+msgid "Hide GNOME Weather in Date Menu"
+msgstr "Nascondi Meteo di GNOME nel menu della data"
+
+#: src/preferences/generalPage.ts:599
+msgid "Remove the built-in weather section shown under the calendar."
+msgstr "Rimuove la sezione meteo integrata sotto il calendario."
+
+#: src/preferences/generalPage.ts:611
+msgid "Icons"
+msgstr "Icone"
+
+#: src/preferences/generalPage.ts:612
+msgid "Configure the weather icons"
+msgstr "Configura le icone meteo"
+
+#: src/preferences/generalPage.ts:633
+msgid "Icon Theme"
+msgstr "Tema delle icone"
+
+#: src/preferences/generalPage.ts:634
+msgid ""
+"Icon theme used for weather icons. *Packaged uses the icons included with "
+"the extension."
+msgstr ""
+"Tema utilizzato per le icone meteo. *Integrato utilizza le icone incluse "
+"nell'estensione."
+
+#: src/preferences/generalPage.ts:635 src/preferences/generalPage.ts:682
+msgid "Packaged*"
+msgstr "Integrato*"
+
+#: src/preferences/generalPage.ts:635 src/preferences/generalPage.ts:682
+msgid "System Default"
+msgstr "Predefinito di sistema"
+
+#: src/preferences/generalPage.ts:655
+msgid "Use Symbolic Icons in Pop-Up"
+msgstr "Usa icone simboliche nel pop-up"
+
+#: src/preferences/generalPage.ts:679
+msgid "Panel Icon Theme"
+msgstr "Tema delle icone del pannello"
+
+#: src/preferences/generalPage.ts:680
+msgid "Icon theme used for the weather icon in the panel."
+msgstr "Tema utilizzato per l'icona meteo nel pannello."
+
+#: src/preferences/generalPage.ts:682
+msgid "Same as Icon Theme"
+msgstr "Stesso tema"
+
+#: src/preferences/generalPage.ts:703
+msgid "Use Symbolic Icons in Panel"
+msgstr "Usa icone simboliche nel pannello"
+
+#: src/preferences/generalPage.ts:761
 msgid "API Key Warning"
-msgstr ""
+msgstr "Avviso sulla chiave API"
 
-#: src/preferences/generalPage.ts:437
+#: src/preferences/generalPage.ts:795
 msgid "Key is invalid or is not subscribed to the One Call 3.0 API."
 msgstr ""
+"La chiave non è valida o non è associata a un abbonamento all'API One Call "
+"3.0."
 
-#: src/preferences/generalPage.ts:441
+#: src/preferences/generalPage.ts:804
+msgid "Key is invalid or is not subscribed to the One Call by Call plan."
+msgstr ""
+"La chiave non è valida o non è associata a un abbonamento al piano One Call "
+"by Call."
+
+#: src/preferences/generalPage.ts:822
 #, javascript-format
 msgid "Error when validating API Key: %s"
-msgstr ""
+msgstr "Errore durante la verifica della chiave API: %s"
+
+#: src/preferences/generalPage.ts:833
+msgid "Host is required."
+msgstr "L'host è obbligatorio."
+
+#: src/preferences/generalPage.ts:843
+msgid "Key or host is invalid."
+msgstr "La chiave o l'host non sono validi."
+
+#: src/preferences/generalPage.ts:848
+msgid "Host is invalid."
+msgstr "L'host non è valido."
+
+#: src/preferences/generalPage.ts:854
+msgid "The API Host returned an invalid response."
+msgstr "L'host API ha restituito una risposta non valida."
+
+#: src/preferences/generalPage.ts:855
+msgid "Error when validating credentials."
+msgstr "Errore durante la verifica delle credenziali."
 
 #: src/preferences/locationsPage.ts:57 src/preferences/locationsPage.ts:80
 msgid "Locations"
 msgstr "Località"
 
-#: src/preferences/locationsPage.ts:70 src/preferences/search.ts:80
+#: src/preferences/locationsPage.ts:70 src/preferences/search.ts:96
 msgid "Add"
 msgstr "Aggiungi"
 
@@ -566,51 +782,67 @@ msgstr "Aggiungi qui"
 
 #: src/preferences/locationsPage.ts:146
 msgid "Add By Coords"
-msgstr ""
+msgstr "Aggiungi tramite coordinate"
 
-#: src/preferences/locationsPage.ts:214
+#: src/preferences/locationsPage.ts:162
+msgid "Location Search"
+msgstr "Ricerca località"
+
+#: src/preferences/locationsPage.ts:168
+msgid "Search Provider"
+msgstr "Fornitore di ricerca"
+
+#: src/preferences/locationsPage.ts:176
+#, javascript-format
+msgid ""
+"QWeather requires you to input your credentials in the %s section in %s."
+msgstr ""
+"QWeather richiede l'inserimento delle credenziali nella sezione %s di %s."
+
+#: src/preferences/locationsPage.ts:246
 #, javascript-format
 msgid "Are you sure you want delete %s?"
 msgstr "Confermi di voler eliminare %s?"
 
-#: src/preferences/locationsPage.ts:215
+#: src/preferences/locationsPage.ts:247
 msgid "Cancel"
 msgstr "Annulla"
 
-#: src/preferences/locationsPage.ts:215
+#: src/preferences/locationsPage.ts:247
 msgid "Delete"
 msgstr "Elimina"
 
-#: src/preferences/locationsPage.ts:256
+#: src/preferences/locationsPage.ts:288
 #, javascript-format
 msgid "Internal Error: %s"
 msgstr "Errore interno: %s"
 
-#: src/preferences/locationsPage.ts:257
+#: src/preferences/locationsPage.ts:289
 msgid "Internal Error"
 msgstr "Errore interno"
 
-#: src/preferences/locationsPage.ts:282
+#: src/preferences/locationsPage.ts:314
 msgid "Something else edited the locations."
-msgstr "Qualcos'altro ha modificato le località."
+msgstr "Le località sono state modificate altrove."
 
-#: src/preferences/search.ts:50
+#: src/preferences/search.ts:66
 msgid "Search Location"
 msgstr "Cerca una località"
 
-#: src/preferences/search.ts:59
+#: src/preferences/search.ts:75
 msgid "City, Neighborhood, etc."
 msgstr "Città, quartiere, ecc."
 
-#: src/preferences/search.ts:64
+#: src/preferences/search.ts:80
 msgid "Search"
 msgstr "Cerca"
 
-#: src/preferences/search.ts:212
+#: src/preferences/search.ts:261 src/preferences/search.ts:313
+#: src/preferences/search.ts:364
 msgid "No results."
 msgstr "Nessun risultato."
 
-#: src/preferences/search.ts:217
+#: src/preferences/search.ts:271 src/preferences/search.ts:374
 msgid "No copyright information available."
 msgstr "Nessuna informazione sul copyright disponibile."
 
@@ -621,9 +853,9 @@ msgid ""
 "\tError - %s\n"
 "Please consider submitting a bug report on GitHub."
 msgstr ""
-"SimpleWeather non sa come gestire la tua localizzazione.\n"
-"\t<unk> Errore - %s\n"
-"Si consideri la possibilità di inviare una segnalazione di bug su GitHub."
+"SimpleWeather non supporta le tue impostazioni locali.\n"
+"\tErrore - %s\n"
+"Se possibile, segnala il problema su GitHub."
 
 #: src/prefs.ts:77
 msgid "Don't Show Again"
@@ -637,86 +869,91 @@ msgstr "Ignora"
 msgid "Open GitHub"
 msgstr "Apri GitHub"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "E"
 msgstr "E"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "N"
 msgstr "N"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "NE"
 msgstr "NE"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "NW"
 msgstr "NO"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "S"
 msgstr "S"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "SE"
 msgstr "SE"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "SW"
 msgstr "SO"
 
-#: src/units.ts:133
+#: src/units.ts:135
 msgid "W"
 msgstr "O"
 
-#: src/units.ts:302
+#: src/units.ts:345
 msgid "Now"
-msgstr ""
+msgstr "Adesso"
 
-#: src/units.ts:303
+#: src/units.ts:346
+#, javascript-format
+msgid "%d d"
+msgstr "%d g"
+
+#: src/units.ts:347
 #, javascript-format
 msgid "%d h"
-msgstr ""
+msgstr "%d h"
 
-#: src/units.ts:304
+#: src/units.ts:348
 #, javascript-format
 msgid "%d min"
-msgstr ""
+msgstr "%d min"
 
-#: src/weather.ts:109
+#: src/weather.ts:125
 msgid "Clear"
 msgstr "Sereno"
 
-#: src/weather.ts:109
+#: src/weather.ts:125
 msgid "Sunny"
 msgstr "Soleggiato"
 
-#: src/weather.ts:111
+#: src/weather.ts:127
 msgid "Cloudy"
 msgstr "Nuvoloso"
 
-#: src/weather.ts:113
+#: src/weather.ts:129
 msgid "Rainy"
 msgstr "Pioggia"
 
-#: src/weather.ts:115
+#: src/weather.ts:131
 msgid "Snowy"
 msgstr "Neve"
 
-#: src/weather.ts:117
+#: src/weather.ts:133
 msgid "Stormy"
 msgstr "Temporale"
 
-#: src/weather.ts:119
+#: src/weather.ts:135
 msgid "Windy"
-msgstr "Vento"
+msgstr "Ventoso"
 
-#: src/welcome.ts:53
+#: src/welcome.ts:96
 #, javascript-format
 msgid "Welcome to %s"
 msgstr "Benvenuto in %s"
 
-#: src/welcome.ts:74
+#: src/welcome.ts:117
 #, javascript-format
 msgid ""
 "%s occasionally connects to the selected weather service. By default, it "
@@ -733,26 +970,26 @@ msgstr ""
 "  •  %s, per la ricerca di località per nome\n"
 "\n"
 
-#: src/welcome.ts:83
+#: src/welcome.ts:126
 #, javascript-format
 msgid "Thank you for installing %s!"
 msgstr "Grazie per aver installato %s!"
 
-#: src/welcome.ts:99
+#: src/welcome.ts:142
 msgid "Abort"
 msgstr "Interrompi"
 
-#: src/welcome.ts:151
+#: src/welcome.ts:187
 msgid "Manual Configuration"
-msgstr ""
+msgstr "Configurazione manuale"
 
-#: src/welcome.ts:171
+#: src/welcome.ts:207
 msgid "Failed to detect location."
-msgstr ""
+msgstr "Impossibile rilevare la posizione."
 
-#: src/welcome.ts:174
+#: src/welcome.ts:210
 msgid "Please configure your location and units manually."
-msgstr ""
+msgstr "Imposta manualmente la posizione e le unità di misura."
 
 #~ msgid "Configure the panel and pop-up"
 #~ msgstr "Configura il pannello e il pop-up"

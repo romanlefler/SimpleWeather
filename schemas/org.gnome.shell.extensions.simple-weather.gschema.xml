@@ -15,6 +15,8 @@
         <value value="1" nick="open-meteo" />
         <value value="2" nick="openweathermap" />
         <value value="3" nick="qweather" />
+        <value value="4" nick="openweathermap4" />
+        <value value="5" nick="nws" />
     </enum>
     <enum id="org.gnome.shell.extensions.simple-weather.search-provider">
         <value value="0" nick="nominatim" />
@@ -39,6 +41,7 @@
     <enum id="org.gnome.shell.extensions.simple-weather.direction-unit">
         <value value="1" nick="degrees" />
         <value value="2" nick="eight-point" />
+        <value value="3" nick="arrows" />
     </enum>
     <enum id="org.gnome.shell.extensions.simple-weather.pressure-unit">
         <value value="1" nick="inHg" />
@@ -57,6 +60,10 @@
         <value value="3" nick="ft" />
         <value value="4" nick="meter" />
     </enum>
+    <enum id="org.gnome.shell.extensions.simple-weather.air-quality-unit">
+        <value value="1" nick="us-aqi" />
+        <value value="2" nick="european-aqi" />
+    </enum>
     <enum id="org.gnome.shell.extensions.simple-weather.panel-box">
         <value value="0" nick="right" />
         <value value="1" nick="center" />
@@ -65,6 +72,17 @@
     <enum id="org.gnome.shell.extensions.simple-weather.popup-layout">
         <value value="0" nick="default-layout" />
         <value value="1" nick="classic" />
+        <value value="2" nick="compact" />
+    </enum>
+    <enum id="org.gnome.shell.extensions.simple-weather.panel-icon-source">
+        <value value="0" nick="match" />
+        <value value="1" nick="packaged" />
+        <value value="2" nick="system" />
+        <value value="3" nick="theme" />
+    </enum>
+    <enum id="org.gnome.shell.extensions.simple-weather.panel-icon-position">
+        <value value="0" nick="after" />
+        <value value="1" nick="before" />
     </enum>
     <schema id="org.gnome.shell.extensions.simple-weather" path="/org/gnome/shell/extensions/simple-weather/">
 
@@ -102,6 +120,12 @@
             <summary>My Location Refresh Minutes</summary>
         </key>
 
+        <key name="my-loc-status" type="(is)">
+            <default>(0, '')</default>
+            <summary>My Location Status</summary>
+            <description>Set by the extension: the My Location provider last looked up and how it went, so Preferences can warn when it doesn't work.</description>
+        </key>
+
         <key name="dont-check-locales" type="b">
             <default>false</default>
             <summary>Supress dialog that says there's a bug in handling your locales</summary>
@@ -127,6 +151,11 @@
             <summary>Direction Unit</summary>
         </key>
 
+        <key name="simplify-degree-label" type="b">
+            <default>true</default>
+            <summary>Show only the degree symbol instead of including F or C</summary>
+        </key>
+
         <key name="pressure-unit" enum="org.gnome.shell.extensions.simple-weather.pressure-unit">
             <default>'hPa'</default>
             <summary>Pressure Unit</summary>
@@ -140,6 +169,11 @@
         <key name="distance-unit" enum="org.gnome.shell.extensions.simple-weather.distance-unit">
             <default>'km'</default>
             <summary>Distance Unit</summary>
+        </key>
+
+        <key name="air-quality-unit" enum="org.gnome.shell.extensions.simple-weather.air-quality-unit">
+            <default>'european-aqi'</default>
+            <summary>Air Quality Unit</summary>
         </key>
 
         <key name="unit-preset" enum="org.gnome.shell.extensions.simple-weather.unit-preset">
@@ -170,6 +204,11 @@
         <key name="classic-details-list" type="as">
             <default>[ 'feelsLike', 'humidity', 'pressure', 'windSpeedAndDir', 'gusts' ]</default>
             <summary>Current weather details in the Classic pop-up</summary>
+        </key>
+
+        <key name="compact-details-list" type="as">
+            <default>[]</default>
+            <summary>Current weather details in the Compact pop-up</summary>
         </key>
 
         <key name="highlight-detail-values" type="b">
@@ -208,6 +247,11 @@
             <summary>Show condition icon in the panel</summary>
         </key>
 
+        <key name="panel-icon-position" enum="org.gnome.shell.extensions.simple-weather.panel-icon-position">
+            <default>'after'</default>
+            <summary>Show the condition icon before or after the text in the panel</summary>
+        </key>
+
         <key name="theme" type="s">
             <default>''</default>
             <summary>The theme or a blank string</summary>
@@ -218,14 +262,40 @@
             <summary>Use symbolic icons</summary>
         </key>
 
+        <key name="symbolic-icons-popup" type="b">
+            <default>false</default>
+            <summary>Use symbolic icons in the pop-up</summary>
+        </key>
+
         <key name="always-packaged-icons" type="b">
             <default>false</default>
             <summary>Always use the icons packaged with the extension</summary>
         </key>
 
+        <key name="icon-theme-name" type="s">
+            <default>''</default>
+            <summary>Icon theme for weather icons, or empty to use the default theme</summary>
+        </key>
+
+        <key name="panel-icon-source" enum="org.gnome.shell.extensions.simple-weather.panel-icon-source">
+            <default>'match'</default>
+            <summary>Where the panel icon comes from</summary>
+            <description>Match the pop-up icons, use packaged icons, use the system icon theme, or use panel-icon-theme-name.</description>
+        </key>
+
+        <key name="panel-icon-theme-name" type="s">
+            <default>''</default>
+            <summary>Icon theme for the panel icon when panel-icon-source is theme</summary>
+        </key>
+
         <key name="hide-err-popup" type="b">
             <default>false</default>
             <summary>Don't show the popup if it's just showing an error</summary>
+        </key>
+
+        <key name="hide-stock-weather" type="b">
+            <default>false</default>
+            <summary>Hide GNOME's built-in weather in the date menu</summary>
         </key>
 
         <key name="show-refresh-button" type="b">

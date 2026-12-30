@@ -33,9 +33,10 @@ CSSOUT		 := $(BUILD)/stylesheet.css
 MOS          := $(POFILES:$(PO)/%.po=$(BUILD)/locale/%/LC_MESSAGES/$(UUID).mo)
 
 RESJS	     := $(BUILD)/resource.js
-GITHASH     := $(shell git rev-parse --short HEAD)
+GITHASH      := $(shell git rev-parse --short HEAD)
 jsvar         = printf "const $(1) = \`$(2)\`;\n"
 jsvarfile     = printf "const $(1) = \`%s\`;\n" "$$(cat $(2))"
+TSC          := ./node_modules/.bin/tsc
 
 # Packages should use make DESTDIR=... for packaging
 ifeq ($(strip $(DESTDIR)),)
@@ -87,8 +88,7 @@ ts: $(BUILD)/extension.js
 
 # Build files with tsc
 $(BUILD)/extension.js $(BUILD)/resource.js: $(SRCS) $(AUTHORS) ./node_modules/.package-lock.json
-	printf -- 'NEEDED: tsc\n'
-	tsc
+	$(TSC)
 	@touch $(BUILD)/extension.js
 
 $(SCHEMAOUT): $(SCHEMASRC)

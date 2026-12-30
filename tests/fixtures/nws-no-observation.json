@@ -1,0 +1,169 @@
+{
+  "lat": 40.7128,
+  "lon": -74.006,
+  "grid": {
+    "properties": {
+      "temperature": {
+        "values": [
+          {
+            "validTime": "2099-01-01T11:00:00+00:00/PT3H",
+            "value": 5
+          },
+          {
+            "validTime": "2099-01-01T14:00:00+00:00/P1DT10H",
+            "value": 10
+          },
+          {
+            "validTime": "2099-01-03T00:00:00+00:00/PT5H",
+            "value": 0
+          }
+        ],
+        "uom": "wmoUnit:degC"
+      },
+      "apparentTemperature": {
+        "values": [
+          {
+            "validTime": "2099-01-01T11:00:00+00:00/P2D",
+            "value": 2
+          }
+        ],
+        "uom": "wmoUnit:degC"
+      },
+      "windSpeed": {
+        "values": [
+          {
+            "validTime": "2099-01-01T11:00:00+00:00/P2D",
+            "value": 16.09344
+          }
+        ],
+        "uom": "wmoUnit:km_h-1"
+      },
+      "windGust": {
+        "values": [
+          {
+            "validTime": "2099-01-01T11:00:00+00:00/P2D",
+            "value": 32.18688
+          }
+        ],
+        "uom": "wmoUnit:km_h-1"
+      },
+      "windDirection": {
+        "values": [
+          {
+            "validTime": "2099-01-01T11:00:00+00:00/P2D",
+            "value": 200
+          }
+        ],
+        "uom": "wmoUnit:degree_(angle)"
+      },
+      "relativeHumidity": {
+        "values": [
+          {
+            "validTime": "2099-01-01T11:00:00+00:00/P2D",
+            "value": 70
+          }
+        ],
+        "uom": "wmoUnit:percent"
+      },
+      "pressure": {
+        "values": []
+      },
+      "skyCover": {
+        "values": [
+          {
+            "validTime": "2099-01-01T11:00:00+00:00/PT3H",
+            "value": 95
+          },
+          {
+            "validTime": "2099-01-01T14:00:00+00:00/P1DT10H",
+            "value": 20
+          }
+        ],
+        "uom": "wmoUnit:percent"
+      },
+      "probabilityOfPrecipitation": {
+        "values": [
+          {
+            "validTime": "2099-01-01T11:00:00+00:00/PT2H",
+            "value": 10
+          },
+          {
+            "validTime": "2099-01-01T13:00:00+00:00/PT2H",
+            "value": 40
+          },
+          {
+            "validTime": "2099-01-01T15:00:00+00:00/P1DT9H",
+            "value": 80
+          }
+        ],
+        "uom": "wmoUnit:percent"
+      },
+      "weather": {
+        "values": [
+          {
+            "validTime": "2099-01-01T11:00:00+00:00/PT2H",
+            "value": [
+              {
+                "coverage": "slight_chance",
+                "weather": "rain",
+                "intensity": "light",
+                "attributes": []
+              }
+            ]
+          },
+          {
+            "validTime": "2099-01-01T13:00:00+00:00/PT1H",
+            "value": [
+              {
+                "coverage": "chance",
+                "weather": "rain_showers",
+                "intensity": "light",
+                "attributes": []
+              }
+            ]
+          },
+          {
+            "validTime": "2099-01-01T14:00:00+00:00/PT1H",
+            "value": [
+              {
+                "coverage": "likely",
+                "weather": "thunderstorms",
+                "intensity": null,
+                "attributes": []
+              },
+              {
+                "coverage": "likely",
+                "weather": "rain",
+                "intensity": "heavy",
+                "attributes": []
+              }
+            ]
+          },
+          {
+            "validTime": "2099-01-01T15:00:00+00:00/PT9H",
+            "value": [
+              {
+                "coverage": null,
+                "weather": null,
+                "intensity": null,
+                "attributes": []
+              }
+            ]
+          },
+          {
+            "validTime": "2099-01-02T00:00:00+00:00/P1D",
+            "value": [
+              {
+                "coverage": "definite",
+                "weather": "snow",
+                "intensity": "moderate",
+                "attributes": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "observation": null
+}

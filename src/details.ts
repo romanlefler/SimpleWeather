@@ -34,7 +34,8 @@ export enum Details {
     SUNRISE = "sunrise",
     SUNSET = "sunset",
     CLOUD_COVER = "cloudCover",
-    SUN_EVENT_COUNTDOWN = "sunEventCountdown"
+    SUN_EVENT_COUNTDOWN = "sunEventCountdown",
+    AIR_QUALITY = "airQuality"
 }
 
 /**
@@ -69,7 +70,8 @@ export const detailName : IDetails = {
     sunrise: _g("Sunrise"),
     sunset: _g("Sunset"),
     cloudCover: _g("Cloud Cover"),
-    sunEventCountdown: _g("Sun Countdown")
+    sunEventCountdown: _g("Sun Countdown"),
+    airQuality: _g("Air Quality")
 };
 
 export function displayDetail(w : Weather, detail : Details, gettext : (s : string) => string,
@@ -78,13 +80,15 @@ export function displayDetail(w : Weather, detail : Details, gettext : (s : stri
 
     const value = w[detail];
     let fmt: string;
-    if (typeof (value as any)?.display === "function") {
+    if(value === null) {
+        fmt = "\u2014";
+    } else if (typeof (value as any)?.display === "function") {
         fmt = (value as Displayable).display(cfg);
     } else if(value instanceof Date) {
         fmt = displayTime(value, cfg);
     } else if (typeof value === "number") {
         fmt = `${Math.round(value)}`;
-    } else throw new Error("Detail must implement Displayable or be a Date or number.");
+    } else throw new Error("Detail must implement Displayable or be a Date, number, or null.");
 
     if(onlyValue) return fmt;
     const name = detailName[detail] as string;

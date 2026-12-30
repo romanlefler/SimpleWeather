@@ -59,3 +59,16 @@ test("QWeather parses its JSON responses into Weather", () => {
         sunEventCountdownType: "Countdown"
     });
 });
+
+test("QWeather details it leaves out are null instead of 0", () => {
+    const snapshot = parseFixture("qweather", "qweather-missing");
+    assert.equal(snapshot.gustsMph, null);
+    assert.equal(snapshot.pressureInHg, null);
+    assert.equal(snapshot.uvIndex, null);
+    assert.equal(snapshot.precipitationInches, null);
+    assert.equal(snapshot.cloudCoverPercent, null);
+    assert.equal(snapshot.humidityPercent, null);
+    assert.equal(snapshot.windMph, 1);
+    assert.equal(snapshot.windDirectionDegrees, null);
+    assert.equal(snapshot.windSpeedAndDirection, "1 mph");
+});

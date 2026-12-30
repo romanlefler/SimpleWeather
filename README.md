@@ -21,6 +21,7 @@ Consult the [gallery](./docs/gallery.md) for more screenshots.
 - View the current conditions in the top bar
 - Hourly and weekly forecasts
 - Configurable weather details, including rain chance, humidity, wind, and more
+- Handles no Internet gracefully and caches weather
 
 ### Locations
 
@@ -31,7 +32,7 @@ Consult the [gallery](./docs/gallery.md) for more screenshots.
 
 ### Customization
 
-- Choose from US, UK, Metric, Nordic, or a custom mix of units
+- Choose from US, UK, Metric, or a custom mix of units
 - Auto-configuration selects the appropriate units based on your country
 - Customize the details shown in the panel and pop-up
 - Multiple themes and layouts, including a theme that looks like OpenWeather Refined
@@ -39,7 +40,8 @@ Consult the [gallery](./docs/gallery.md) for more screenshots.
 ### Weather Providers
 
 - Open-Meteo works out of the box with no API key
-- OpenWeatherMap is available with your own [One Call 3.0 API key](https://home.openweathermap.org/subscriptions/unauth_subscribe/onecall_30/base)
+- NWS (US National Weather Service) works with no API key for locations in the US
+- OpenWeatherMap is available with your own [One Call 4.0 API key](https://home.openweathermap.org/subscriptions/unauth_subscribe/onecall_40/base)
 - Does not depend on GNOME Weather
 
 ## Installation
@@ -60,6 +62,7 @@ SimpleWeather may also be available through distribution package managers.
 - **ALT Linux Sisyphus**: [gnome-shell-extension-simple-weather](https://pkgs.org/download/gnome-shell-extension-simple-weather)
 - **AUR** *(Arch Linux)*: [gnome-shell-extension-simpleweather](https://aur.archlinux.org/packages/gnome-shell-extension-simpleweather)
 - **FreeBSD**: [gnome-shell-extension-simple-weather](https://www.freshports.org/deskutils/gnome-shell-extension-simple-weather/)
+- **Nix (Nixpkgs)**: [gnomeExtensions.simpleweather](https://mynixos.com/nixpkgs/package/gnomeExtensions.simpleweather)
 
 ### Manual Installation
 

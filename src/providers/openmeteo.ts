@@ -17,14 +17,16 @@
 
 import { Config } from "../config.js";
 import { LibSoup } from "../libsoup.js";
-import { Direction, Percentage, Pressure, RainMeasurement, RainMeasurementUnits, RainRate, Speed, SpeedAndDir, Temp, Countdown } from "../units.js";
+import { AirQuality, Direction, Percentage, Pressure, RainMeasurement, RainMeasurementUnits, RainRate, Speed, SpeedAndDir, Temp, Countdown } from "../units.js";
 import { Condition, Forecast, PrecipitationForecast, Weather, gettextCondit } from "../weather.js";
 import { getGIconName, Icons } from "../icons.js"
 import { Provider } from "./provider.js";
 import { getTimezoneName } from "../utils.js";
 import { Location } from "../location.js";
+import { airQualityOrNull } from "../airQuality.js";
 
 const ENDPOINT = "https://api.open-meteo.com/v1/forecast";
+const AIR_QUALITY_ENDPOINT = "https://air-quality-api.open-meteo.com/v1/air-quality";
 
 export class OpenMeteo implements Provider {
 
@@ -74,13 +76,51 @@ export class OpenMeteo implements Provider {
         return response.body;
     }
 
-    async fetchWeather() : Promise<Weather> {
-        const loc = this.#config.getMainLocation();
-        const body = await this.#requestWeatherJson(loc);
-        return this.parseWeatherJson(body, loc);
+    async #requestAirQualityJson(loc : Location) : Promise<any> {
+        const coords = await loc.latLon();
+        const params = {
+            latitude: String(coords.lat),
+            longitude: String(coords.lon),
+            current: "pm2_5,pm10,ozone,nitrogen_dioxide,sulphur_dioxide,carbon_monoxide"
+        };
+
+        const response = await this.#soup.fetchJson(AIR_QUALITY_ENDPOINT, params, false);
+        if(!response.is2xx) {
+            throw new Error(
+                `Open-Meteo Air Quality gave status code ${response.status}. ` +
+                `Reason: ${response.body?.reason ?? "None Given"}`
+            );
+        }
+
+        return response.body;
     }
 
-    parseWeatherJson(body : any, loc : Location) : Weather {
+    async fetchWeather() : Promise<Weather> {
+        const loc = this.#config.getMainLocation();
+        const [ body, airQuality ] = await Promise.all([
+            this.#requestWeatherJson(loc),
+            airQualityOrNull(
+                this.#requestAirQualityJson(loc).then(b => this.parseAirQualityJson(b)),
+                this.nameKey
+            )
+        ]);
+        return { ...this.parseWeatherJson(body, loc), airQuality };
+    }
+
+    parseAirQualityJson(body : any) : AirQuality | null {
+        // Concentrations are in µg/m³
+        const cur = body.current;
+        return AirQuality.fromConcentrations({
+            pm2_5: cur?.pm2_5,
+            pm10: cur?.pm10,
+            o3: cur?.ozone,
+            no2: cur?.nitrogen_dioxide,
+            so2: cur?.sulphur_dioxide,
+            co: cur?.carbon_monoxide
+        });
+    }
+
+    parseWeatherJson(body : any, loc : Location) : Omit<Weather, "airQuality"> {
         const cur = body.current!;
         const daily = body.daily!;
         const hourly = body.hourly!;
@@ -162,8 +202,6 @@ export class OpenMeteo implements Provider {
                 precipChancePercent: hourly.precipitation_probability[i]
             });
         }
-
-        if(precipForecast) for(let l of precipForecast.levels) console.log(`Level ${l.display(this.#config, true)}`);
 
         return {
             condit,

@@ -17,11 +17,13 @@
 
 import GLib from "gi://GLib";
 import Gio from "gi://Gio";
-import { DirectionUnits, DistanceUnits, PressureUnits, RainMeasurementUnits, SpeedUnits, TempUnits } from "./units.js";
+import { AirQualityUnits, DirectionUnits, DistanceUnits, PressureUnits, RainMeasurementUnits, SpeedUnits, TempUnits } from "./units.js";
 import { Location } from "./location.js";
 import { MyLocationProvider } from "./myLocation.js";
+import { MyLocationStatus } from "./myLocationStatus.js";
 import { WeatherProviderKeys } from "./providers/provider.js";
 import { Details } from "./details.js";
+import { PanelIconSource } from "./icons.js";
 
 export enum UnitPreset {
     Custom = 0,
@@ -33,13 +35,30 @@ export enum UnitPreset {
 
 export enum PopupLayout {
     Default = 0,
-    Classic = 1
+    Classic = 1,
+    Compact = 2
+}
+
+export function detailsListKey(layout : PopupLayout) : string {
+    switch(layout) {
+        case PopupLayout.Default:
+            return "details-list";
+        case PopupLayout.Classic:
+            return "classic-details-list";
+        case PopupLayout.Compact:
+            return "compact-details-list";
+    }
 }
 
 export enum SearchProvider {
     Nominatim,
     QWeather,
     OpenMeteo
+}
+
+export enum PanelIconPosition {
+    After = 0,
+    Before = 1
 }
 
 export type PanelBox = "right" | "center" | "left";
@@ -176,6 +195,22 @@ export class Config {
         this.#addId(id);
     }
 
+    /**
+     * @returns The provider last looked up, or 0 if none has been, and how it went.
+     */
+    getMyLocationStatus() : [MyLocationProvider | 0, MyLocationStatus] {
+        const [provider, status] = this.#settings.get_value("my-loc-status")
+            .deepUnpack() as [number, string];
+        return [provider, status as MyLocationStatus];
+    }
+
+    setMyLocationStatus(provider : MyLocationProvider, status : MyLocationStatus) {
+        // Avoids writing to disk on every refresh
+        const [oldProvider, oldStatus] = this.getMyLocationStatus();
+        if(oldProvider === provider && oldStatus === status) return;
+        this.#settings.set_value("my-loc-status", new GLib.Variant("(is)", [provider, status]));
+    }
+
     getMyLocationRefreshMin() : number {
         const val = this.#settings.get_double("my-loc-refresh-min");
         if(val < 10.0) return 10.0;
@@ -244,6 +279,17 @@ export class Config {
         this.#addId(id);
     }
 
+    getSimplifyDegreeLabel() : boolean {
+        return this.#settings.get_boolean("simplify-degree-label");
+    }
+
+    onSimplifyDegreeLabelChanged(callback : () => void) {
+        const id = this.#settings.connect("changed", (_, key) => {
+            if(key === "simplify-degree-label") callback();
+        });
+        this.#addId(id);
+    }
+
     getPressureUnit() : PressureUnits {
         return this.#returnUnit(
             "pressure-unit",
@@ -284,6 +330,13 @@ export class Config {
             if(key === "distance-unit" || key === "unit-preset") callback();
         });
         this.#addId(id);
+    }
+
+    getAirQualityUnit() : AirQualityUnits {
+        return this.#returnUnit(
+            "air-quality-unit",
+            { us: AirQualityUnits.UsAqi, metric: AirQualityUnits.EuropeanAqi }
+        );
     }
 
     getHighContrast() : boolean {
@@ -347,6 +400,19 @@ export class Config {
         this.#addId(id);
     }
 
+    getPanelIconPosition() : PanelIconPosition {
+        const val = this.#settings.get_enum("panel-icon-position");
+        if(val !== PanelIconPosition.Before) return PanelIconPosition.After;
+        return val;
+    }
+
+    onPanelIconPositionChanged(callback : () => void) : void {
+        const id = this.#settings.connect("changed", (_, key) => {
+            if(key === "panel-icon-position") callback();
+        });
+        this.#addId(id);
+    }
+
     is24HourClock() : boolean | null {
         if(!this.#systemSettings) return null;
         return this.#systemSettings.get_enum("clock-format") === 0;
@@ -394,6 +460,22 @@ export class Config {
         this.#addId(id);
     }
 
+    /**
+     * Gets the details shown by the Compact layout.
+     * Items are not sanitized and may not be in Details.
+     * @returns Between zero and the number of available detail types.
+     */
+    getCompactDetailsList() : string[] {
+        return this.getFeaturedDetailsList(PopupLayout.Compact);
+    }
+
+    onCompactDetailsListChanged(callback : () => void) : void {
+        const id = this.#settings.connect("changed", (_, key) => {
+            if(key === "compact-details-list") callback();
+        });
+        this.#addId(id);
+    }
+
     getHighlightDetailValues() : boolean {
         return this.#settings.get_boolean("highlight-detail-values");
     }
@@ -410,9 +492,7 @@ export class Config {
      * An empty list is valid; a list cannot exceed the number of detail types.
      */
     getFeaturedDetailsList(layout : PopupLayout) : string[] {
-        const key = layout === PopupLayout.Classic
-            ? "classic-details-list"
-            : "details-list";
+        const key = detailsListKey(layout);
         const details = readGTypeAS(this.#settings.get_value(key));
         if(details.length <= Object.values(Details).length) return details;
 
@@ -483,6 +563,17 @@ export class Config {
         this.#addId(id);
     }
 
+    getSymbolicIconsPopup() : boolean {
+        return this.#settings.get_boolean("symbolic-icons-popup");
+    }
+
+    onSymbolicIconsPopupChanged(callback : () => void) : void {
+        const id = this.#settings.connect("changed", (_, key) => {
+            if(key === "symbolic-icons-popup") callback();
+        });
+        this.#addId(id);
+    }
+
     getAlwaysPackagedIcons() : boolean {
         return this.#settings.get_boolean("always-packaged-icons");
     }
@@ -494,8 +585,47 @@ export class Config {
         this.#addId(id);
     }
 
+    getIconThemeName() : string {
+        return this.#settings.get_string("icon-theme-name");
+    }
+
+    onIconThemeNameChanged(callback : () => void) : void {
+        const id = this.#settings.connect("changed", (_, key) => {
+            if(key === "icon-theme-name") callback();
+        });
+        this.#addId(id);
+    }
+
+    getPanelIconSource() : PanelIconSource {
+        const val = this.#settings.get_enum("panel-icon-source");
+        if(val < PanelIconSource.Match || val > PanelIconSource.Theme) return PanelIconSource.Match;
+        return val;
+    }
+
+    getPanelIconThemeName() : string {
+        return this.#settings.get_string("panel-icon-theme-name");
+    }
+
+    onPanelIconThemeChanged(callback : () => void) : void {
+        const id = this.#settings.connect("changed", (_, key) => {
+            if(key === "panel-icon-source" || key === "panel-icon-theme-name") callback();
+        });
+        this.#addId(id);
+    }
+
     getHideErrPopup() : boolean {
         return this.#settings.get_boolean("hide-err-popup");
+    }
+
+    getHideStockWeather() : boolean {
+        return this.#settings.get_boolean("hide-stock-weather");
+    }
+
+    onHideStockWeatherChanged(callback : (hide : boolean) => void) : void {
+        const id = this.#settings.connect("changed", (_, key) => {
+            if(key === "hide-stock-weather") callback(this.getHideStockWeather());
+        });
+        this.#addId(id);
     }
 
     getShowRefreshButton() : boolean {
@@ -511,7 +641,7 @@ export class Config {
 
     getPopupLayout() : PopupLayout {
         const layout = this.#settings.get_enum("popup-layout");
-        if(layout < PopupLayout.Default || layout > PopupLayout.Classic) {
+        if(layout < PopupLayout.Default || layout > PopupLayout.Compact) {
             return PopupLayout.Default;
         }
         return layout;
@@ -565,7 +695,8 @@ export class Config {
         const id = this.#settings.connect("changed", (_, key) => {
             const unitKeys = [
                 "unit-preset", "temp-unit", "speed-unit", "pressure-unit",
-                "rain-measurement-unit", "distance-unit", "direction-unit"
+                "rain-measurement-unit", "distance-unit", "direction-unit",
+                "air-quality-unit", "simplify-degree-label"
              ];
              if(unitKeys.includes(key)) callback();
         });

@@ -24,22 +24,29 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import { createProvider, Provider } from "./providers/provider.js";
 import { LibSoup } from "./libsoup.js";
-import { Config } from "./config.js";
+import { Config, PanelIconPosition } from "./config.js";
 import { Weather } from "./weather.js";
 import { delayTask, isNoInternet } from "./utils.js";
 import { displayTime, initLocales } from "./lang.js";
-import { freeMyLocation, setUpMyLocation } from "./myLocation.js";
+import { checkMyLocation, freeMyLocation, setUpMyLocation } from "./myLocation.js";
+import { MyLocationStatus } from "./myLocationStatus.js";
 import { setUpGettext, gettext as _g } from "./gettext.js";
 import { gettext as shellGettext } from "resource:///org/gnome/shell/extensions/extension.js";
 import { Popup } from "./popup.js";
 import { PopupMenu } from "resource:///org/gnome/shell/ui/popupMenu.js";
-import { showWelcome, showManualConfig } from "./welcome.js";
+import { showWelcome, showManualConfig, closeDialogs } from "./welcome.js";
 import { setFirstTimeConfig } from "./autoConfig.js";
 import { displayDetail } from "./details.js";
 import { theme, themeInitAll, themeRemoveAll } from "./theme.js";
-import { getWeatherGIcon } from "./icons.js";
-import { AutoConfigFailError, FriendlyError } from "./errors.js";
+import {
+    THEME_DEFAULT_ICON_SIZE,
+    clearIconThemeCache,
+    getPanelIconSource,
+    updatePanelWeatherIcon
+} from "./icons.js";
+import { AutoConfigFailError, FriendlyError, UnsupportedLocationError } from "./errors.js";
 import { boxOrientation } from "./clutterutils.js";
+import { hideStockWeather, restoreStockWeather } from "./stockWeather.js";
 
 const FAIL_RETRIES : number = 10;
 
@@ -61,11 +68,19 @@ export default class SimpleWeatherExtension extends Extension {
     #provider? : Provider;
 
     #fetchLoopId? : number;
-    #delayFetchId? : number;
+    readonly #delayedFetches = new Map<number, () => void>();
     #waitLayoutId? : number;
 
+    #networkMonitor? : Gio.NetworkMonitor;
+    #networkChangedId? : number;
+    /** True when the last fetch failed for lack of a connection and hasn't been retried. */
+    #awaitingNetwork : boolean = false;
+
+    /** Incremented on each disable so an in-progress async enable can tell it's stale. */
+    #enableGeneration : number = 0;
     #resolverFailCount : number = 0;
     #indicIsErrored : boolean = false;
+    #disabled : boolean = false;
 
     /**
      * Waits for the layout manager's starting up property to be false.
@@ -96,6 +111,7 @@ export default class SimpleWeatherExtension extends Extension {
      */
     enable() {
         // Set up a couple necessaary things already
+        this.#disabled = false;
         setUpGettext(shellGettext);
         this.#gsettings = this.getSettings();
         initLocales();
@@ -107,13 +123,19 @@ export default class SimpleWeatherExtension extends Extension {
     }
 
     async #asyncEnable() {
+        // If the extension is disabled (and maybe re-enabled) during an await,
+        // this enable must stop or it would set up a second copy of everything
+        const generation = this.#enableGeneration;
+        const isStale = () => generation !== this.#enableGeneration;
+
         // First wait for the layout manager or the layout won't show
         await this.#waitForLayoutMan();
+        if(isStale()) return;
         // Show welcome screen if user's never seen it
         if(!this.#gsettings!.get_boolean("is-activated")) {
             const shouldContinue = await showWelcome();
             // If the user clicked abort, abort enabling
-            if(!shouldContinue) return;
+            if(isStale() || !shouldContinue) return;
             // Otherwise mark the welcome screen as accepted
             this.#gsettings!.set_boolean("is-activated", true);
 
@@ -123,11 +145,14 @@ export default class SimpleWeatherExtension extends Extension {
             try {
                 await setFirstTimeConfig(this.#gsettings!);
             } catch(e) {
+                // Disabling frees what the config was using, so its errors don't matter
+                if(isStale()) return;
                 if(e instanceof AutoConfigFailError) {
                     console.warn("Automatic configuration failed during first-time setup.");
                     await showManualConfig(this.openPreferences.bind(this));
                 } else throw e;
             }
+            if(isStale()) return;
         }
         else this.#basicSetup();
 
@@ -157,7 +182,10 @@ export default class SimpleWeatherExtension extends Extension {
             refreshWeather: this.#updateWeatherAsync.bind(this)
         });
 
-        const layout = new St.BoxLayout(boxOrientation(Clutter.Orientation.HORIZONTAL));
+        const layout = new St.BoxLayout({
+            ...boxOrientation(Clutter.Orientation.HORIZONTAL),
+            style_class: "simpleweather-panel-box"
+        });
 
         const hasDetail1 = this.#config!.getPanelDetail() != null;
         const hasDetail2 = this.#config!.getSecondaryPanelDetail() !== null;
@@ -176,7 +204,8 @@ export default class SimpleWeatherExtension extends Extension {
         }) : undefined;
         this.#panelIcon = showIcon ? new St.Icon({
             icon_name: "view-refresh-symbolic",
-            style_class: "system-status-icon"
+            y_align: Clutter.ActorAlign.CENTER,
+            style_class: "system-status-icon simpleweather-panel-icon"
         }) : undefined;
         this.#sunTimeLabel = new St.Label({
             text: "...",
@@ -186,12 +215,14 @@ export default class SimpleWeatherExtension extends Extension {
         });
         this.#sunTimeIcon = new St.Icon({
             icon_name: "daytime-sunset-symbolic",
-            style_class: "system-status-icon"
+            style_class: "system-status-icon simpleweather-panel-sun-icon"
         });
 
+        const iconBefore = this.#config!.getPanelIconPosition() === PanelIconPosition.Before;
+        if(this.#panelIcon && iconBefore) layout.add_child(this.#panelIcon);
         if(this.#panelLabel) layout.add_child(this.#panelLabel);
         if(this.#secondPanelLabel) layout.add_child(this.#secondPanelLabel);
-        if(this.#panelIcon) layout.add_child(this.#panelIcon);
+        if(this.#panelIcon && !iconBefore) layout.add_child(this.#panelIcon);
         if(this.#config!.getShowSunTime()) {
             layout.add_child(this.#sunTimeLabel);
             layout.add_child(this.#sunTimeIcon);
@@ -225,9 +256,20 @@ export default class SimpleWeatherExtension extends Extension {
             this.#updateWeather.bind(this)
         );
 
+        // Retry a fetch that failed for lack of a connection once it's back
+        this.#networkMonitor = Gio.NetworkMonitor.get_default();
+        this.#networkChangedId = this.#networkMonitor.connect(
+            // @ts-expect-error bad typings
+            "network-changed",
+            (_ : Gio.NetworkMonitor, available : boolean) => this.#onNetworkChanged(available)
+        );
+
         // Some settings require the weather to be re-fetched
         this.#config!.onMainLocationChanged(this.#updateWeather.bind(this));
         this.#config!.onMyLocationProviderChanged(this.#updateWeather.bind(this));
+        // Lets Preferences warn if the new provider doesn't work, even when
+        // My Location isn't the main location so the weather doesn't look it up
+        this.#config!.onMyLocationProviderChanged(checkMyLocation);
         this.#config!.onApiKeysChanged(this.#updateWeather.bind(this));
         this.#config!.onWeatherProviderChanged(() => {
             this.#provider = createProvider(this.#libsoup!, this.#config!);
@@ -237,8 +279,12 @@ export default class SimpleWeatherExtension extends Extension {
         this.#config!.onAnyUnitChanged(this.#updateGui.bind(this));
         this.#config!.onDetailsListChanged(this.#updateGui.bind(this));
         this.#config!.onClassicDetailsListChanged(this.#updateGui.bind(this));
+        this.#config!.onCompactDetailsListChanged(this.#updateGui.bind(this));
         this.#config!.onSymbolicIconsChanged(this.#updateGui.bind(this));
+        this.#config!.onSymbolicIconsPopupChanged(this.#updateGui.bind(this));
         this.#config!.onAlwaysPackagedIconsChanged(this.#updateGui.bind(this));
+        this.#config!.onIconThemeNameChanged(this.#updateGui.bind(this));
+        this.#config!.onPanelIconThemeChanged(this.#updateGui.bind(this));
         this.#config!.onPopupLayoutChanged(layout => this.#popup?.setLayout(layout));
         // Some require extra stuff
         this.#config!.onShowSunTimeChanged(b => {
@@ -257,25 +303,40 @@ export default class SimpleWeatherExtension extends Extension {
         this.#config!.onPanelDetailChanged(this.#rebuildIndicator.bind(this));
         this.#config!.onSecondaryPanelDetailChanged(this.#rebuildIndicator.bind(this));
         this.#config!.onShowPanelIconChanged(this.#rebuildIndicator.bind(this));
+        this.#config!.onPanelIconPositionChanged(this.#rebuildIndicator.bind(this));
         this.#config!.onPanelPositionChanged(this.#rebuildIndicator.bind(this));
         this.#config!.onPanelOffsetChanged(this.#rebuildIndicator.bind(this));
         this.#config!.onThemeChanged(this.#rebuildIndicator.bind(this));
         this.#config!.onHighContrastChanged(this.#rebuildIndicator.bind(this));
         this.#config!.onHighlightDetailValuesChanged(this.#rebuildIndicator.bind(this));
         this.#config!.onShowRefreshButtonChanged(this.#rebuildIndicator.bind(this));
+        if(this.#config!.getHideStockWeather()) hideStockWeather();
+        this.#config!.onHideStockWeatherChanged(hide => {
+            if(hide) hideStockWeather();
+            else restoreStockWeather();
+        });
 
         // GNOME Settings
         this.#config!.onIs24HourClockChanged(this.#updateGui.bind(this));
 
         // First weather fetch
         this.#updateWeather();
+        // Finish a check that was cut off by disabling, like when the screen locks
+        if(this.#config!.getMyLocationStatus()[1] === MyLocationStatus.Checking) checkMyLocation();
     }
 
     #rebuildIndicator() {
-        this.#indicator?.destroy();
+        this.#destroyIndicator();
         this.#indicator = this.#createIndicator();
-        this.#hasAddedIndicator = false;
         this.#updateGui();
+    }
+
+    #destroyIndicator() {
+        this.#popup?.destroy();
+        this.#popup = undefined;
+        this.#indicator?.destroy();
+        this.#indicator = undefined;
+        this.#hasAddedIndicator = false;
     }
 
     /**
@@ -284,18 +345,26 @@ export default class SimpleWeatherExtension extends Extension {
      * garbage-collected.
      */
     disable() {
+        this.#disabled = true;
+        this.#enableGeneration++;
         if(this.#fetchLoopId) GLib.source_remove(this.#fetchLoopId);
         this.#fetchLoopId = undefined;
-        if(this.#delayFetchId) GLib.source_remove(this.#delayFetchId);
-        this.#delayFetchId = undefined;
+        // The monitor is a shared singleton, so only disconnect from it
+        if(this.#networkChangedId) this.#networkMonitor?.disconnect(this.#networkChangedId);
+        this.#networkChangedId = undefined;
+        this.#networkMonitor = undefined;
+        this.#awaitingNetwork = false;
+        for(const [id, resolve] of this.#delayedFetches) {
+            GLib.source_remove(id);
+            resolve();
+        }
+        this.#delayedFetches.clear();
         if(this.#waitLayoutId) GLib.source_remove(this.#waitLayoutId);
         this.#waitLayoutId = undefined;
+        // Left open, a first-time setup dialog would outlive the extension
+        closeDialogs();
+        restoreStockWeather();
 
-        if(this.#popup && this.#indicator) {
-            this.#popup.destroy(this.#indicator.menu as PopupMenu);
-            this.#popup = undefined;
-        }
-        this.#hasAddedIndicator = false;
         this.#panelIcon = undefined;
         this.#panelLabel = undefined;
         this.#secondPanelLabel = undefined;
@@ -305,8 +374,7 @@ export default class SimpleWeatherExtension extends Extension {
         this.#sunTimeLabel?.destroy();
         this.#sunTimeLabel = undefined;
 
-        this.#indicator?.destroy();
-        this.#indicator = undefined;
+        this.#destroyIndicator();
 
         this.#gsettings = undefined;
         this.#libsoup?.free();
@@ -315,6 +383,7 @@ export default class SimpleWeatherExtension extends Extension {
         this.#config = undefined;
 
         freeMyLocation();
+        clearIconThemeCache();
         this.#provider = undefined;
         this.#cachedWeather = undefined;
     }
@@ -322,6 +391,17 @@ export default class SimpleWeatherExtension extends Extension {
     #updateWeather() {
         this.#updateWeatherAsync();
         return GLib.SOURCE_CONTINUE;
+    }
+
+    #onNetworkChanged(available : boolean) {
+        if(!available || !this.#awaitingNetwork) return;
+        // A boot retry is already scheduled and will fetch shortly
+        if(this.#delayedFetches.size > 0) return;
+
+        // Clear the flag first so that more network changes while this fetch
+        // is in flight don't start more fetches; it's set again if this fails
+        this.#awaitingNetwork = false;
+        this.#updateWeatherAsync();
     }
 
     async #handleErr(err : unknown) : Promise<void> {
@@ -333,24 +413,30 @@ export default class SimpleWeatherExtension extends Extension {
         //
         // Fail count never resets so that if repeatedly trying to connect fails once
         // we don't constantly retry for a minute every time the timer goes off
+        //
+        // After giving up, #onNetworkChanged retries when the connection returns
         if(isNoInternet(err) && ++this.#resolverFailCount <= FAIL_RETRIES) {
             if(this.#resolverFailCount === FAIL_RETRIES) console.error(err);
 
             // We need to stop updateGUI from running because otherwise it calls
             // addInficIfNeeded which we don't want on boot until we've given up
             return new Promise<void>(resolve => {
-                this.#delayFetchId = delayTask(7.5, () => {
-                    this.#delayFetchId = undefined;
+                const id = delayTask(7.5, () => {
+                    this.#delayedFetches.delete(id);
                     this.#updateWeatherAsync().then(resolve);
                 });
+                this.#delayedFetches.set(id, resolve);
             });
         // Maybe this error happened because of failed fetch or going over fail count
         } else {
-            if(this.#config?.getHideErrPopup()) return;
+            if(this.#config?.getHideErrPopup() && !(err instanceof UnsupportedLocationError)) return;
 
             if(!this.#indicator) this.#indicator = this.#createIndicator();
-            if(this.#panelIcon) this.#panelIcon.icon_name = "error-app-symbolic";
-            if(this.#panelLabel) this.#panelLabel.text = "Error!";
+            if(this.#panelIcon) {
+                this.#panelIcon.icon_size = THEME_DEFAULT_ICON_SIZE;
+                this.#panelIcon.icon_name = "error-app-symbolic";
+            }
+            if(this.#panelLabel) this.#panelLabel.text = _g("Error!");
             if(this.#secondPanelLabel) this.#secondPanelLabel.visible = false;
             if(this.#sunTimeLabel) this.#sunTimeLabel.visible = false;
             if(this.#sunTimeIcon) this.#sunTimeIcon.visible = false;
@@ -359,11 +445,22 @@ export default class SimpleWeatherExtension extends Extension {
     }
 
     async #updateWeatherAsync() {
+        const config = this.#config;
+        if(this.#disabled || !config) return;
         if(!this.#provider) throw new Error("Provider was undefined!");
         let errStr : string | null = null;
         try {
-            this.#cachedWeather = await this.#provider!.fetchWeather();
+            const weather = await this.#provider.fetchWeather();
+            // Each enable creates its own config, even when settings are unchanged.
+            if(config !== this.#config) return;
+            this.#cachedWeather = weather;
+            this.#awaitingNetwork = false;
         } catch(err) {
+            if(config !== this.#config) return;
+            // Showing the last weather would hide that the location isn't supported
+            if(err instanceof UnsupportedLocationError) this.#cachedWeather = undefined;
+            // Set before #handleErr so that its retries can overwrite this
+            this.#awaitingNetwork = isNoInternet(err);
             if(isNoInternet(err)) {
                 errStr = _g("No Internet");
             } else {
@@ -378,6 +475,7 @@ export default class SimpleWeatherExtension extends Extension {
 
             if(!this.#cachedWeather) {
                 await this.#handleErr(err);
+                if(config !== this.#config) return;
                 if(this.#cachedWeather) errStr = null;
             }
         }
@@ -395,6 +493,9 @@ export default class SimpleWeatherExtension extends Extension {
     }
 
     #updateGui() {
+        // A fetch may resolve after the extension was disabled, in which case
+        // the actors and config are already gone.
+        if(this.#disabled) return;
         const w = this.#cachedWeather;
         if(w) {
             const panelDetail = this.#config!.getPanelDetail();
@@ -411,9 +512,16 @@ export default class SimpleWeatherExtension extends Extension {
             }
 
             if(this.#panelIcon) {
-                this.#panelIcon.gicon = getWeatherGIcon(w.gIconName, this.metadata.path, {
-                    symbolic: this.#config!.getSymbolicIcons(),
-                    packaged: this.#config!.getAlwaysPackagedIcons()
+                const config = this.#config!;
+                const source = getPanelIconSource(
+                    config.getPanelIconSource(),
+                    config.getPanelIconThemeName(),
+                    { packaged: config.getAlwaysPackagedIcons(), iconTheme: config.getIconThemeName() }
+                );
+                updatePanelWeatherIcon(this.#panelIcon, w.gIconName, this.metadata.path, {
+                    ...source,
+                    symbolic: config.getSymbolicIcons(),
+                    scale: St.ThemeContext.get_for_stage(global.stage).scale_factor
                 });
             }
 
@@ -432,7 +540,7 @@ export default class SimpleWeatherExtension extends Extension {
             }
         }
 
-        this.#popup!.updateGui(w);
+        this.#popup?.updateGui(w);
         this.#addIndicIfNeeded();
     }
 

@@ -1,4 +1,60 @@
 
+# v51.1.0
+
+## Features
+
+- ICON THEMES: Choose any installed icon theme for the weather icons, or use the packaged icons
+- NWS: New NWS Provider for locations in the USA with no sign-in required
+- OPENWEATHERMAP 4.0: New OpenWeatherMap 4.0 provider, account required
+- AIR QUALITY: Air Quality detail with a new unit setting to go with it
+- COMPACT LAYOUT: A small pop-up layout showing the next five hours which looks similar to the existing notification bar's weather
+- Option to use a different icon theme for the panel than the pop-up
+- Separate symbolic icon toggle into two toggles: one for the panel and one for the pop-up
+- Option to show the condition icon before or after the text in the panel (thanks Maduka Jayalath)
+- Arrows option for wind direction
+- Option to hide GNOME weather's widget in the date menu
+- Preferences warn when the My Location provider can't find your location, like Geoclue on systems where it no longer works or when Location is turned off, and confirm when it works after changing providers
+
+## Improvements
+
+- Icon settings are now in their own Icons section, and Always Use Packaged Icons is now the Packaged option in the Icon Theme dropdown. This makes the menu significantly less confusing
+- Pop-up shows a centered error message when there is no weather to show
+- Wind speed and direction no longer has a comma unless direction is in degrees, like "SW 8 mph"
+- The "Error!" text in the panel can now be translated
+- Packaged icons in the panel are now the same size as other panel icons (thanks HofiOne)
+- Fix subtitle for "Simplify Degree Label" option that suggested it did the opposite of what it does when Enabled
+- Weather now refreshes as soon as the internet connection comes back instead of waiting for the next scheduled refresh
+- Pop-up shows why My Location failed, like "No Internet", instead of a generic error
+- Pop-up shows a more specific error than "Unknown Error" when a server sends an empty response
+- OpenWeatherMap 3.0 is no longer listed as a weather provider (replaced by 4.0), but keeps working for anyone already using it. Both providers use the same key.
+- Renamed the Nordic unit preset to Metric (m/s)
+- Better unit and location guesses during first-time setup
+- Missing details show a dash instead of 0
+- Service down errors include the status code
+
+## Bug Fixes
+
+- Fixed Preferences menu freezing when changing the side of the panel (thanks HofiOne)
+- Fixed Preferences menu crash caused by conflicts with other extensions (thanks HofiOne)
+- Fixed blurry pop-up icons with some icon themes (thanks HofiOne)
+- Fixed errors that could happen when disabling the extension during a weather refresh (thanks Maduka Jayalath)
+- Fixed the extension setting itself up twice when disabled and re-enabled during first-time setup
+- Fixed the first-time setup dialog staying open after the extension is disabled
+- Fixed My Location still using the last found location after its provider is set to Disable
+- Fixed My Location using the location from the previous provider until its next refresh after changing providers
+- Fixed a My Location provider error, like being rate limited, breaking the weather until the next My Location refresh
+- Fixed My Location showing "Error!" at startup instead of waiting for the internet to connect
+- Fixed the panel indicator never appearing and My Location never updating when Geoclue can't find a location
+- Fixed Geoclue showing "Error!" instead of retrying when it times out while offline
+- Fixed OpenWeatherMap API key echoing to the system log (thanks Maduka Jayalath)
+- Fixed sunrise/sunset countdown being wrong during polar day or night
+
+## Translations
+
+- Croatian (thanks drdrummie)
+- Hungarian (thanks HofiOne)
+- Italian
+
 # v51.0.2
 
 ## Features

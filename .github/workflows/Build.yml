@@ -23,7 +23,11 @@ jobs:
         runs-on: ubuntu-latest
         steps:
         - uses: actions/checkout@v3
-        - run: sudo apt-get install gettext gjs npm
+        - uses: actions/setup-node@v4
+          with:
+            node-version: '24'
+        - run: sudo apt-get install gettext gjs
+        - run: npm install
         - run: make
         - run: npm test
         - run: make clean

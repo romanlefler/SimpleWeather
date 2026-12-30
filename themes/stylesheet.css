@@ -43,6 +43,10 @@
     text-align: left;
 }
 
+.sw-details-error {
+    text-align: center;
+}
+
 .simpleweather-card-icon {
     icon-size: 64px;
 }
@@ -62,6 +66,19 @@
 
 .simpleweather-second-panel-label {
     margin-left: 8px;
+}
+
+/* The panel button already pads both of its ends, so the theme's status icon
+ * padding and margin only make the end of the button look lopsided when an
+ * icon is first or last. Spacing between items is left to the theme. */
+#panel .panel-button .simpleweather-panel-box > .system-status-icon:first-child {
+    padding-left: 0;
+    margin-left: 0;
+}
+
+#panel .panel-button .simpleweather-panel-box > .system-status-icon:last-child {
+    padding-right: 0;
+    margin-right: 0;
 }
 
 .sw-classic-layout {
@@ -141,6 +158,33 @@
 .sw-classic-forecast-summary {
     padding-top: 5px;
     font-size: 80%;
+}
+
+.sw-compact-layout {
+    min-width: 260px;
+}
+
+.sw-compact-hour-time {
+    padding-bottom: 4px;
+}
+
+.sw-compact-hour-icon {
+    icon-size: 40px;
+}
+
+.sw-compact-hour-temp {
+    font-weight: bold;
+    font-size: 120%;
+    padding-top: 4px;
+}
+
+.sw-compact-detail-box {
+    padding-top: 16px;
+    spacing: 4px;
+}
+
+.sw-compact-detail-caption {
+    padding-right: 12px;
 }
 
 .sw-carousel

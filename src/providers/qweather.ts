@@ -17,11 +17,12 @@
 
 import { Config } from "../config.js";
 import { LibSoup } from "../libsoup.js";
-import { Direction, Percentage, Pressure, RainMeasurement, Speed, SpeedAndDir, Temp, Countdown } from "../units.js";
+import { AirQuality, Direction, Percentage, Pressure, RainMeasurement, Speed, SpeedAndDir, Temp, Countdown } from "../units.js";
 import { Condition, Forecast, Weather, gettextCondit } from "../weather.js";
 import { getGIconName, Icons } from "../icons.js"
 import { Provider } from "./provider.js";
 import { Location } from "../location.js";
+import { airQualityOrNull, Pollutant, PollutantValues, toUgm3 } from "../airQuality.js";
 
 interface QWeatherJson {
     current : any;
@@ -86,10 +87,7 @@ export class QWeather implements Provider {
     }
 
     async #requestWeatherJson(loc : Location) : Promise<QWeatherJson> {
-        const coords = await loc.latLon();
-        // The API supports at most two decimal places
-        const lat = coords.lat.toFixed(2);
-        const lon = coords.lon.toFixed(2);
+        const { lat, lon } = await coordsParams(loc);
 
         const [ current, daily, hourly ] = await Promise.all([
             this.#requestJson(`/weather/v1/current/${lat}/${lon}`, { localTime: "true" }),
@@ -100,13 +98,37 @@ export class QWeather implements Provider {
         return { current, daily, hourly };
     }
 
-    async fetchWeather() : Promise<Weather> {
-        const loc = this.#config.getMainLocation();
-        const body = await this.#requestWeatherJson(loc);
-        return this.parseWeatherJson(body, loc);
+    async #requestAirQualityJson(loc : Location) : Promise<any> {
+        const { lat, lon } = await coordsParams(loc);
+        return this.#requestJson(`/airquality/v1/current/${lat}/${lon}`, { });
     }
 
-    parseWeatherJson(body : QWeatherJson, loc : Location) : Weather {
+    async fetchWeather() : Promise<Weather> {
+        const loc = this.#config.getMainLocation();
+        const [ body, airQuality ] = await Promise.all([
+            this.#requestWeatherJson(loc),
+            airQualityOrNull(
+                this.#requestAirQualityJson(loc).then(b => this.parseAirQualityJson(b)),
+                this.nameKey
+            )
+        ]);
+        return { ...this.parseWeatherJson(body, loc), airQuality };
+    }
+
+    parseAirQualityJson(body : any) : AirQuality | null {
+        const ugm3 : PollutantValues = { };
+        for(const pollutant of body.pollutants ?? [ ]) {
+            const p = pollutantCodes[pollutant.code];
+            const c = pollutant.concentration;
+            if(!p || typeof c?.value !== "number" || typeof c.unit !== "string") continue;
+
+            const value = toUgm3(p, c.value, c.unit);
+            if(value !== null) ugm3[p] = value;
+        }
+        return AirQuality.fromConcentrations(ugm3);
+    }
+
+    parseWeatherJson(body : QWeatherJson, loc : Location) : Omit<Weather, "airQuality"> {
         const { current: cur, daily, hourly } = body;
         const days = daily.days!;
         const hours = hourly.hours!;
@@ -116,15 +138,15 @@ export class QWeather implements Provider {
 
         const temp = new Temp(cToF(cur.temperature.value));
         const feelsLike = new Temp(cToF(cur.feelsLike.value));
-        const wind = new Speed(mpsToMph(cur.wind?.speed?.value ?? 0));
-        const gusts = new Speed(mpsToMph(cur.windGust?.value ?? 0));
-        const windDir = new Direction(cur.wind?.direction?.degree ?? 0);
-        const humidity = new Percentage((cur.humidity ?? 0) * 100);
+        const wind = orNull(cur.wind?.speed?.value, v => new Speed(mpsToMph(v)));
+        const gusts = orNull(cur.windGust?.value, v => new Speed(mpsToMph(v)));
+        const windDir = orNull(cur.wind?.direction?.degree, v => new Direction(v));
+        const humidity = orNull(cur.humidity, v => new Percentage(v * 100));
         // hPa to inHg
-        const pressure = new Pressure((cur.pressure?.value ?? 0) * 0.02953);
-        const uvIndex = cur.uvIndex ?? 0;
-        const precipitation = new RainMeasurement(mmToIn(cur.precipitation?.amount?.value ?? 0));
-        const cloudCover = new Percentage((cur.cloudCover ?? 0) * 100);
+        const pressure = orNull(cur.pressure?.value, v => new Pressure(v * 0.02953));
+        const uvIndex = orNull(cur.uvIndex, v => v);
+        const precipitation = orNull(cur.precipitation?.amount?.value, v => new RainMeasurement(mmToIn(v)));
+        const cloudCover = orNull(cur.cloudCover, v => new Percentage(v * 100));
 
         const observedAt = isoToDate(cur.forecastTime ?? cur.obsTime);
 
@@ -200,13 +222,32 @@ export class QWeather implements Provider {
             precipitation,
             cloudCover,
             conditionText: gettextCondit(condit, isNight),
-            windSpeedAndDir: new SpeedAndDir(wind, windDir),
+            windSpeedAndDir: wind === null ? null : new SpeedAndDir(wind, windDir),
             providerName: this.nameKey,
             loc,
             sunEventCountdown: new Countdown(sunrise < sunset ? sunrise : sunset)
         };
     }
 
+}
+
+const pollutantCodes : Record<string, Pollutant> = {
+    pm2p5: "pm2_5",
+    pm10: "pm10",
+    o3: "o3",
+    no2: "no2",
+    so2: "so2",
+    co: "co"
+};
+
+async function coordsParams(loc : Location) : Promise<{ lat : string, lon : string }> {
+    const coords = await loc.latLon();
+    // The API supports at most two decimal places
+    return { lat: coords.lat.toFixed(2), lon: coords.lon.toFixed(2) };
+}
+
+function orNull<T>(value : number | null | undefined, make : (v : number) => T) : T | null {
+    return value === null || value === undefined ? null : make(value);
 }
 
 function cToF(c : number) : number {
