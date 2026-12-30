@@ -23,10 +23,14 @@
 - The "Error!" text in the panel can now be translated
 - Packaged icons in the panel are now the same size as other panel icons (thanks HofiOne)
 - Fix subtitle for "Simplify Degree Label" option that suggested it did the opposite of what it does when Enabled
-- Weather now refreshes as soon as the internet connection comes back instead of waiting for the next refresh
+- Weather now refreshes as soon as the internet connection comes back instead of waiting for the next scheduled refresh
 - Pop-up shows why My Location failed, like "No Internet", instead of a generic error
 - Pop-up shows a more specific error than "Unknown Error" when a server sends an empty response
-- OpenWeatherMap 3.0 is no longer listed as a weather provider, but keeps working for anyone already using it
+- OpenWeatherMap 3.0 is no longer listed as a weather provider (replaced by 4.0), but keeps working for anyone already using it. Both providers use the same key.
+- Renamed the Nordic unit preset to Metric (m/s)
+- Better unit and location guesses during first-time setup
+- Missing details show a dash instead of 0
+- Service down errors include the status code
 
 ## Bug Fixes
 
@@ -43,6 +47,7 @@
 - Fixed the panel indicator never appearing and My Location never updating when Geoclue can't find a location
 - Fixed Geoclue showing "Error!" instead of retrying when it times out while offline
 - Fixed OpenWeatherMap API key echoing to the system log (thanks Maduka Jayalath)
+- Fixed sunrise/sunset countdown being wrong during polar day or night
 
 ## Translations
 
