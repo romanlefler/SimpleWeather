@@ -27,3 +27,11 @@ Classic layout; System theme:
 Classic layout; Afterdark theme:
 
 ![Classic layout with the Afterdark theme](./assets/gallery/classic-afterdark.png)
+
+Compact layout; System theme (Italian):
+
+![Compact layout with the System theme in Italian](./assets/gallery/compact-system-italian.png)
+
+Compact layout with details; System theme (Italian):
+
+![Compact layout with details and the System theme in Italian](./assets/gallery/compact-details-system-italian.png)
