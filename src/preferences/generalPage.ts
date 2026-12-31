@@ -403,9 +403,8 @@ export class GeneralPage extends Adw.PreferencesPage {
             if(provider === MY_LOC_GEOCLUE && sysLocSettings?.get_boolean("enabled") === false) {
                 title = _g("Location is turned off in Settings");
                 subtitle = _g("Turn it on in the Privacy settings, or try an Online provider instead.");
-            }
-            // The status is from the extension's last lookup, which may have used another provider
-            else if(provider !== MY_LOC_DISABLE && statusProvider === provider) {
+            } else if(provider !== MY_LOC_DISABLE && statusProvider === provider) {
+                // The status is from the extension's last lookup, which may have used another provider
                 switch(status) {
                     case MyLocationStatus.Checking:
                         title = _g("Checking My Location…");

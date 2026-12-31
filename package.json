@@ -26,6 +26,7 @@
     "test": "tsc --incremental false && make ts && node --experimental-vm-modules --test tests/*.test.ts"
   },
   "devDependencies": {
+    "eslint": "10.17.0",
     "typescript": "7.1.2"
   },
   "dependencies": {

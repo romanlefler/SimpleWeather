@@ -37,6 +37,7 @@ GITHASH      := $(shell git rev-parse --short HEAD)
 jsvar         = printf "const $(1) = \`$(2)\`;\n"
 jsvarfile     = printf "const $(1) = \`%s\`;\n" "$$(cat $(2))"
 TSC          := ./node_modules/.bin/tsc
+ESLINT       := ./node_modules/.bin/eslint
 
 # Packages should use make DESTDIR=... for packaging
 ifeq ($(strip $(DESTDIR)),)
@@ -90,6 +91,7 @@ ts: $(BUILD)/extension.js
 $(BUILD)/extension.js $(BUILD)/resource.js: $(SRCS) $(AUTHORS) ./node_modules/.package-lock.json
 	$(TSC)
 	@touch $(BUILD)/extension.js
+	$(ESLINT) --fix -c built-eslint.config.js $(BUILD)
 
 $(SCHEMAOUT): $(SCHEMASRC)
 	printf -- 'NEEDED: glib-compile-schemas\n'
