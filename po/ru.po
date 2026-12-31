@@ -21,7 +21,7 @@ msgstr ""
 
 #: src/autoConfig.ts:152
 msgid "Unnamed Location"
-msgstr "Неизвестное местоположение"
+msgstr "Местоположение без названия"
 
 #: src/details.ts:61 src/preferences/generalPage.ts:99
 msgid "Temperature"
@@ -77,7 +77,7 @@ msgstr "До восхода/заката"
 
 #: src/details.ts:74 src/preferences/generalPage.ts:169
 msgid "Air Quality"
-msgstr ""
+msgstr "Качество воздуха"
 
 #: src/details.ts:79 src/layouts/classic.ts:234 src/layouts/compact.ts:178
 #: src/layouts/defaultlayout.ts:343
@@ -87,7 +87,7 @@ msgstr "Недействительно"
 #: src/errors.ts:57
 #, javascript-format
 msgid "%s requires an API key and host."
-msgstr ""
+msgstr "Для %s необходимо указать API-ключ и адрес сервера API."
 
 #: src/errors.ts:69 src/preferences/generalPage.ts:425
 msgid "Location unavailable or permission not granted."
@@ -101,11 +101,11 @@ msgstr "Сервис недоступен (%s)"
 #: src/errors.ts:127
 #, javascript-format
 msgid "%s Only Covers the US"
-msgstr ""
+msgstr "%s работает только в США"
 
 #: src/extension.ts:439
 msgid "Error!"
-msgstr ""
+msgstr "Ошибка!"
 
 #: src/extension.ts:465 src/preferences/generalPage.ts:853
 #: src/preferences/search.ts:205
@@ -233,7 +233,7 @@ msgstr "Настройки в формате JSON скопированы в бу
 #: src/preferences/aboutPage.ts:132
 #, javascript-format
 msgid "Contributions and translations are welcome! Read how on %s."
-msgstr "Пожертвования и помощь в переводе приветствуются! Подробнее на %s."
+msgstr "Помощь в развитии проекта и переводе приветствуется! Подробнее на %s."
 
 #: src/preferences/aboutPage.ts:135
 #, javascript-format
@@ -291,7 +291,7 @@ msgstr "Классическое"
 
 #: src/preferences/detailsPage.ts:174
 msgid "Compact"
-msgstr ""
+msgstr "Компактное"
 
 #: src/preferences/detailsPage.ts:177
 msgid "Layout"
@@ -335,15 +335,15 @@ msgstr "Показывать значок погоды"
 
 #: src/preferences/detailsPage.ts:414
 msgid "Condition Icon Position"
-msgstr ""
+msgstr "Положение значка погоды"
 
 #: src/preferences/detailsPage.ts:415
 msgid "After Text"
-msgstr ""
+msgstr "После текста"
 
 #: src/preferences/detailsPage.ts:415
 msgid "Before Text"
-msgstr ""
+msgstr "Перед текстом"
 
 #: src/preferences/detailsPage.ts:426
 msgid "Show Sunrise/Sunset"
@@ -351,7 +351,7 @@ msgstr "Показывать восход/закат"
 
 #: src/preferences/detailsPage.ts:437
 msgid "Use Countdown for Sun"
-msgstr "Использовать обратный отсчет до восхода/заката"
+msgstr "Показывать время до восхода/заката"
 
 #: src/preferences/editLocation.ts:33
 #, javascript-format
@@ -422,7 +422,7 @@ msgstr "Метрические"
 
 #: src/preferences/generalPage.ts:83
 msgid "Metric (m/s)"
-msgstr "Скандинавские"
+msgstr "Метрические (м/с)"
 
 #: src/preferences/generalPage.ts:83
 msgid "UK"
@@ -454,15 +454,15 @@ msgstr "Расстояние"
 
 #: src/preferences/generalPage.ts:166
 msgid "European AQI"
-msgstr ""
+msgstr "Европейский AQI"
 
 #: src/preferences/generalPage.ts:166
 msgid "US AQI"
-msgstr ""
+msgstr "Американский AQI"
 
 #: src/preferences/generalPage.ts:197
 msgid "Arrows"
-msgstr ""
+msgstr "Стрелки"
 
 #: src/preferences/generalPage.ts:197
 msgid "Degrees"
@@ -478,11 +478,11 @@ msgstr "Направление"
 
 #: src/preferences/generalPage.ts:211
 msgid "Simplify Degree Label"
-msgstr ""
+msgstr "Упростить обозначение градусов"
 
 #: src/preferences/generalPage.ts:212
 msgid "Simply show \"°\" instead of \"°F\" or \"°C.\""
-msgstr ""
+msgstr "Показывать только \"°\" вместо \"°F\" или \"°C\"."
 
 #: src/preferences/generalPage.ts:223
 msgid "Weather Service"
@@ -495,7 +495,7 @@ msgstr "Настроить способ получения данных о по�
 #: src/preferences/generalPage.ts:233
 #, javascript-format
 msgid "%s (USA Only)"
-msgstr ""
+msgstr "%s (только США)"
 
 #: src/preferences/generalPage.ts:238 src/preferences/locationsPage.ts:177
 msgid "Weather Provider"
@@ -503,23 +503,23 @@ msgstr "Источник погодных данных"
 
 #: src/preferences/generalPage.ts:247
 msgid "The open-source, most privacy-friendly default."
-msgstr ""
+msgstr "Источник по умолчанию с открытым исходным кодом и наилучшей конфиденциальностью."
 
 #: src/preferences/generalPage.ts:248
 msgid "Requires an account with a One Call 3.0 subscription."
-msgstr ""
+msgstr "Требуется учетная запись с подпиской \"One Call 3.0\"."
 
 #: src/preferences/generalPage.ts:249
 msgid "Recommended primarily for users in mainland China. Requires an account."
-msgstr ""
+msgstr "Рекомендуется прежде всего пользователям в материковом Китае. Требуется учетная запись."
 
 #: src/preferences/generalPage.ts:250
 msgid "Requires an account with a One Call by Call subscription."
-msgstr ""
+msgstr "Требуется учетная запись с подпиской \"One Call by Call\"."
 
 #: src/preferences/generalPage.ts:251
 msgid "Official weather data from the US National Weather Service. USA only."
-msgstr ""
+msgstr "Официальные погодные данные Национальной службы погоды США. Только для США."
 
 #: src/preferences/generalPage.ts:264 src/preferences/generalPage.ts:338
 msgid "API Key"
@@ -531,23 +531,23 @@ msgstr "API-ключ (обязательно)"
 
 #: src/preferences/generalPage.ts:274 src/preferences/generalPage.ts:343
 msgid "API Host"
-msgstr ""
+msgstr "Адрес сервера API"
 
 #: src/preferences/generalPage.ts:274 src/preferences/generalPage.ts:343
 msgid "API Host (Required)"
-msgstr ""
+msgstr "Адрес сервера API (обязательно)"
 
 #: src/preferences/generalPage.ts:284
 msgid "Validate Credentials"
-msgstr ""
+msgstr "Проверка учетных данных"
 
 #: src/preferences/generalPage.ts:288
 msgid "Validate"
-msgstr ""
+msgstr "Проверить"
 
 #: src/preferences/generalPage.ts:322 src/preferences/search.ts:146
 msgid "API Credentials Warning"
-msgstr ""
+msgstr "Проверьте учетные данные API"
 
 #: src/preferences/generalPage.ts:355
 msgid "Configure how your location is found"
@@ -568,39 +568,39 @@ msgstr "Источник"
 
 #: src/preferences/generalPage.ts:404
 msgid "Location is turned off in Settings"
-msgstr ""
+msgstr "Определение местоположения отключено в настройках системы"
 
 #: src/preferences/generalPage.ts:405
 msgid "Turn it on in the Privacy settings, or try an Online provider instead."
-msgstr ""
+msgstr "Включите его в настройках конфиденциальности или выберите онлайн-источник."
 
 #: src/preferences/generalPage.ts:411
 msgid "Checking My Location…"
-msgstr ""
+msgstr "Определение текущего местоположения…"
 
 #: src/preferences/generalPage.ts:416
 msgid "Found your location"
-msgstr ""
+msgstr "Местоположение определено"
 
 #: src/preferences/generalPage.ts:421
 msgid "Geoclue couldn't find your location"
-msgstr ""
+msgstr "GeoClue не удалось определить ваше местоположение"
 
 #: src/preferences/generalPage.ts:422 src/preferences/generalPage.ts:426
 msgid "Try an Online provider instead."
-msgstr ""
+msgstr "Попробуйте выбрать онлайн-источник."
 
 #: src/preferences/generalPage.ts:429
 msgid "My Location didn't work"
-msgstr ""
+msgstr "Не удалось определить текущее местоположение"
 
 #: src/preferences/generalPage.ts:430
 msgid "Check the system log for details, or try a different provider."
-msgstr ""
+msgstr "Подробности можно посмотреть в системном журнале. Также можно выбрать другой источник."
 
 #: src/preferences/generalPage.ts:461
 msgid "Refresh Interval (Minutes)"
-msgstr "Частота обновления (минуты)"
+msgstr "Интервал обновления (мин)"
 
 #: src/preferences/generalPage.ts:479
 msgid "Accessibility"
@@ -661,69 +661,69 @@ msgstr ""
 
 #: src/preferences/generalPage.ts:598
 msgid "Hide GNOME Weather in Date Menu"
-msgstr ""
+msgstr "Скрывать погоду GNOME в меню даты"
 
 #: src/preferences/generalPage.ts:599
 msgid "Remove the built-in weather section shown under the calendar."
-msgstr ""
+msgstr "Убрать встроенный раздел погоды под календарем."
 
 #: src/preferences/generalPage.ts:611
 msgid "Icons"
-msgstr ""
+msgstr "Значки"
 
 #: src/preferences/generalPage.ts:612
 msgid "Configure the weather icons"
-msgstr ""
+msgstr "Настроить значки погоды"
 
 #: src/preferences/generalPage.ts:633
 msgid "Icon Theme"
-msgstr ""
+msgstr "Тема значков"
 
 #: src/preferences/generalPage.ts:634
 msgid ""
 "Icon theme used for weather icons. *Packaged uses the icons included with "
 "the extension."
-msgstr ""
+msgstr "Тема значков погоды. *\"Встроенная\" использует значки из комплекта расширения."
 
 #: src/preferences/generalPage.ts:635 src/preferences/generalPage.ts:682
 msgid "Packaged*"
-msgstr ""
+msgstr "Встроенная*"
 
 #: src/preferences/generalPage.ts:635 src/preferences/generalPage.ts:682
 msgid "System Default"
-msgstr ""
+msgstr "Системная по умолчанию"
 
 #: src/preferences/generalPage.ts:655
 msgid "Use Symbolic Icons in Pop-Up"
-msgstr ""
+msgstr "Использовать символьные значки во всплывающем окне"
 
 #: src/preferences/generalPage.ts:679
 msgid "Panel Icon Theme"
-msgstr ""
+msgstr "Тема значков на панели"
 
 #: src/preferences/generalPage.ts:680
 msgid "Icon theme used for the weather icon in the panel."
-msgstr ""
+msgstr "Тема значков погоды на панели."
 
 #: src/preferences/generalPage.ts:682
 msgid "Same as Icon Theme"
-msgstr ""
+msgstr "Как в настройке \"Тема значков\""
 
 #: src/preferences/generalPage.ts:703
 msgid "Use Symbolic Icons in Panel"
-msgstr "Использовать символические значки на панели"
+msgstr "Использовать символьные значки на панели"
 
 #: src/preferences/generalPage.ts:761
 msgid "API Key Warning"
-msgstr "Ошибка API-ключа"
+msgstr "Проверьте API-ключ"
 
 #: src/preferences/generalPage.ts:795
 msgid "Key is invalid or is not subscribed to the One Call 3.0 API."
-msgstr "Ключ недействителен или не подключен к API One Call 3.0."
+msgstr "API-ключ недействителен или не подключен к API \"One Call 3.0\"."
 
 #: src/preferences/generalPage.ts:804
 msgid "Key is invalid or is not subscribed to the One Call by Call plan."
-msgstr ""
+msgstr "API-ключ недействителен или не подключен к тарифу \"One Call by Call\"."
 
 #: src/preferences/generalPage.ts:822
 #, javascript-format
@@ -732,23 +732,23 @@ msgstr "Ошибка при проверке API-ключа: %s"
 
 #: src/preferences/generalPage.ts:833
 msgid "Host is required."
-msgstr ""
+msgstr "Требуется указать адрес сервера API."
 
 #: src/preferences/generalPage.ts:843
 msgid "Key or host is invalid."
-msgstr ""
+msgstr "API-ключ или адрес сервера API недействителен."
 
 #: src/preferences/generalPage.ts:848
 msgid "Host is invalid."
-msgstr ""
+msgstr "Адрес сервера API недействителен."
 
 #: src/preferences/generalPage.ts:854
 msgid "The API Host returned an invalid response."
-msgstr ""
+msgstr "Сервер API вернул некорректный ответ."
 
 #: src/preferences/generalPage.ts:855
 msgid "Error when validating credentials."
-msgstr ""
+msgstr "Ошибка при проверке учетных данных"
 
 #: src/preferences/locationsPage.ts:57 src/preferences/locationsPage.ts:80
 msgid "Locations"
@@ -768,7 +768,7 @@ msgstr "Переместить ниже"
 
 #: src/preferences/locationsPage.ts:134
 msgid "Add Here"
-msgstr "Добавить текущее"
+msgstr "Добавить текущее местоположение"
 
 #: src/preferences/locationsPage.ts:146
 msgid "Add By Coords"
@@ -776,17 +776,17 @@ msgstr "Добавить по координатам"
 
 #: src/preferences/locationsPage.ts:162
 msgid "Location Search"
-msgstr ""
+msgstr "Поиск местоположения"
 
 #: src/preferences/locationsPage.ts:168
 msgid "Search Provider"
-msgstr ""
+msgstr "Служба поиска"
 
 #: src/preferences/locationsPage.ts:176
 #, javascript-format
 msgid ""
 "QWeather requires you to input your credentials in the %s section in %s."
-msgstr ""
+msgstr "Для работы QWeather укажите учетные данные в разделе \"%s\" на вкладке \"%s\"."
 
 #: src/preferences/locationsPage.ts:246
 #, javascript-format
@@ -820,7 +820,7 @@ msgstr "Поиск местоположения"
 
 #: src/preferences/search.ts:75
 msgid "City, Neighborhood, etc."
-msgstr "Город, район и т.д."
+msgstr "Город, район и т. д."
 
 #: src/preferences/search.ts:80
 msgid "Search"
@@ -897,7 +897,7 @@ msgstr "Сейчас"
 #: src/units.ts:346
 #, javascript-format
 msgid "%d d"
-msgstr ""
+msgstr "%d дн"
 
 #: src/units.ts:347
 #, javascript-format
