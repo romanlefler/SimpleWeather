@@ -1,4 +1,14 @@
 
+# v51.1.1
+
+## Improvements
+
+- Behind-the-scenes changes to comply with EGO's style rules
+
+## Translations
+
+- Russian (thanks Valetss)
+
 # v51.1.0
 
 ## Features
