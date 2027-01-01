@@ -80,7 +80,6 @@ export default class SimpleWeatherExtension extends Extension {
     #enableGeneration : number = 0;
     #resolverFailCount : number = 0;
     #indicIsErrored : boolean = false;
-    #disabled : boolean = false;
 
     /**
      * Waits for the layout manager's starting up property to be false.
@@ -111,7 +110,6 @@ export default class SimpleWeatherExtension extends Extension {
      */
     enable() {
         // Set up a couple necessaary things already
-        this.#disabled = false;
         setUpGettext(shellGettext);
         this.#gsettings = this.getSettings();
         initLocales();
@@ -345,7 +343,6 @@ export default class SimpleWeatherExtension extends Extension {
      * garbage-collected.
      */
     disable() {
-        this.#disabled = true;
         this.#enableGeneration++;
         if(this.#fetchLoopId) GLib.source_remove(this.#fetchLoopId);
         this.#fetchLoopId = undefined;
@@ -446,7 +443,7 @@ export default class SimpleWeatherExtension extends Extension {
 
     async #updateWeatherAsync() {
         const config = this.#config;
-        if(this.#disabled || !config) return;
+        if(!config) return;
         if(!this.#provider) throw new Error("Provider was undefined!");
         let errStr : string | null = null;
         try {
@@ -493,9 +490,6 @@ export default class SimpleWeatherExtension extends Extension {
     }
 
     #updateGui() {
-        // A fetch may resolve after the extension was disabled, in which case
-        // the actors and config are already gone.
-        if(this.#disabled) return;
         const w = this.#cachedWeather;
         if(w) {
             const panelDetail = this.#config!.getPanelDetail();

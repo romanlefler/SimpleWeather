@@ -68,7 +68,6 @@ export class Popup {
     #cachedWeather? : Weather;
     #err : string | null = null;
     #providerUrl : string | null = null;
-    #destroyed : boolean = false;
 
     constructor(args : PopupCtorArgs) {
         this.#args = args;
@@ -201,7 +200,7 @@ export class Popup {
      * remain mounted and retain their state.
      */
     setLayout(preset : PopupLayoutPreset) {
-        if(this.#destroyed || preset === this.#layoutPreset) return;
+        if(preset === this.#layoutPreset) return;
         this.#replaceLayout(preset);
     }
 
@@ -218,13 +217,11 @@ export class Popup {
     }
 
     setError(message : string | null) {
-        if(this.#destroyed) return;
         this.#err = message;
         if(!this.#cachedWeather) this.#layout.setError(message);
     }
 
     updateGui(weather : Weather | undefined) {
-        if(this.#destroyed) return;
         if(!weather) {
             if(this.#cachedWeather) this.#clearWeather();
             this.#displayError();
@@ -255,7 +252,6 @@ export class Popup {
     }
 
     destroy() {
-        this.#destroyed = true;
         this.#disconnectIconTheme();
         this.#layout.destroy();
         this.#layoutItem.destroy();
@@ -285,8 +281,6 @@ export class Popup {
     }
 
     #setRefreshStatus(fetching : boolean) {
-        // A refresh may finish after the popup is destroyed.
-        if(this.#destroyed) return;
         const opacity = fetching ? 127 : 255;
         this.#placeBtn.reactive = !fetching;
         this.#placeBtn.opacity = opacity;
@@ -299,7 +293,7 @@ export class Popup {
     #triggerRefresh() {
         this.#setRefreshStatus(true);
         this.setError(null);
-        this.#args.refreshWeather().finally(() => this.#setRefreshStatus(false));
+        this.#args.refreshWeather();
     }
 
     #clearWeather() {
@@ -315,7 +309,6 @@ export class Popup {
             ? ` | ${this.#err ?? ""}`
             : this.#err ?? "";
         this.#placeLabel.text = _g("Retry");
-        this.#placeBtn.reactive = true;
-        this.#placeBtn.opacity = 255;
+        this.#setRefreshStatus(false);
     }
 }
