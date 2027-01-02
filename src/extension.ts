@@ -270,6 +270,7 @@ export default class SimpleWeatherExtension extends Extension {
         // My Location isn't the main location so the weather doesn't look it up
         this.#config!.onMyLocationProviderChanged(checkMyLocation);
         this.#config!.onApiKeysChanged(this.#updateWeather.bind(this));
+        this.#config!.onApiHostsChanged(this.#updateWeather.bind(this));
         this.#config!.onWeatherProviderChanged(() => {
             this.#provider = createProvider(this.#libsoup!, this.#config!);
             this.#updateWeather();
