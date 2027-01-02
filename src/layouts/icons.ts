@@ -29,6 +29,10 @@ export function watchWeatherIconTheme(callback : () => void) : () => void {
     return () => theme.disconnect(signalId);
 }
 
+export function freeWeatherIconTheme() : void {
+    iconTheme = undefined;
+}
+
 export function createWeatherIcon(
     metadata : Extension["metadata"],
     name : string,

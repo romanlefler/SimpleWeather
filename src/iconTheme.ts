@@ -15,7 +15,6 @@
     along with this program. If not, see <http://www.gnu.org/licenses/>.
 */
 
-import Gio from "gi://Gio";
 import GLib from "gi://GLib";
 
 interface IconDirectory {
@@ -112,15 +111,10 @@ export class IconThemeResolver {
         }
         if(!index) return null;
 
-        try {
-            const [keys] = index.get_keys("Icon Theme");
-            if(!keys.includes("Directories") && !keys.includes("ScaledDirectories")) return null;
-        } catch {
-            return null;
-        }
-
         const directories : IconDirectory[] = [ ];
         const names = new Set([...getList(index, "Directories"), ...getList(index, "ScaledDirectories")]);
+        // Cursor themes have an index.theme but no icon directories
+        if(!names.size) return null;
         for(const directory of names) {
             if(!directory.split("/").every(isName)) continue;
             const size = getInteger(index, directory, "Size", 0);
@@ -183,16 +177,7 @@ export class IconThemeResolver {
                 for(const directoryPath of directory.paths) {
                     for(const extension of extensions) {
                         const path = GLib.build_filenamev([directoryPath, name + extension]);
-                        if(!GLib.file_test(path, GLib.FileTest.IS_REGULAR)) continue;
-                        try {
-                            const info = Gio.File.new_for_path(path).query_info(
-                                "standard::type,access::can-read", Gio.FileQueryInfoFlags.NONE, null
-                            );
-                            if(info.get_file_type() === Gio.FileType.REGULAR
-                                && info.get_attribute_boolean("access::can-read")) return path;
-                        } catch {
-                            // Missing, unreadable and broken symlink candidates are skipped.
-                        }
+                        if(GLib.file_test(path, GLib.FileTest.IS_REGULAR)) return path;
                     }
                 }
             }

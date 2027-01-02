@@ -47,6 +47,7 @@ import {
 import { AutoConfigFailError, FriendlyError, UnsupportedLocationError } from "./errors.js";
 import { boxOrientation } from "./clutterutils.js";
 import { hideStockWeather, restoreStockWeather } from "./stockWeather.js";
+import { freeWeatherIconTheme } from "./layouts/icons.js";
 
 const FAIL_RETRIES : number = 10;
 
@@ -381,6 +382,7 @@ export default class SimpleWeatherExtension extends Extension {
 
         freeMyLocation();
         clearIconThemeCache();
+        freeWeatherIconTheme();
         this.#provider = undefined;
         this.#cachedWeather = undefined;
     }
