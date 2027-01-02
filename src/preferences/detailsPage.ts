@@ -25,7 +25,7 @@ import { detailName, Details, displayDetail } from "../details.js";
 import { Condition, Weather, gettextCondit } from "../weather.js";
 import { AirQuality, Direction, Percentage, Pressure, RainMeasurement, Speed, SpeedAndDir, Temp, Countdown } from "../units.js";
 import { Location } from "../location.js";
-import { Config, detailsListKey, PopupLayout, writeGTypeAS } from "../config.js";
+import { Config, detailsListKey, PopupLayout } from "../config.js";
 
 function fromTime(hr : number, day : Date | null = null) : Date {
     if(day === null) day = new Date();
@@ -461,7 +461,7 @@ export class DetailsPage extends Adw.PreferencesPage {
     }
 
     #setPopupDetails(layout : PopupLayout, details : string[]) : void {
-        this.#settings.set_value(detailsListKey(layout), writeGTypeAS(details));
+        this.#settings.set_strv(detailsListKey(layout), details);
         this.#settings.apply();
     }
 

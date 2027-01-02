@@ -125,8 +125,7 @@ export class Config {
     }
 
     getLocations() : Location[] {
-        const gVariant = this.#settings.get_value("locations");
-        const stringArr = readGTypeAS(gVariant);
+        const stringArr = this.#settings.get_strv("locations");
         const locArr = stringArr.map(k => Location.parse(k));
 
         const filtered = locArr.filter(l => l !== null) as Location[];
@@ -493,11 +492,11 @@ export class Config {
      */
     getFeaturedDetailsList(layout : PopupLayout) : string[] {
         const key = detailsListKey(layout);
-        const details = readGTypeAS(this.#settings.get_value(key));
+        const details = this.#settings.get_strv(key);
         if(details.length <= Object.values(Details).length) return details;
 
         const defaultValue = this.#settings.get_default_value(key);
-        return defaultValue ? readGTypeAS(defaultValue) : [];
+        return defaultValue?.get_strv() ?? [];
     }
 
     getPanelPosition() : PanelPosition {
@@ -739,79 +738,10 @@ export class Config {
     }
 }
 
-/**
- * Reads a GVariant of type "as" and returns a string array.
- */
-function readGTypeAS(gvariant : GLib.Variant<any>) : string[] {
-    const len = gvariant.n_children();
-
-    const arr : string[] = [];
-    for (let i = 0; i < len; i++) {
-        const gString = gvariant.get_child_value(i);
-        const s = gString.get_string()[0];
-        arr.push(s);
-    }
-
-    return arr;
+export function readGTypeABSS(gvariant : GLib.Variant<any>) : Map<string, string> {
+    return new Map(Object.entries(gvariant.deepUnpack() as Record<string, string>));
 }
 
-/**
- * Writes a string array into a GVariant of type "as".
- */
-export function writeGTypeAS(arr : string[]) : GLib.Variant<any> {
-    const gVariantArr = [ ];
-    for(let k of arr) {
-        const gv = GLib.Variant.new_string(k);
-        gVariantArr.push(gv);
-    }
-    return GLib.Variant.new_array(
-        new GLib.VariantType("s"),
-        gVariantArr
-    );
-}
-
-/**
- * Reads a GVariant of type "a{ss}" and returns a Map<string, string>.
- */
-export function readGTypeABSS(gvariant : GLib.Variant<any>) : Map<string, string>
-{
-    const len = gvariant.n_children();
-
-    const map = new Map<string, string>();
-    for (let i = 0; i < len; i++)
-    {
-        const gEntry = gvariant.get_child_value(i);
-
-        const gKey = gEntry.get_child_value(0);
-        const gValue = gEntry.get_child_value(1);
-
-        const key = gKey.get_string()[0];
-        const value = gValue.get_string()[0];
-
-        map.set(key, value);
-    }
-
-    return map;
-}
-
-/**
- * Writes a Map<string, string> into a GVariant of type "a{ss}".
- */
-export function writeGTypeABSS(map : Map<string, string>) : GLib.Variant<any>
-{
-    const gVariantEntries : GLib.Variant<any>[] = [];
-
-    for (const [key, value] of map)
-    {
-        const gKey = GLib.Variant.new_string(key);
-        const gValue = GLib.Variant.new_string(value);
-
-        const gEntry = GLib.Variant.new_dict_entry(gKey, gValue);
-        gVariantEntries.push(gEntry);
-    }
-
-    return GLib.Variant.new_array(
-        new GLib.VariantType("{ss}"),
-        gVariantEntries
-    );
+export function writeGTypeABSS(map : Map<string, string>) : GLib.Variant<any> {
+    return new GLib.Variant("a{ss}", Object.fromEntries(map));
 }

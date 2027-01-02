@@ -21,7 +21,7 @@ import Gio from "gi://Gio";
 import GLib from "gi://GLib";
 import Adw from "gi://Adw";
 import { LibSoup } from "../libsoup.js";
-import { Config, SearchProvider, writeGTypeAS } from "../config.js";
+import { Config, SearchProvider } from "../config.js";
 import { editLocation } from "./editLocation.js";
 import { Location } from "../location.js";
 import { UserInputError } from "../errors.js";
@@ -320,8 +320,7 @@ export class LocationsPage extends Adw.PreferencesPage {
         else locsArray.push(newLoc);
 
         const strArray = locsArray.map(k => k.toString());
-        const gVariant = writeGTypeAS(strArray);
-        this.#settings.set_value("locations", gVariant);
+        this.#settings.set_strv("locations", strArray);
         this.#settings.apply();
     }
 
@@ -348,8 +347,7 @@ export class LocationsPage extends Adw.PreferencesPage {
         locsArray.push(newLoc);
 
         const strArray = locsArray.map(k => k.toString());
-        const gVariant = writeGTypeAS(strArray);
-        this.#settings.set_value("locations", gVariant);
+        this.#settings.set_strv("locations", strArray);
         this.#settings.set_int64("main-location-index", newIndex);
         this.#settings.apply();
     }
@@ -361,8 +359,7 @@ export class LocationsPage extends Adw.PreferencesPage {
         else locsArray.splice(oldIndex - 1, 0, item);
 
         const strArray = locsArray.map(k => k.toString());
-        const gVariant = writeGTypeAS(strArray);
-        this.#settings.set_value("locations", gVariant);
+        this.#settings.set_strv("locations", strArray);
         this.#settings.set_int64("main-location-index", down ? oldIndex + 1 : oldIndex - 1);
         this.#settings.apply();
     }
@@ -370,8 +367,7 @@ export class LocationsPage extends Adw.PreferencesPage {
     #deleteLoc(locs : Location[], index : number) {
         locs.splice(index, 1);
         const strArray = locs.map(k => k.toString());
-        const gVariant = writeGTypeAS(strArray);
-        this.#settings.set_value("locations", gVariant);
+        this.#settings.set_strv("locations", strArray);
 
         const cur = this.#config.getMainLocationIndex();
         const len = Math.max(1, locs.length);

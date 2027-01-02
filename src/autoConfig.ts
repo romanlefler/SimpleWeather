@@ -16,7 +16,7 @@
 */
 
 import Gio from "gi://Gio";
-import { UnitPreset, writeGTypeAS, SearchProvider } from "./config.js";
+import { UnitPreset, SearchProvider } from "./config.js";
 import { getMyLocation, MyLocResult } from "./myLocation.js";
 import { Location } from "./location.js";
 import { gettext as _g } from "./gettext.js"
@@ -151,7 +151,7 @@ export async function setFirstTimeConfig(settings : Gio.Settings) {
     if(myLoc && await isDesktop()) {
         const loc = Location.newCoords(myLoc.city ?? _g("Unnamed Location"), myLoc.lat, myLoc.lon);
         const strArr = [ loc.toString() ];
-        settings.set_value("locations", writeGTypeAS(strArr));
+        settings.set_strv("locations", strArr);
     }
 
 }
