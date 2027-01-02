@@ -81,6 +81,11 @@ export function freeMyLocation() {
         GLib.source_remove(timeoutId);
         cancellable.cancel();
     }
+    cachedMyLoc = null;
+    cachedProvider = null;
+    isGettingLoc = null;
+    gettingProvider = null;
+    lastGotTime = new Date(0);
     // @ts-ignore
     soup = undefined;
     // @ts-ignore
@@ -146,6 +151,8 @@ export async function getMyLocation(skipCache : boolean = false) : Promise<MyLoc
         if(!Number.isFinite(loc?.lat) || !Number.isFinite(loc?.lon)) {
             throw new Error("My Location response had no coordinates.");
         }
+        // Not cached if the extension was disabled during the request
+        if(!config) return loc;
         cachedMyLoc = loc;
         cachedProvider = provider;
     }
@@ -161,9 +168,10 @@ export async function getMyLocation(skipCache : boolean = false) : Promise<MyLoc
             isGettingLoc = null;
             gettingProvider = null;
         }
-        lastGotTime = new Date();
-        // Config is gone if the extension was disabled during the request
-        if(status !== null) config?.setMyLocationStatus(provider, status);
+        if(config) {
+            lastGotTime = new Date();
+            if(status !== null) config.setMyLocationStatus(provider, status);
+        }
     }
     return cloneCache();
 }
